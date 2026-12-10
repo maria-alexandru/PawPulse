@@ -57,3 +57,68 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+## Features
+
+- Responsive user interface
+- English and Romanian language support
+- Runtime language switching
+- PrimeNG components
+- Custom Aura theme and color palette
+- Tailwind CSS utility-based styling
+- Map-based interface
+
+
+## Tech Stack
+
+- Angular 22
+- TypeScript
+- PrimeNG 22
+- PrimeUI Aura theme
+- Tailwind CSS
+- PrimeIcons
+- ngx-translate
+
+## Project Structure
+
+````
+src/
+├── app/
+│   ├── components/       # Reusable components
+│   ├── pages/            # Application pages
+│   ├── services/         # Shared services
+│   └── app.config.ts     # Application configuration
+├── public/
+│   └── i18n/             # Translation JSON files
+└── styles.css            # Global styles and theme variables
+````
+
+## Theme
+
+The application uses the PrimeNG Aura preset with a custom color palette.
+
+| Color | Variable | Hex |
+|---|---|---|
+| Raspberry | `--app-primary` | `#AB5280` |
+| Raspberry hover | `--app-primary-hover` | `#8F4169` |
+| Teal | `--app-accent` | `#1F6E7A` |
+| Pastel pink | `--app-background` | `#F7D5E9` |
+| White | `--app-card` | `#FFFFFF` |
+| Navy | `--app-header` | `#2B2C43` |
+| Border | `--app-border` | `#E8C2D6` |
+
+
+## Internationalization
+
+The application uses ngx-translate for runtime language switching.
+
+Translation files are stored in:
+
+- `public/i18n/en.json` — English
+- `public/i18n/ro.json` — Romanian
+
+To add or update translations, edit the corresponding JSON files.
+
+
+
