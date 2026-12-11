@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+
+    <filter id="pin-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+
+
+    <filter id="poster-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#B08A19" flood-opacity="0.3" />
+    </filter>
+
+
+    <filter id="yellow-inner-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="14" />
+      <feOffset dx="0" dy="10" result="offsetblur" />
+      <feFlood flood-color="#A67E0D" flood-opacity="0.45" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <filter id="photo-inner-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="8" />
+      <feOffset dx="0" dy="6" result="offsetblur" />
+      <feFlood flood-color="#2B7A4A" flood-opacity="0.4" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <clipPath id="inner-circle-clip">
+      <circle cx="512" cy="470" r="376" />
+    </clipPath>
+
+
+    <clipPath id="photo-window-clip">
+      <rect x="234" y="180" width="556" height="442" />
+    </clipPath>
+
+
+    <clipPath id="cat-body-clip">
+      <path d="M 244 622
+               L 276 410
+               C 284 328 294 236 328 206
+               C 350 188 386 226 408 264
+               C 440 248 475 240 512 240
+               C 549 240 584 248 616 264
+               C 638 226 674 188 696 206
+               C 730 236 740 328 748 410
+               L 780 622 Z" />
+    </clipPath>
+  </defs>
+
+
+  <path d="M 512 42
+           C 748.38 42 940 233.62 940 470
+           C 940 676.89 793.21 849.47 598.18 889.26
+           C 593.5 890.22 589.24 892.84 586.38 896.67
+           L 528.8 973.8 C 520.4 985.05 503.6 985.05 495.2 973.8
+           L 437.62 896.67 C 434.76 892.84 430.5 890.22 425.82 889.26
+           C 230.79 849.47 84 676.89 84 470
+           C 84 233.62 275.62 42 512 42 Z" fill="#FFFFFF" filter="url(#pin-shadow)" />
+
+
+  <g clip-path="url(#inner-circle-clip)">
+    <circle cx="512" cy="470" r="376" fill="#FBE033" filter="url(#yellow-inner-shadow)" />
+
+
+    <g filter="url(#poster-shadow)">
+      <rect x="180" y="130" width="664" height="740" fill="#DE4C50" />
+    </g>
+
+
+    <g clip-path="url(#photo-window-clip)">
+      <rect x="234" y="180" width="556" height="442" fill="#7CE09B" filter="url(#photo-inner-shadow)" />
+
+
+      <g clip-path="url(#cat-body-clip)">
+
+        <rect x="234" y="180" width="556" height="442" fill="#EFEBE9" />
+
+
+        <path d="M 272 420 C 282 325 292 232 328 204 C 352 186 392 230 416 276 L 340 360 Z" fill="#9A9699" />
+        <path d="M 752 420 C 742 325 732 232 696 204 C 672 186 632 230 608 276 L 684 360 Z" fill="#9A9699" />
+
+
+        <path d="M 314 298 C 314 268 320 236 336 230 C 350 226 368 254 374 282 C 362 296 336 306 314 298 Z" fill="#5E5B5E" />
+        <path d="M 710 298 C 710 268 704 236 688 230 C 674 226 656 254 650 282 C 662 296 688 306 710 298 Z" fill="#5E5B5E" />
+
+
+        <ellipse cx="512" cy="442" rx="202" ry="154" fill="#959094" />
+
+
+        <path d="M 234 180 L 494 180 C 405 325 375 475 372 622 L 234 622 Z" fill="#000000" opacity="0.06" />
+      </g>
+
+
+
+      <g>
+        <circle cx="404" cy="396" r="46" fill="#95DDF0" />
+        <circle cx="404" cy="396" r="28" fill="#3E3B3F" />
+      </g>
+
+      <g>
+        <circle cx="620" cy="396" r="46" fill="#95DDF0" />
+        <circle cx="620" cy="396" r="28" fill="#3E3B3F" />
+      </g>
+
+
+      <g>
+
+        <path d="M 476 382
+                 C 476 371 486 367 512 367
+                 C 538 367 548 371 548 382
+                 C 548 396 527 424 512 424
+                 C 497 424 476 396 476 382 Z" fill="#474448" />
+
+
+        <path d="M 472 434
+                 C 472 456 512 456 512 434
+                 C 512 456 552 456 552 434" fill="none" stroke="#474448" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+
+        <line x1="512" y1="418" x2="512" y2="438" stroke="#474448" stroke-width="14" stroke-linecap="round" />
+      </g>
+    </g>
+
+
+    <g fill="none" stroke="#EFEBE9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+
+      <path d="M 294 652 L 294 762 L 336 762" />
+
+
+      <rect x="380" y="652" width="84" height="110" rx="42" ry="42" />
+
+
+      <path d="M 588 674
+               C 588 656 566 650 546 650
+               C 524 650 508 660 508 676
+               C 508 694 528 700 548 705
+               C 570 711 590 718 590 738
+               C 590 756 572 764 548 764
+               C 524 764 506 755 506 738" />
+
+
+      <path d="M 632 652 L 732 652 M 682 652 L 682 762" />
+    </g>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import { GeoCoords, PetAlertPayload, PetEventPayload } from '../models/map-entry.model';
 import { environment } from '../../environments/environment';
-import { EVENT_MARKER_URL, LOST_ANIMAL_MARKER_URL } from '../../constants';
+import { EVENT_MARKER_URL, LOST_ANIMAL_MARKER_URL, MAP_MARKER_SIZE } from '../../constants';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 
@@ -28,8 +28,8 @@ export class MapService {
       renderer: new SimpleRenderer({
         symbol: new PictureMarkerSymbol({
           url: LOST_ANIMAL_MARKER_URL,
-          width: '32px',
-          height: '32px',
+          width: MAP_MARKER_SIZE,
+          height: MAP_MARKER_SIZE,
         }),
       }),
     });
@@ -40,8 +40,8 @@ export class MapService {
       renderer: new SimpleRenderer({
         symbol: new PictureMarkerSymbol({
           url: EVENT_MARKER_URL,
-          width: '32px',
-          height: '32px',
+          width: MAP_MARKER_SIZE,
+          height: MAP_MARKER_SIZE,
         }),
       }),
     });
@@ -64,7 +64,7 @@ export class MapService {
       await Promise.all([this.alertsLayer.when(), this.eventsLayer.when()]);
       await this.seedTestEntries();
     } catch (err) {
-      console.error('Eroare la încărcarea straturilor sau la seedTestEntries:', err);
+      console.error('Error when loading test layers:', err);
     }
   }
 

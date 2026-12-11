@@ -1,1 +1,14 @@
-<div class="bg-"></div>
+<div
+  class="fixed inset-0 z-30 flex items-center justify-center w-full bg-black/30 p-4"
+  (click)="onClose()"
+>
+  <div
+    class="bg-white rounded-2xl shadow-2xl p-4 sm:p-6 w-full md:w-1/2 min-w-80 max-w-4xl h-[92vh] max-h-[92vh] flex flex-col overflow-hidden"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="overflow-y-auto flex-1 pr-1">
+      <p class="mb-3 font-semibold">{{ 'forms.title' | translate }}</p>
+
+    </div>
+  </div>
+</div>

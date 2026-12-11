@@ -1,7 +1,7 @@
 <div class="relative w-full h-screen overflow-hidden">
   <div #mapContainer class="w-full h-full"></div>
 
-  <div class="fixed bottom-6 right-6">
+  <div class="fixed bottom-6 right-6 flex flex-col-reverse items-end gap-3">
     <button
       class="w-12 h-12 text-white rounded-full"
       pButton
@@ -9,13 +9,39 @@
       icon="pi pi-plus"
       [rounded]="true"
       size="large"
+      (click)="toggleDisplayAdd()"
     >
       <i class="pi pi-plus"></i>
     </button>
+
+    @if (displayAddOptions()) {
+      <div
+        class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40">
+
+        <button
+          class="text-white rounded-full"
+          pButton
+          type="button"
+          icon="pi pi-plus"
+          (click)="toggleDisplayAdd(); openAddForm('alert')"
+        >
+          <p class="font-semibold">{{ 'addAlert' | translate }}</p>
+        </button>
+
+        <button
+          class="text-white rounded-full"
+          pButton
+          type="button"
+          icon="pi pi-plus"
+          (click)="toggleDisplayAdd(); openAddForm('event')"
+        >
+          <p class="font-semibold">{{ 'addEvent' | translate }}</p>
+        </button>
+      </div>
+    }
   </div>
 
-  <div class="fixed items-center">
-    <app-event-form></app-event-form>
-
-  </div>
+  @if (activeForm() === 'event') {
+    <app-event-form (close)="closeForm()" />
+  }
 </div>

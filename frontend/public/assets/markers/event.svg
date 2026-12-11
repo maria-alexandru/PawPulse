@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#8C734B" flood-opacity="0.28" />
+    </filter>
+
+
+    <filter id="ring-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8C2D3D" flood-opacity="0.25" />
+    </filter>
+
+
+    <filter id="inner-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="14" />
+      <feOffset dx="0" dy="10" result="offsetblur" />
+      <feFlood flood-color="#B89B6A" flood-opacity="0.45" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <clipPath id="calendar-clip">
+      <rect x="248" y="256" width="528" height="466" rx="84" ry="84" />
+    </clipPath>
+
+
+    <clipPath id="left-ring-clip">
+      <rect x="346" y="194" width="80" height="120" rx="40" ry="40" />
+    </clipPath>
+
+
+    <clipPath id="right-ring-clip">
+      <rect x="598" y="194" width="80" height="120" rx="40" ry="40" />
+    </clipPath>
+  </defs>
+
+
+  <path d="M 512 42
+           C 748.38 42 940 233.62 940 470
+           C 940 676.89 793.21 849.47 598.18 889.26
+           C 593.5 890.22 589.24 892.84 586.38 896.67
+           L 528.8 973.8 C 520.4 985.05 503.6 985.05 495.2 973.8
+           L 437.62 896.67 C 434.76 892.84 430.5 890.22 425.82 889.26
+           C 230.79 849.47 84 676.89 84 470
+           C 84 233.62 275.62 42 512 42 Z" fill="#FFFFFF" />
+
+
+  <circle cx="512" cy="470" r="376" fill="#FDF1D4" filter="url(#inner-shadow)" />
+
+
+  <g filter="url(#card-shadow)">
+
+    <g clip-path="url(#calendar-clip)">
+
+      <rect x="248" y="256" width="528" height="466" fill="#FEEFC9" />
+
+
+      <rect x="248" y="256" width="528" height="128" fill="#FE6E80" />
+
+
+      <path d="M 248 256 L 386 256 C 350 420 375 595 524 722 L 248 722 Z" fill="#FBE09B" opacity="0.65" />
+      <path d="M 248 256 L 386 256 C 378 298 372 340 369 384 L 248 384 Z" fill="#FC5B6F" opacity="0.7" />
+    </g>
+
+
+    <g filter="url(#ring-shadow)">
+      <g clip-path="url(#left-ring-clip)">
+        <rect x="346" y="194" width="80" height="120" rx="40" ry="40" fill="#F5EB7D" />
+
+        <path d="M 346 194 L 385 194 C 373 238 384 278 424 302 L 426 314 L 346 314 Z" fill="#EDDA05" />
+      </g>
+    </g>
+
+
+    <g filter="url(#ring-shadow)">
+      <g clip-path="url(#right-ring-clip)">
+        <rect x="598" y="194" width="80" height="120" rx="40" ry="40" fill="#F5EB7D" />
+
+        <path d="M 598 194 L 637 194 C 625 238 636 278 676 302 L 678 314 L 598 314 Z" fill="#EDDA05" />
+      </g>
+    </g>
+
+
+    <g id="paw-print">
+
+      <ellipse cx="392" cy="523" rx="31" ry="41" transform="rotate(-18 392 523)" fill="#4D3A65" />
+
+
+      <g>
+        <defs>
+          <clipPath id="toe-inner-left">
+            <ellipse cx="461" cy="448" rx="35" ry="46" transform="rotate(-8 461 448)" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#toe-inner-left)">
+          <rect x="415" y="395" width="95" height="110" fill="#605281" />
+          <path d="M 415 395 L 462 395 C 455 435 460 475 475 505 L 415 505 Z" fill="#4D3A65" />
+        </g>
+      </g>
+
+
+      <ellipse cx="563" cy="448" rx="35" ry="46" transform="rotate(8 563 448)" fill="#605281" />
+
+
+      <ellipse cx="632" cy="523" rx="31" ry="41" transform="rotate(18 632 523)" fill="#605281" />
+
+
+      <g>
+        <defs>
+          <clipPath id="main-pad-clip">
+            <path d="M 512 520
+                     C 542 520 558 538 573 561
+                     C 586 581 609 595 610 622
+                     C 611 651 587 669 560 668
+                     C 541 667 526 654 512 654
+                     C 498 654 483 667 464 668
+                     C 437 669 413 651 414 622
+                     C 415 595 438 581 451 561
+                     C 466 538 482 520 512 520 Z" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#main-pad-clip)">
+
+          <rect x="405" y="510" width="215" height="170" fill="#605281" />
+
+          <path d="M 405 510 L 484 510 C 495 572 542 622 615 648 L 615 680 L 405 680 Z" fill="#4D3A65" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

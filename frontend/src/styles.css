@@ -10,4 +10,14 @@
   --app-card: #FFFFFF;
   --app-header: #2B2C43;
   --app-border: #E8C2D6;
+
+  --p-select-background: var(--app-primary) !important;
+}
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
 }
