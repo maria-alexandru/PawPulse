@@ -2,25 +2,34 @@ export interface GeoCoords {
   longitude: number;
   latitude: number;
 }
-
-export interface PetAlertPayload {
+export interface CreateEventPinInput {
+  type: 'event';
   title: string;
-  description: string;
-  status: string;
   category: string;
-  event_date: Date | number;
-  image_url?: string;
-  creator_id?: string;
-  coords: GeoCoords;
+  description?: string | null;
+  eventDate: Date | string | number;
+  status?: string;
+  imageUrl?: string | null;
+  creatorId?: string | null;
+  longitude: number;
+  latitude: number;
 }
 
-export interface PetEventPayload {
+export interface CreateAlertPinInput {
+  type: 'alert';
   title: string;
-  description: string;
-  status: string;
   category: string;
-  event_date: Date | number;
-  image_url?: string;
-  creator_id?: string;
-  coords: GeoCoords;
+  species: string;
+  breed?: string | null;
+  color?: string | null;
+  contactPhone?: string | null;
+  description?: string | null;
+  eventDate: Date | string | number;
+  status?: string;
+  imageUrl?: string | null;
+  creatorId?: string | null;
+  longitude: number;
+  latitude: number;
 }
+
+export type CreatePinInput = CreateEventPinInput | CreateAlertPinInput;

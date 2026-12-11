@@ -1,14 +1,16 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
-import { GeoCoords, PetAlertPayload, PetEventPayload } from '../models/map-entry.model';
+import { GeoCoords } from '../models/map-entry.model';
 import { environment } from '../../environments/environment';
 import { EVENT_MARKER_URL, LOST_ANIMAL_MARKER_URL, MAP_MARKER_SIZE } from '../../constants';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 
 @Injectable({ providedIn: 'root' })
 export class MapService {
@@ -16,6 +18,19 @@ export class MapService {
   private view?: MapView;
   private alertsLayer?: FeatureLayer;
   private eventsLayer?: FeatureLayer;
+
+  private readonly draftLayer = new GraphicsLayer();
+  private draftGraphic: Graphic | null = null;
+
+  readonly pickedCoords = signal<GeoCoords | null>(null);
+
+  getAlertsLayer(): FeatureLayer | undefined {
+    return this.alertsLayer;
+  }
+
+  getEventsLayer(): FeatureLayer | undefined {
+    return this.eventsLayer;
+  }
 
   async initMap(container: HTMLDivElement) {
     if (this.view) {
@@ -58,97 +73,70 @@ export class MapService {
       zoom: environment.arcgis.defaultZoom,
     });
 
+    this.map.add(this.draftLayer);
+
     await this.view.when();
 
     try {
       await Promise.all([this.alertsLayer.when(), this.eventsLayer.when()]);
-      await this.seedTestEntries();
     } catch (err) {
       console.error('Error when loading test layers:', err);
     }
+
+    this.bindMapClick();
   }
 
-  async addAlert(payload: PetAlertPayload) {
-    if (!this.alertsLayer) throw new Error('Alerts layer is not initialized.');
-
-    const graphic = new Graphic({
-      geometry: new Point({
-        longitude: payload.coords.longitude,
-        latitude: payload.coords.latitude,
-      }),
-      attributes: {
-        title: payload.title,
-        description: payload.description,
-        status: payload.status,
-        category: payload.category,
-        event_date:
-          payload.event_date instanceof Date ? payload.event_date.getTime() : payload.event_date,
-        image_url: payload.image_url ?? null,
-        creator_id: payload.creator_id ?? null,
-      },
+  async focusPoint(point: Point, minZoom = 14): Promise<void> {
+    if (!this.view) return;
+    await this.view.goTo({
+      target: point,
+      zoom: Math.max(this.view.zoom ?? 12, minZoom),
     });
-
-    await this.alertsLayer.applyEdits({ addFeatures: [graphic] });
   }
 
-  async addEvent(payload: PetEventPayload) {
-    if (!this.eventsLayer) throw new Error('Events layer is not initialized.');
-
-    const graphic = new Graphic({
-      geometry: new Point({
-        longitude: payload.coords.longitude,
-        latitude: payload.coords.latitude,
-      }),
-      attributes: {
-        title: payload.title,
-        description: payload.description,
-        status: payload.status,
-        category: payload.category,
-        event_date:
-          payload.event_date instanceof Date ? payload.event_date.getTime() : payload.event_date,
-        image_url: payload.image_url ?? null,
-        creator_id: payload.creator_id ?? null,
-      },
-    });
-
-    await this.eventsLayer.applyEdits({ addFeatures: [graphic] });
-  }
-
-  async seedTestEntries() {
-    const sampleCoords: GeoCoords = {
-      longitude: 26.1025,
-      latitude: 44.4268,
-    };
-
-    await this.addAlert({
-      coords: sampleCoords,
-      title: 'Test Alert - Dog found in the park',
-      description: 'Test record added from MapService.',
-      status: 'active',
-      category: 'found',
-      event_date: new Date(),
-      image_url: undefined,
-      creator_id: 'test-user',
-    });
-
-    await this.addEvent({
-      coords: {
-        longitude: 26.115,
-        latitude: 44.432,
-      },
-      title: 'Test Event - Community pet meetup',
-      description: 'Test event added from MapService.',
-      status: 'upcoming',
-      category: 'meetup',
-      event_date: new Date(),
-      image_url: undefined,
-      creator_id: 'test-user',
-    });
+  clearPickedCoords(): void {
+    this.pickedCoords.set(null);
+    this.draftLayer.removeAll();
+    this.draftGraphic = null;
   }
 
   destroyMap() {
     this.view?.destroy();
     this.view = undefined;
     this.map = undefined;
+    this.draftLayer.removeAll();
+  }
+
+  private bindMapClick(): void {
+    if (!this.view) return;
+
+    this.view.on('click', (event) => {
+      const mp = event.mapPoint;
+      if (!mp || mp.latitude == null || mp.longitude == null) return;
+
+      const lat = Number(mp.latitude.toFixed(6));
+      const lng = Number(mp.longitude.toFixed(6));
+      this.pickedCoords.set({ latitude: lat, longitude: lng });
+
+      const point = new Point({
+        longitude: lng,
+        latitude: lat,
+        spatialReference: { wkid: 4326 },
+      });
+
+      if (!this.draftGraphic) {
+        this.draftGraphic = new Graphic({
+          geometry: point,
+          symbol: new SimpleMarkerSymbol({
+            color: '#ec4899',
+            size: 12,
+            outline: { color: '#ffffff', width: 2 },
+          }),
+        });
+        this.draftLayer.add(this.draftGraphic);
+      } else {
+        this.draftGraphic.geometry = point;
+      }
+    });
   }
 }

@@ -1,7 +1,52 @@
 {
   "addAlert": "Add new alert",
   "addEvent": "Add new event",
-  "forms": {
-    "title": "Title"
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "form": {
+    "title": "Title",
+    "category": "Category",
+    "date": "Date",
+    "description": "Description",
+    "image": "Image",
+    "status": "Status",
+    "uploadPhoto": "Upload photo",
+    "pinLocation": "Pin location",
+    "pinSelected": "Location selected",
+    "clickMapToPlace": "Click on map",
+    "pinHint": "Click anywhere on the map to place the event pin.",
+    "species": "Species",
+    "breed": "Breed",
+    "breedPlaceholder": "e.g. Labrador, Mixed",
+    "color": "Color / Marks",
+    "colorPlaceholder": "e.g. Black & white",
+    "contactPhone": "Phone"
+  },
+  "categories": {
+    "events": {
+      "meetup": "Meetup",
+      "adoption": "Adoption",
+      "workshop": "Workshop",
+      "fundraiser": "Fundraiser"
+    },
+    "alerts": {
+      "lost": "Lost",
+      "found": "Found",
+      "danger": "Danger"
+    }
+  },
+  "species": {
+    "dog": "Dog",
+    "cat": "Cat",
+    "bird": "Bird",
+    "other": "Other"
+  },
+  "event": {
+    "new": "New event"
+  },
+  "alert": {
+    "new": "New alert"
   }
 }
