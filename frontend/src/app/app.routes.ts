@@ -8,6 +8,6 @@ export const routes: Routes = [
   },
   {
     path: 'map',
-    loadComponent: () => import('./features/map/map-view/map-view').then((m) => m.MapView),
+    loadComponent: () => import('./pages/map/map-view/map-view').then((m) => m.MapView),
   },
 ];

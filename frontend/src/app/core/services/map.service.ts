@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
@@ -7,6 +6,9 @@ import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import { GeoCoords, PetAlertPayload, PetEventPayload } from '../models/map-entry.model';
 import { environment } from '../../environments/environment';
+import { EVENT_MARKER_URL, LOST_ANIMAL_MARKER_URL } from '../../constants';
+import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
+import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 
 @Injectable({ providedIn: 'root' })
 export class MapService {
@@ -14,7 +16,6 @@ export class MapService {
   private view?: MapView;
   private alertsLayer?: FeatureLayer;
   private eventsLayer?: FeatureLayer;
-  private tempMarker?: Graphic;
 
   async initMap(container: HTMLDivElement) {
     if (this.view) {
@@ -24,11 +25,25 @@ export class MapService {
     this.alertsLayer = new FeatureLayer({
       url: environment.arcgis.alertsLayerUrl,
       outFields: ['*'],
+      renderer: new SimpleRenderer({
+        symbol: new PictureMarkerSymbol({
+          url: LOST_ANIMAL_MARKER_URL,
+          width: '32px',
+          height: '32px',
+        }),
+      }),
     });
 
     this.eventsLayer = new FeatureLayer({
       url: environment.arcgis.eventsLayerUrl,
       outFields: ['*'],
+      renderer: new SimpleRenderer({
+        symbol: new PictureMarkerSymbol({
+          url: EVENT_MARKER_URL,
+          width: '32px',
+          height: '32px',
+        }),
+      }),
     });
 
     this.map = new Map({
@@ -43,47 +58,13 @@ export class MapService {
       zoom: environment.arcgis.defaultZoom,
     });
 
-    this.view.on('click', (event) => {
-      if (!event.mapPoint) {
-        return;
-      }
+    await this.view.when();
 
-      const coords: GeoCoords = {
-        longitude: event.mapPoint.longitude!,
-        latitude: event.mapPoint.latitude!,
-      };
-
-      this.setTempMarker(coords);
-    });
-    await this.seedTestEntries();
-  }
-
-  private setTempMarker(coords: GeoCoords) {
-    if (!this.view) return;
-    this.clearTempMarker();
-
-    const point = new Point({
-      longitude: coords.longitude,
-      latitude: coords.latitude,
-    });
-
-    this.tempMarker = new Graphic({
-      geometry: point,
-      symbol: {
-        type: 'simple-marker',
-        color: [220, 38, 38, 0.9],
-        size: 12,
-        outline: { color: [255, 255, 255], width: 2 },
-      },
-    });
-
-    this.view.graphics.add(this.tempMarker);
-  }
-
-  private clearTempMarker(): void {
-    if (this.view && this.tempMarker) {
-      this.view.graphics.remove(this.tempMarker);
-      this.tempMarker = undefined;
+    try {
+      await Promise.all([this.alertsLayer.when(), this.eventsLayer.when()]);
+      await this.seedTestEntries();
+    } catch (err) {
+      console.error('Eroare la încărcarea straturilor sau la seedTestEntries:', err);
     }
   }
 
@@ -166,7 +147,6 @@ export class MapService {
   }
 
   destroyMap() {
-    this.clearTempMarker();
     this.view?.destroy();
     this.view = undefined;
     this.map = undefined;

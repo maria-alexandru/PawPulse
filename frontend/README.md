@@ -58,7 +58,6 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
-
 ## Features
 
 - Responsive user interface
@@ -68,7 +67,6 @@ For more information on using the Angular CLI, including detailed command refere
 - Custom Aura theme and color palette
 - Tailwind CSS utility-based styling
 - Map-based interface
-
 
 ## Tech Stack
 
@@ -94,7 +92,7 @@ src/
 │   ├── environments/             # Environment configuration (portal, layer URLs)
 │   │   └── environment.ts
 │   ├── features/                 # Feature modules
-│   │   ├── alerts-events/        # Pet alert and event creation forms
+│   │   ├── alerts-evenets/        # Pet alert and event creation forms
 │   │   └── map/                  # Interactive ArcGIS map view
 │   ├── shared/                   # Reusable UI components (language switcher)
 │   ├── theme/                    # PrimeNG custom theme configuration
@@ -108,16 +106,15 @@ src/
 
 The application uses the PrimeNG Aura preset with a custom color palette.
 
-| Color | Variable | Hex |
-|---|---|---|
-| Raspberry | `--app-primary` | `#AB5280` |
+| Color           | Variable              | Hex       |
+|-----------------|-----------------------|-----------|
+| Raspberry       | `--app-primary`       | `#AB5280` |
 | Raspberry hover | `--app-primary-hover` | `#8F4169` |
-| Teal | `--app-accent` | `#1F6E7A` |
-| Pastel pink | `--app-background` | `#F7D5E9` |
-| White | `--app-card` | `#FFFFFF` |
-| Navy | `--app-header` | `#2B2C43` |
-| Border | `--app-border` | `#E8C2D6` |
-
+| Teal            | `--app-accent`        | `#1F6E7A` |
+| Pastel pink     | `--app-background`    | `#F7D5E9` |
+| White           | `--app-card`          | `#FFFFFF` |
+| Navy            | `--app-header`        | `#2B2C43` |
+| Border          | `--app-border`        | `#E8C2D6` |
 
 ## Internationalization
 
