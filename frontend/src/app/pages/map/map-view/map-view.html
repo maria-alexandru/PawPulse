@@ -42,6 +42,10 @@
   </div>
 
   @if (activeForm() === 'event') {
-    <app-event-form (close)="closeForm()" />
+    <app-event-form (save)="onSavePin($event)" (close)="closeForm()"
+                    [coords]="this.mapService.pickedCoords()" />
+  } @else if (activeForm() === 'alert') {
+    <app-alert-form (save)="onSavePin($event)" (close)="closeForm()"
+                    [coords]="this.mapService.pickedCoords()" />
   }
 </div>

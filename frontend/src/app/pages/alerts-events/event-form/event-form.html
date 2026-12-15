@@ -1,14 +1,156 @@
-<div
-  class="fixed inset-0 z-30 flex items-center justify-center w-full bg-black/30 p-4"
-  (click)="onClose()"
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  class="pointer-events-none fixed inset-0 z-120"
 >
-  <div
-    class="bg-white rounded-2xl shadow-2xl p-4 sm:p-6 w-full md:w-1/2 min-w-80 max-w-4xl h-[92vh] max-h-[92vh] flex flex-col overflow-hidden"
-    (click)="$event.stopPropagation()"
+  <aside
+    class="pointer-events-auto fixed top-4 bottom-4 left-4 flex
+    w-[calc(100vw-2rem)] sm:w-96 flex-col overflow-hidden rounded-2xl
+     border border-pink-200 bg-white p-4 sm:p-6 shadow-2xl"
   >
-    <div class="overflow-y-auto flex-1 pr-1">
-      <p class="mb-3 font-semibold">{{ 'forms.title' | translate }}</p>
+    <div class="flex flex-col gap-4 overflow-y-auto pr-1">
+      <div class="flex flex-col w-full gap-1">
+        <p class="mb-2 text-xl font-bold">{{ 'event.new' | translate }}</p>
 
+        <input
+          #fileInput
+          type="file"
+          accept="image/*"
+          class="hidden"
+          (change)="onFileSelected($event)"
+        />
+
+        <div
+          (click)="fileInput.click()"
+          class="relative flex h-44 w-full cursor-pointer items-center justify-center
+          overflow-hidden rounded-xl border-2 border-dashed border-pink-300
+          bg-pink-50/50 transition hover:border-pink-400 hover:bg-pink-50"
+        >
+          @if (imagePreview(); as previewUrl) {
+            <img
+              [src]="previewUrl"
+              alt="Preview"
+              class="h-44 w-44 shrink-0 self-center object-cover"
+            />
+
+            <button
+              type="button"
+              (click)="removeImage($event)"
+              class="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full
+               bg-white/90 text-pink-500 shadow hover:bg-white"
+              aria-label="Remove image"
+            >
+              <i class="pi pi-times text-sm"></i>
+            </button>
+          } @else {
+            <div class="flex flex-col items-center gap-2 px-4 text-center text-pink-700">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-pink-100 text-pink-500">
+                <i class="pi pi-image text-xl"></i>
+              </div>
+              <span class="text-sm font-semibold">{{ 'form.uploadPhoto' | translate }}</span>
+              <span class="text-xs text-pink-500">PNG, JPG, WEBP</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col w-full gap-1">
+        <label class="font-semibold">{{ 'form.title' | translate }}</label>
+        <input type="text" pInputText formControlName="title" class="w-full" />
+      </div>
+
+      <div class="flex flex-col w-full gap-1">
+        <label class="font-semibold">{{ 'form.category' | translate }}</label>
+        <p-select
+          appendTo="body"
+          [options]="categories()"
+          optionLabel="label"
+          optionValue="value"
+          formControlName="category"
+          styleClass="w-full"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-semibold">{{ 'form.date' | translate }}</label>
+        <p-datepicker
+          formControlName="event_date"
+          [showTime]="true"
+          appendTo="body"
+          styleClass="w-full"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-semibold">{{ 'form.description' | translate }}</label>
+        <textarea
+          pTextarea
+          formControlName="description"
+          rows="1"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2
+           text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none resize-y"
+        ></textarea>
+      </div>
+
+      <div class="rounded-xl border p-3 flex flex-col gap-1.5 transition"
+           [class]="
+              hasValidCoords
+                ? 'border-pink-200 bg-pink-50/60'
+                : 'border-red-300 bg-red-700/50'
+            ">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i class="pi pi-map-marker"
+               [class]="
+              hasValidCoords
+                ? 'text-pink-500'
+                : 'text-black'
+            "></i>
+            <span class="text-sm font-semibold text-gray-800">
+        {{ 'form.pinLocation' | translate }}
+      </span>
+          </div>
+
+          @if (hasValidCoords) {
+            <span class="rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-semibold text-pink-700">
+        {{ 'form.pinSelected' | translate }}
+      </span>
+          } @else {
+            <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium border border-pink-200">
+        {{ 'form.clickMapToPlace' | translate }}
+      </span>
+          }
+        </div>
+
+        @if (hasValidCoords) {
+          <div class="flex items-center justify-between text-xs text-gray-600 pt-0.5">
+      <span>
+        Lat: <strong class="font-semibold text-gray-800">{{ form.controls.latitude.value }}</strong>
+      </span>
+            <span>
+        Lng: <strong class="font-semibold text-gray-800">{{ form.controls.longitude.value }}</strong>
+      </span>
+          </div>
+        } @else {
+          <p class="text-xs"
+             [class]="
+              hasValidCoords
+                ? 'text-pink-500'
+                : 'text-black'
+            ">
+            {{ 'form.pinHint' | translate }}
+          </p>
+        }
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button pButton type="button" (click)="onClose()">
+          {{ 'buttons.cancel' | translate }}
+        </button>
+        <button pButton type="submit" [disabled]="form.invalid">
+          {{ 'buttons.save' | translate }}
+        </button>
+      </div>
     </div>
-  </div>
-</div>
+  </aside>
+</form>

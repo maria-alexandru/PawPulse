@@ -1,7 +1,52 @@
 {
   "addAlert": "Adaugă o alertă nouă",
   "addEvent": "Adaugă un eveniment nou",
-  "forms": {
-    "title": "Titlu"
+  "buttons": {
+    "save": "Salvează",
+    "cancel": "Anulează"
+  },
+  "form": {
+    "title": "Titlu",
+    "category": "Categorie",
+    "date": "Dată",
+    "description": "Descriere",
+    "image": "Imagine",
+    "status": "Status",
+    "uploadPhoto": "Încarcă o imagine",
+    "pinLocation": "Locația pin-ului",
+    "pinSelected": "Locație selectată",
+    "clickMapToPlace": "Click pe hartă",
+    "pinHint": "Dă click oriunde pe hartă pentru a plasa pin-ul evenimentului.",
+    "species": "Specie",
+    "breed": "Rasă",
+    "breedPlaceholder": "ex. Labrador, Metis",
+    "color": "Culoare / Semne",
+    "colorPlaceholder": "ex. Alb cu negru",
+    "contactPhone": "Telefon"
+  },
+  "categories": {
+    "events": {
+      "meetup": "Întâlnire",
+      "adoption": "Adopție",
+      "workshop": "Atelier",
+      "fundraiser": "Strângere de fonduri"
+    },
+    "alerts": {
+      "lost": "Pierdut",
+      "found": "Găsit",
+      "danger": "Pericol"
+    }
+  },
+  "species": {
+    "dog": "Câine",
+    "cat": "Pisică",
+    "bird": "Pasăre",
+    "other": "Altul"
+  },
+  "event": {
+    "new": "New event"
+  },
+  "alert": {
+    "new": "Alertă nouă"
   }
 }

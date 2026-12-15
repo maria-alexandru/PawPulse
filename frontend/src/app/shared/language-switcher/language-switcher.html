@@ -3,7 +3,7 @@
   [(ngModel)]="selectedLanguage"
   optionLabel="name"
   optionValue="code"
-  (onChange)="changeLanguage($event.value)"
+  (onChange)="changeLanguage(selectedLanguage)"
   [showClear]="false"
   styleClass="!w-44 !text-sm !rounded-lg !border-pink-400 !bg-pink-100 !shadow-sm"
   panelStyleClass="!rounded-lg !border-pink-200 !bg-white !shadow-lg" [pt]="{
@@ -14,7 +14,7 @@
 >
   <ng-template #selectedItem let-selected>
     @if (selected) {
-      <div class="flex items-center gap-2 text-sm text-(--app-header) text-white! text-semibold!">
+      <div class="flex items-center gap-2 text-sm text-(--app-header) text-semibold!">
         <span class="text-lg">{{ selected.flag }}</span>
         <span class="font-medium">{{ selected.name }}</span>
       </div>
