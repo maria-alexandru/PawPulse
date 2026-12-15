@@ -7,13 +7,18 @@ Full-stack web application built with **Angular 22** (Frontend) and **Python Fla
 ```text
 PawPulse/
 ├── backend/            # Python Flask REST API
+│   ├── routes/         # Route blueprints (health, media, map entries)
 │   ├── venv/           # Python virtual environment
-│   ├── app.py          # Server entry point
-│   └── requirements.txt
-├── frontend/           # Angular 22 SPA
+│   ├── .env            # Local environment variables (gitignored)
+│   ├── app.py          # Server entry point and blueprint registration
+│   ├── models.py       # SQLAlchemy database models
+│   ├── requirements.txt
+│   └── README.md
+├── frontend/           # Angular 22
 │   ├── src/
 │   ├── angular.json
-│   └── package.json
+│   ├── package.json
+│   └── README.md
 ├── .gitignore
 └── README.md
 ```
