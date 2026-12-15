@@ -6,7 +6,14 @@ import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import { GeoCoords } from '../models/map-entry.model';
 import { environment } from '../../environments/environment';
-import { EVENT_MARKER_URL, LOST_ANIMAL_MARKER_URL, MAP_MARKER_SIZE } from '../../constants';
+import {
+  EVENT_MARKER_URL,
+  LOST_ANIMAL_MARKER_URL,
+  MAP_MARKER_HEIGHT,
+  MAP_MARKER_WIDTH,
+  PET_FRIENDLY_MARKER_URL,
+  VET_MARKER_URL,
+} from '../../constants';
 import PictureMarkerSymbol from '@arcgis/core/symbols/PictureMarkerSymbol';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
@@ -18,6 +25,8 @@ export class MapService {
   private view?: MapView;
   private alertsLayer?: FeatureLayer;
   private eventsLayer?: FeatureLayer;
+  private vetClinicsLayer?: FeatureLayer;
+  private petFriendlyLayer?: FeatureLayer;
 
   private readonly draftLayer = new GraphicsLayer();
   private draftGraphic: Graphic | null = null;
@@ -43,8 +52,8 @@ export class MapService {
       renderer: new SimpleRenderer({
         symbol: new PictureMarkerSymbol({
           url: LOST_ANIMAL_MARKER_URL,
-          width: MAP_MARKER_SIZE,
-          height: MAP_MARKER_SIZE,
+          width: MAP_MARKER_WIDTH,
+          height: MAP_MARKER_HEIGHT,
         }),
       }),
     });
@@ -55,15 +64,39 @@ export class MapService {
       renderer: new SimpleRenderer({
         symbol: new PictureMarkerSymbol({
           url: EVENT_MARKER_URL,
-          width: MAP_MARKER_SIZE,
-          height: MAP_MARKER_SIZE,
+          width: MAP_MARKER_WIDTH,
+          height: MAP_MARKER_HEIGHT,
+        }),
+      }),
+    });
+
+    this.vetClinicsLayer = new FeatureLayer({
+      url: environment.arcgis.vetClinicsLayerUrl,
+      outFields: ['*'],
+      renderer: new SimpleRenderer({
+        symbol: new PictureMarkerSymbol({
+          url: VET_MARKER_URL,
+          width: MAP_MARKER_WIDTH,
+          height: MAP_MARKER_HEIGHT,
+        }),
+      }),
+    });
+
+    this.petFriendlyLayer = new FeatureLayer({
+      url: environment.arcgis.petFriendlyLayerUrl,
+      outFields: ['*'],
+      renderer: new SimpleRenderer({
+        symbol: new PictureMarkerSymbol({
+          url: PET_FRIENDLY_MARKER_URL,
+          width: MAP_MARKER_WIDTH,
+          height: MAP_MARKER_HEIGHT,
         }),
       }),
     });
 
     this.map = new Map({
       basemap: 'streets-navigation-vector',
-      layers: [this.alertsLayer, this.eventsLayer],
+      layers: [this.alertsLayer, this.eventsLayer, this.vetClinicsLayer, this.petFriendlyLayer],
     });
 
     this.view = new MapView({
