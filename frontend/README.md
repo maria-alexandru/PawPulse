@@ -81,18 +81,16 @@ For more information on using the Angular CLI, including detailed command refere
 ## Project Structure
 
 ````
-## Project Structure
-
-```text
 src/
 ├── app/
-│   ├── core/                     # Core models and singleton services
+│   ├── core/                     # Core constants, models, and singleton services
+│   │   ├── constants/            # API endpoint constants (media, map entries, pets)
 │   │   ├── models/               # Data models and interfaces (map entries, payloads)
-│   │   └── services/             # ArcGIS map and layer management services
-│   ├── environments/             # Environment configuration (portal, layer URLs)
+│   │   └── services/             # ArcGIS map/layer management and backend media/API services
+│   ├── environments/             # Environment configuration (backend API base URL, portal, layer URLs)
 │   │   └── environment.ts
 │   ├── features/                 # Feature modules
-│   │   ├── alerts-evenets/        # Pet alert and event creation forms
+│   │   ├── alerts-events/        # Pet alert and event creation forms
 │   │   └── map/                  # Interactive ArcGIS map view
 │   ├── shared/                   # Reusable UI components (language switcher)
 │   ├── theme/                    # PrimeNG custom theme configuration

@@ -13,6 +13,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePicker } from 'primeng/datepicker';
 import { ButtonDirective } from 'primeng/button';
 import { CreateEventPinInput, GeoCoords } from '../../../core/models/map-entry.model';
+import { MediaService } from '../../../core/services/media.service';
+import { firstValueFrom } from 'rxjs';
 
 function validCoordRange(min: number, max: number) {
   return (control: AbstractControl<number | null>): ValidationErrors | null => {
@@ -36,6 +38,7 @@ function validCoordRange(min: number, max: number) {
 export class EventForm {
   private readonly fb: FormBuilder = inject(FormBuilder);
   private readonly translate = inject(TranslateService);
+  private readonly mediaService = inject(MediaService);
   private readonly langChange = toSignal(this.translate.onLangChange);
 
   readonly coords = input<GeoCoords | null>(null);
@@ -43,6 +46,9 @@ export class EventForm {
   readonly save = output<CreateEventPinInput>();
 
   protected readonly imagePreview = signal<string | null>(null);
+  protected readonly uploading = signal(false);
+  protected readonly uploadError = signal<string | null>(null);
+
   protected selectedFile: File | null = null;
 
   protected readonly form = this.fb.group({
@@ -104,14 +110,26 @@ export class EventForm {
       return;
     }
 
-    const previousUrl = this.imagePreview();
-    if (previousUrl) {
-      URL.revokeObjectURL(previousUrl);
+    const allowedTypes = ['image/jpeg', 'image/webp', 'image/png'];
+    const maxSize = 2 * 1024 * 1024;
+
+    this.uploadError.set(null);
+
+    if (!allowedTypes.includes(file.type)) {
+      this.uploadError.set('Only .jpg, .webp, and .png files are allowed.');
+      input.value = '';
+      return;
     }
 
+    if (file.size > maxSize) {
+      this.uploadError.set('File exceeds the 2 MB maximum size limit.');
+      input.value = '';
+      return;
+    }
+
+    this.revokePreviewUrl();
     this.selectedFile = file;
     this.imagePreview.set(URL.createObjectURL(file));
-
     this.form.patchValue({ image_url: file.name });
 
     input.value = '';
@@ -134,19 +152,37 @@ export class EventForm {
     this.close.emit();
   }
 
-  onSubmit() {
-    if (this.form.invalid) {
+  async onSubmit(): Promise<void> {
+    if (this.form.invalid || this.uploading()) {
       this.form.markAllAsTouched();
       return;
     }
 
     const value = this.form.getRawValue();
-
     const lat = Number(value.latitude);
     const lng = Number(value.longitude);
 
     if (Number.isNaN(lat) || Number.isNaN(lng)) {
       return;
+    }
+
+    this.uploadError.set(null);
+    let finalImageUrl: string | null = value.image_url || null;
+
+    if (this.selectedFile) {
+      this.uploading.set(true);
+      try {
+        const uploaded = await firstValueFrom(
+          this.mediaService.uploadPhoto(this.selectedFile, 'events'),
+        );
+        finalImageUrl = uploaded.url;
+        this.form.patchValue({ image_url: finalImageUrl });
+      } catch {
+        this.uploadError.set('Failed to upload image. Please try again.');
+        this.uploading.set(false);
+        return;
+      }
+      this.uploading.set(false);
     }
 
     this.save.emit({
@@ -156,10 +192,17 @@ export class EventForm {
       description: value.description,
       eventDate: value.event_date!,
       status: 'upcoming',
-      imageUrl: this.imagePreview(),
+      imageUrl: finalImageUrl,
       longitude: lng,
       latitude: lat,
     });
     this.onClose();
+  }
+
+  private revokePreviewUrl(): void {
+    const currentUrl = this.imagePreview();
+    if (currentUrl) {
+      URL.revokeObjectURL(currentUrl);
+    }
   }
 }
