@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <defs>
+
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5e1628" flood-opacity="0.28" />
+    </filter>
+
+
+    <filter id="pinkInnerShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="8" />
+      <feOffset dx="0" dy="6" result="offsetblur" />
+      <feFlood flood-color="#9e2240" flood-opacity="0.35" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <clipPath id="heartClip">
+      <path d="M 200 322
+               C 162 298, 92 252, 92 184
+               C 92 140, 125 112, 160 112
+               C 182 112, 195 123, 200 132
+               C 205 123, 218 112, 240 112
+               C 275 112, 308 140, 308 184
+               C 308 252, 238 298, 200 322 Z" />
+    </clipPath>
+  </defs>
+
+
+  <g fill="#87054a">
+    <circle cx="200" cy="218" r="182" />
+    <path d="M 148 378 L 191 434 Q 200 445 209 434 L 252 378 Z" />
+  </g>
+
+
+  <circle cx="200" cy="218" r="160" fill="#fa6c88" filter="url(#pinkInnerShadow)" />
+
+
+  <g filter="url(#dropShadow)">
+
+    <path d="M 200 322
+             C 162 298, 92 252, 92 184
+             C 92 140, 125 112, 160 112
+             C 182 112, 195 123, 200 132
+             C 205 123, 218 112, 240 112
+             C 275 112, 308 140, 308 184
+             C 308 252, 238 298, 200 322 Z" fill="#ffc2d1" />
+
+
+    <path d="M 232 110
+             C 275 122, 292 156, 290 198
+             C 288 248, 236 286, 188 316
+             L 202 326
+             L 318 280
+             L 318 108 Z" fill="#ff9ebb" clip-path="url(#heartClip)" />
+
+
+    <g fill="#f9f5de">
+
+      <path d="M 200 202
+               C 185 202, 179 216, 173 224
+               C 161 230, 159 248, 172 257
+               C 182 264, 192 257, 200 257
+               C 208 257, 218 264, 228 257
+               C 241 248, 239 230, 227 224
+               C 221 216, 215 202, 200 202 Z" />
+
+      <ellipse cx="151" cy="202" rx="13" ry="17.5" transform="rotate(-18 151 202)" />
+
+      <ellipse cx="179" cy="175" rx="14" ry="19.5" transform="rotate(-6 179 175)" />
+
+      <ellipse cx="221" cy="175" rx="14" ry="19.5" transform="rotate(6 221 175)" />
+
+      <ellipse cx="249" cy="202" rx="13" ry="17.5" transform="rotate(18 249 202)" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <defs>
+
+    <filter id="crossDropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0b6625" flood-opacity="0.32" />
+    </filter>
+
+
+    <filter id="greenInnerShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="8" />
+      <feOffset dx="0" dy="6" result="offsetblur" />
+      <feFlood flood-color="#0a5c22" flood-opacity="0.32" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <filter id="crossBevel" x="-10%" y="-10%" width="120%" height="120%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="4" />
+      <feOffset dx="0" dy="-5" result="offsetblur" />
+      <feFlood flood-color="#cfe8d7" flood-opacity="0.55" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+  </defs>
+
+
+  <g fill="#088214">
+    <circle cx="200" cy="216" r="184" />
+    <path d="M 136 376 L 176 426 Q 184 436 193 426 L 234 378 Z" />
+  </g>
+
+
+  <circle cx="200" cy="216" r="162" fill="#16c94b" filter="url(#greenInnerShadow)" />
+
+
+  <g filter="url(#crossDropShadow)">
+    <path d="M 172 116
+             H 228
+             A 14 14 0 0 1 242 130
+             V 174
+             H 286
+             A 14 14 0 0 1 300 188
+             V 244
+             A 14 14 0 0 1 286 258
+             H 242
+             V 302
+             A 14 14 0 0 1 228 316
+             H 172
+             A 14 14 0 0 1 158 302
+             V 258
+             H 114
+             A 14 14 0 0 1 100 244
+             V 188
+             A 14 14 0 0 1 114 174
+             H 158
+             V 130
+             A 14 14 0 0 1 172 116 Z" fill="#ffffff" filter="url(#crossBevel)" />
+  </g>
+</svg>
