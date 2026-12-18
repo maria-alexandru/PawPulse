@@ -1,13 +1,178 @@
-<div class="relative w-full h-screen overflow-hidden">
-  <div #mapContainer class="w-full h-full"></div>
-  <div class="fixed bottom-6 right-6 flex flex-col-reverse items-end gap-3">
+<div class="relative w-full h-dvh">
+  <div #mapContainer class="absolute inset-0"></div>
+
+  <div
+    class="fixed top-4 left-4 z-30 h-14 inline-grid items-center rounded-full bg-(--app-accent) shadow-xl transition-[grid-template-columns,padding,gap] ease-[cubic-bezier(0.22,1,0.36,1)]"
+    [style.transitionDuration]="barMode() === 'menu' ? '450ms' : '550ms'"
+    [style.grid-template-columns]="
+      barMode() === 'search'
+        ? '3rem minmax(12rem, 22rem)'
+        : barMode() === 'menu'
+          ? '3rem auto'
+          : '3.5rem 0fr'
+    "
+    [class.p-1]="barMode() !== 'collapsed'"
+    [class.pr-5]="barMode() === 'search'"
+    [class.pr-3]="barMode() === 'menu'"
+    [class.gap-3]="barMode() !== 'collapsed'"
+    [class.p-0]="barMode() === 'collapsed'"
+    [class.gap-0]="barMode() === 'collapsed'"
+  >
+    <!-- Logo -->
+    <button
+      type="button"
+      (click)="toggleSearch()"
+      [attr.aria-expanded]="barMode() === 'search'"
+      [attr.aria-label]="'map.search.toggleAriaLabel' | translate"
+      class="h-full w-full aspect-square rounded-full overflow-hidden shrink-0 bg-white flex items-center justify-center self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+    >
+      <img
+        [src]="LOGO_URL"
+        [alt]="'app.name' | translate"
+        class="w-full h-full object-cover transition-transform ease-out"
+        [style.transitionDuration]="barMode() === 'collapsed' ? '550ms' : '450ms'"
+        [class.scale-95]="barMode() !== 'collapsed'"
+      />
+    </button>
+
+    <div class="relative h-full min-w-0 flex items-center self-center">
+      <div
+        class="h-full flex items-center transition-[opacity,transform] ease-out"
+        [style.transitionDuration]="barMode() === 'search' ? '350ms' : '180ms'"
+        [style.transitionDelay]="barMode() === 'search' ? '200ms' : '0ms'"
+        [class.w-full]="barMode() === 'search'"
+        [class.w-0]="barMode() !== 'search'"
+        [class.overflow-hidden]="barMode() !== 'search'"
+        [class.invisible]="barMode() !== 'search'"
+        [class.opacity-100]="barMode() === 'search'"
+        [class.opacity-0]="barMode() !== 'search'"
+        [class.translate-x-0]="barMode() === 'search'"
+        [class.-translate-x-2]="barMode() !== 'search'"
+        [class.pointer-events-none]="barMode() !== 'search'"
+      >
+        <div #searchContainer class="map-search-host flex-1 min-w-0 flex items-center"></div>
+      </div>
+
+      <nav
+        [attr.aria-label]="'map.quickMenu.ariaLabel' | translate"
+        class="flex items-center gap-1 text-white transition-[opacity,transform] ease-out"
+        [style.transitionDuration]="barMode() === 'menu' ? '350ms' : '180ms'"
+        [style.transitionDelay]="barMode() === 'menu' ? '180ms' : '0ms'"
+        [class.w-0]="barMode() !== 'menu'"
+        [class.overflow-hidden]="barMode() !== 'menu'"
+        [class.invisible]="barMode() !== 'menu'"
+        [class.opacity-100]="barMode() === 'menu'"
+        [class.opacity-0]="barMode() !== 'menu'"
+        [class.translate-x-0]="barMode() === 'menu'"
+        [class.-translate-x-2]="barMode() !== 'menu'"
+        [class.pointer-events-none]="barMode() !== 'menu'"
+      >
+        <button
+          type="button"
+          (click)="openSearchFromMenu()"
+          class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          {{ 'map.quickMenu.search' | translate }}
+        </button>
+        <button
+          type="button"
+          (click)="openHome()"
+          class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          {{ 'map.quickMenu.home' | translate }}
+        </button>
+        <button
+          type="button"
+          (click)="openVet()"
+          class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          {{ 'map.quickMenu.vet' | translate }}
+        </button>
+        <button
+          type="button"
+          (click)="openProfile()"
+          class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+        >
+          {{ 'map.quickMenu.profile' | translate }}
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  @if (routingService.loading()) {
+    <div
+      class="fixed top-4 right-4 z-20 backdrop-blur rounded-2xl shadow-xl border px-4 py-2.5 text-xs font-medium"
+      [style.backgroundColor]="'var(--app-card)'"
+      [style.borderColor]="'var(--app-border)'"
+      [style.color]="'var(--app-header)'"
+    >
+      {{ 'map.routing.calculating' | translate }}
+    </div>
+  }
+
+  @if (routingService.error(); as err) {
+    <div
+      class="fixed top-4 right-4 z-20 max-w-xs bg-red-50 border border-red-200 text-red-700 rounded-2xl shadow-xl p-3 text-xs flex items-center justify-between gap-3"
+    >
+      <span>{{ err }}</span>
+      <button
+        type="button"
+        class="font-semibold underline shrink-0 cursor-pointer"
+        (click)="routingService.clearRoute()"
+      >
+        {{ 'buttons.close' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (routingService.steps().length > 0) {
+    <div
+      class="fixed top-4 right-4 bottom-24 z-20 w-80 max-h-[65vh] overflow-y-auto backdrop-blur rounded-2xl shadow-xl border p-3.5"
+      [style.backgroundColor]="'var(--app-card)'"
+      [style.borderColor]="'var(--app-border)'"
+    >
+      <div
+        class="flex items-center justify-between mb-2.5 pb-2 border-b"
+        [style.borderColor]="'var(--app-border)'"
+      >
+        <div class="text-sm font-semibold" [style.color]="'var(--app-primary)'">
+          {{ routingService.summary()?.distanceKm }} {{ 'units.km' | translate }}
+          · {{ routingService.summary()?.durationMinutes }} {{ 'units.min' | translate }}
+        </div>
+        <button
+          type="button"
+          class="text-xs font-medium hover:underline cursor-pointer"
+          [style.color]="'var(--app-header)'"
+          (click)="routingService.clearRoute()"
+        >
+          {{ 'buttons.close' | translate }}
+        </button>
+      </div>
+
+      <ol
+        class="flex flex-col gap-2 text-xs list-decimal list-inside marker:text-(--app-primary) marker:font-semibold"
+        [style.color]="'var(--app-header)'"
+      >
+        @for (step of routingService.steps(); track $index) {
+          <li>
+            {{ step.text }}
+            @if (step.lengthKm > 0) {
+              <span class="text-slate-400">({{ step.lengthKm }} {{ 'units.km' | translate }})</span>
+            }
+          </li>
+        }
+      </ol>
+    </div>
+  }
+
+  <div class="fixed bottom-6 right-6 z-20 flex flex-col-reverse items-end gap-3">
     <button
       class="w-12 h-12 text-white rounded-full"
       pButton
       type="button"
-      icon="pi pi-plus"
       [rounded]="true"
       size="large"
+      [attr.aria-label]="'map.actions.addPinAriaLabel' | translate"
       (click)="toggleDisplayAdd()"
     >
       <i class="pi pi-plus"></i>
@@ -15,8 +180,8 @@
 
     @if (displayAddOptions()) {
       <div
-        class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40">
-
+        class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40"
+      >
         <button
           class="text-white rounded-full"
           pButton
@@ -41,10 +206,16 @@
   </div>
 
   @if (activeForm() === 'event') {
-    <app-event-form (save)="onSavePin($event)" (close)="closeForm()"
-                    [coords]="this.mapService.pickedCoords()" />
+    <app-event-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
   } @else if (activeForm() === 'alert') {
-    <app-alert-form (save)="onSavePin($event)" (close)="closeForm()"
-                    [coords]="this.mapService.pickedCoords()" />
+    <app-alert-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
   }
 </div>

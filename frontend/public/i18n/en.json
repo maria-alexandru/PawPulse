@@ -1,9 +1,17 @@
 {
+  "app": {
+    "name": "PawPulse"
+  },
+  "units": {
+    "km": "km",
+    "min": "min"
+  },
   "addAlert": "Add new alert",
   "addEvent": "Add new event",
   "buttons": {
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "form": {
     "title": "Title",
@@ -48,5 +56,52 @@
   },
   "alert": {
     "new": "New alert"
+  },
+  "map": {
+    "actions": {
+      "addPinAriaLabel": "Add alert or event"
+    },
+    "quickMenu": {
+      "ariaLabel": "Quick menu",
+      "search": "Search",
+      "home": "Home",
+      "vet": "Vet",
+      "profile": "Profile"
+    },
+    "search": {
+      "toggleAriaLabel": "Toggle search bar",
+      "globalSearch": "Global Search",
+      "placeholder": "Search for restaurants, cafes, hotels...",
+      "navigateFromMyLocation": "Navigate",
+      "categories": {
+        "coffee_shop": "Coffee Shop",
+        "restaurant": "Restaurant",
+        "pharmacy": "Pharmacy",
+        "park": "Park",
+        "veterinary": "Veterinary Clinic",
+        "pet_store": "Pet Store"
+      }
+    },
+    "routing": {
+      "mapNotInitialized": "The map is not initialized.",
+      "routeCalculationFailed": "The route could not be calculated.",
+      "routeCalculationError": "Error calculating the route.",
+      "geolocationNotSupported": "Geolocation is not supported by this browser.",
+      "currentLocationFailed": "Could not retrieve the current location.",
+      "calculating": "Calculating route to selected location..."
+    },
+    "popup": {
+      "kinds": {
+        "alert": "Alert",
+        "event": "Event",
+        "vet": "Vet Clinic",
+        "petFriendly": "Pet Friendly"
+      },
+      "details": {
+        "species": "Species",
+        "breed": "Breed",
+        "phone": "Phone"
+      }
+    }
   }
 }
