@@ -8,6 +8,7 @@ from routes.health import health_bp
 from routes.media import media_bp
 from routes.map_entries import map_entries_bp
 from routes.reviews import reviews_bp
+from routes.places_filter import places_bp
 
 load_dotenv()
 
@@ -41,6 +42,7 @@ app.register_blueprint(health_bp)
 app.register_blueprint(media_bp)
 app.register_blueprint(map_entries_bp)
 app.register_blueprint(reviews_bp)
+app.register_blueprint(places_bp)
 
 @app.route("/api/health", methods=["GET"])
 def health_check():

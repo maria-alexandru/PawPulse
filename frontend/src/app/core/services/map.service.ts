@@ -27,6 +27,7 @@ import { MapPopupService, PopupPinKind } from './map-pop-up.service';
 import { RoutingService } from './routing.service';
 import { UserLocationService } from './user-location.service';
 import { MapSearchService } from './map-search.service';
+import { MapFilterService } from './map-filter.service';
 
 @Injectable({ providedIn: 'root' })
 export class MapService {
@@ -34,6 +35,7 @@ export class MapService {
   private readonly routingService = inject(RoutingService);
   private readonly userLocationService = inject(UserLocationService);
   private readonly mapSearchService = inject(MapSearchService);
+  private readonly filterService = inject(MapFilterService);
   private readonly translate = inject(TranslateService);
 
   private map?: Map;
@@ -141,6 +143,23 @@ export class MapService {
         this.petFriendlyLayer.when(),
         this.vetClinicsLayer.when(),
       ]);
+
+      this.filterService.attachLayers({
+        alerts: this.alertsLayer,
+        events: this.eventsLayer,
+        vets: this.vetClinicsLayer,
+        petFriendly: this.petFriendlyLayer,
+      });
+
+      const [vetView, petView] = await Promise.all([
+        this.view.whenLayerView(this.vetClinicsLayer),
+        this.view.whenLayerView(this.petFriendlyLayer),
+      ]);
+
+      this.filterService.attachLayerViews({
+        vets: vetView,
+        petFriendly: petView,
+      });
     } catch (err) {
       console.error('Error when loading feature layers:', err);
     }
@@ -175,6 +194,8 @@ export class MapService {
   destroyMap(): void {
     this.popupAbortController?.abort();
     this.popupAbortController = undefined;
+
+    this.filterService.detachLayers();
 
     this.view?.destroy();
     this.view = undefined;

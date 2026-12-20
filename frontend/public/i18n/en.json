@@ -11,7 +11,8 @@
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "reset": "Reset"
   },
   "form": {
     "title": "Title",
@@ -115,6 +116,57 @@
         "commentPlaceholder": "Write your review (optional)",
         "submit": "Send",
         "starAria": "{{count}} stars"
+      }
+    },
+    "categories": {
+      "vet": "Vet clinics",
+      "petFriendly": "Pet-friendly",
+      "alert": "Alerts",
+      "event": "Events"
+    },
+    "filters": {
+      "toggleAriaLabel": "Filter map items",
+      "title": "Map filters",
+      "status": "Status",
+      "statusOptions": {
+        "all": "All",
+        "active": "Active",
+        "resolved": "Resolved"
+      },
+      "fromDate": "From date",
+      "alertsSection": "Alert details",
+      "openNow": "Open now",
+      "species": "Species",
+      "breed": "Breed",
+      "color": "Color",
+      "openingHours": "Opening hours",
+      "openingHoursPlaceholder": "e.g. 24/7, Mon-Fri",
+      "eventsSection": "Events",
+      "toDate": "To date",
+      "invalidDateRange": "Start date must be earlier than or equal to end date.",
+      "eventCategoryPlaceholder": "Event category (e.g. adoption, contest)",
+      "minRating": "Min rating",
+      "anyRating": "Any",
+      "minReviews": "Min reviews",
+      "anyReviews": "Any",
+      "vetSection": "Vet clinics",
+      "petFriendlySection": "Pet-friendly places",
+      "eventCategories": {
+        "adoption": "Adoption",
+        "contest": "Contest",
+        "meetup": "Meetup",
+        "workshop": "Workshop"
+      },
+      "day": "Day",
+      "anyDay": "Any",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
       }
     }
   }

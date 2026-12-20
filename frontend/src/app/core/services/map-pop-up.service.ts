@@ -7,17 +7,19 @@ import { ReviewsResponse, ReviewsService } from './review.service';
 
 export type PopupPinKind = 'alert' | 'event' | 'vet' | 'petFriendly';
 
+export interface MapLayerSet {
+  alerts?: FeatureLayer;
+  events?: FeatureLayer;
+  vets?: FeatureLayer;
+  petFriendly?: FeatureLayer;
+}
+
 @Injectable({ providedIn: 'root' })
 export class MapPopupService {
   private readonly translate = inject(TranslateService);
   private readonly reviewsApi = inject(ReviewsService);
 
-  updateLayerTemplates(layers: {
-    alerts?: FeatureLayer;
-    events?: FeatureLayer;
-    vets?: FeatureLayer;
-    petFriendly?: FeatureLayer;
-  }): void {
+  updateLayerTemplates(layers: MapLayerSet): void {
     if (layers.alerts) {
       layers.alerts.popupTemplate = this.buildTemplate('alert');
     }
