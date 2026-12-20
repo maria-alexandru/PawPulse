@@ -178,6 +178,37 @@
       <i class="pi pi-plus"></i>
     </button>
 
+    <button
+      class="w-12 h-12 text-white rounded-full flex items-center justify-center"
+      pButton
+      type="button"
+      [rounded]="true"
+      size="large"
+      [disabled]="locating()"
+      [attr.aria-busy]="locating()"
+      [attr.aria-label]="'map.actions.locateMeAriaLabel' | translate"
+      (click)="locateMe()"
+    >
+      @if (locating()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </svg>
+      }
+    </button>
+
     @if (displayAddOptions()) {
       <div
         class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40"
