@@ -11,7 +11,8 @@
   "buttons": {
     "save": "Salvează",
     "cancel": "Anulează",
-    "close": "Închide"
+    "close": "Închide",
+    "reset": "Resetează"
   },
   "form": {
     "title": "Titlu",
@@ -115,6 +116,57 @@
         "commentPlaceholder": "Scrie recenzia",
         "submit": "Trimite",
         "starAria": "{{count}} stele"
+      }
+    },
+    "categories": {
+      "vet": "Clinici vet",
+      "petFriendly": "Pet-friendly",
+      "alert": "Alerte",
+      "event": "Evenimente"
+    },
+    "filters": {
+      "toggleAriaLabel": "Filtrează obiectivele de pe hartă",
+      "title": "Filtre hartă",
+      "status": "Status",
+      "statusOptions": {
+        "all": "Toate",
+        "active": "Active",
+        "resolved": "Rezolvate"
+      },
+      "fromDate": "Începând cu data",
+      "alertsSection": "Detalii alerte",
+      "openNow": "Deschis acum",
+      "species": "Specie",
+      "breed": "Rasă",
+      "color": "Culoare",
+      "openingHours": "Program",
+      "openingHoursPlaceholder": "ex. 24/7, L-V",
+      "eventsSection": "Evenimente",
+      "toDate": "Până la data",
+      "invalidDateRange": "Data de început trebuie să fie anterioară sau egală cu data de sfârșit.",
+      "eventCategoryPlaceholder": "Categorie eveniment (ex. adopții, concurs)",
+      "minRating": "Scor minim",
+      "anyRating": "Oricât",
+      "minReviews": "Nr. minim recenzii",
+      "anyReviews": "Oricâte",
+      "vetSection": "Clinici veterinare",
+      "petFriendlySection": "Locații pet-friendly",
+      "eventCategories": {
+        "adoption": "Adopții",
+        "contest": "Concursuri",
+        "meetup": "Întâlniri",
+        "workshop": "Workshop"
+      },
+      "day": "Ziua",
+      "anyDay": "Oricare",
+      "days": {
+        "mon": "Lu",
+        "tue": "Ma",
+        "wed": "Mi",
+        "thu": "Jo",
+        "fri": "Vi",
+        "sat": "Sâ",
+        "sun": "Du"
       }
     }
   }

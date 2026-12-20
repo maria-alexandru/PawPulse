@@ -1,0 +1,113 @@
+<div
+  class="fixed top-4 left-4 z-30 h-14 inline-grid items-center rounded-full bg-(--app-accent) shadow-xl transition-[grid-template-columns,padding,gap] ease-[cubic-bezier(0.22,1,0.36,1)]"
+  [style.transitionDuration]="barMode() === 'menu' ? '450ms' : '550ms'"
+  [style.grid-template-columns]="
+    barMode() === 'search'
+      ? '3rem minmax(14rem, 25rem)'
+      : barMode() === 'menu'
+        ? '3rem auto'
+        : '3.5rem 0fr'
+  "
+  [class.p-1]="barMode() !== 'collapsed'"
+  [class.pr-2.5]="barMode() === 'search'"
+  [class.pr-3]="barMode() === 'menu'"
+  [class.gap-3]="barMode() !== 'collapsed'"
+  [class.p-0]="barMode() === 'collapsed'"
+  [class.gap-0]="barMode() === 'collapsed'"
+>
+  <!-- Logo -->
+  <button
+    type="button"
+    (click)="toggleSearch.emit()"
+    [attr.aria-expanded]="barMode() === 'search'"
+    [attr.aria-label]="'map.search.toggleAriaLabel' | translate"
+    class="h-full w-full aspect-square rounded-full overflow-hidden shrink-0 bg-white flex items-center justify-center self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+  >
+    <img
+      [src]="logoUrl()"
+      [alt]="'app.name' | translate"
+      class="w-full h-full object-cover transition-transform ease-out"
+      [style.transitionDuration]="barMode() === 'collapsed' ? '550ms' : '450ms'"
+      [class.scale-95]="barMode() !== 'collapsed'"
+    />
+  </button>
+
+  <div class="relative h-full min-w-0 flex items-center self-center">
+    <div
+      class="h-full flex items-center gap-1.5 transition-[opacity,transform] ease-out"
+      [style.transitionDuration]="barMode() === 'search' ? '350ms' : '180ms'"
+      [style.transitionDelay]="barMode() === 'search' ? '200ms' : '0ms'"
+      [class.w-full]="barMode() === 'search'"
+      [class.w-0]="barMode() !== 'search'"
+      [class.overflow-hidden]="barMode() !== 'search'"
+      [class.invisible]="barMode() !== 'search'"
+      [class.opacity-100]="barMode() === 'search'"
+      [class.opacity-0]="barMode() !== 'search'"
+      [class.translate-x-0]="barMode() === 'search'"
+      [class.-translate-x-2]="barMode() !== 'search'"
+      [class.pointer-events-none]="barMode() !== 'search'"
+    >
+      <div #searchContainer class="map-search-host flex-1 min-w-0 flex items-center"></div>
+
+      <button
+        type="button"
+        (click)="toggleFilter.emit()"
+        [attr.aria-expanded]="filterOpen()"
+        [attr.aria-label]="'map.filters.toggleAriaLabel' | translate"
+        class="relative h-9 w-9 shrink-0 rounded-full text-white flex items-center justify-center hover:bg-white/15 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        [class.bg-teal-800]="hasActiveFilters() || filterOpen()"
+      >
+        <i class="pi pi-filter text-sm" aria-hidden="true"></i>
+        @if (hasActiveFilters()) {
+          <span
+            class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-300 ring-2 ring-(--app-accent)"
+          ></span>
+        }
+      </button>
+    </div>
+
+    <nav
+      [attr.aria-label]="'map.quickMenu.ariaLabel' | translate"
+      class="flex items-center gap-1 text-white transition-[opacity,transform] ease-out"
+      [style.transitionDuration]="barMode() === 'menu' ? '350ms' : '180ms'"
+      [style.transitionDelay]="barMode() === 'menu' ? '180ms' : '0ms'"
+      [class.w-0]="barMode() !== 'menu'"
+      [class.overflow-hidden]="barMode() !== 'menu'"
+      [class.invisible]="barMode() !== 'menu'"
+      [class.opacity-100]="barMode() === 'menu'"
+      [class.opacity-0]="barMode() !== 'menu'"
+      [class.translate-x-0]="barMode() === 'menu'"
+      [class.-translate-x-2]="barMode() !== 'menu'"
+      [class.pointer-events-none]="barMode() !== 'menu'"
+    >
+      <button
+        type="button"
+        (click)="openSearchFromMenu.emit()"
+        class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+      >
+        {{ 'map.quickMenu.search' | translate }}
+      </button>
+      <button
+        type="button"
+        (click)="navigate.emit('/')"
+        class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+      >
+        {{ 'map.quickMenu.home' | translate }}
+      </button>
+      <button
+        type="button"
+        (click)="navigate.emit('/vet')"
+        class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+      >
+        {{ 'map.quickMenu.vet' | translate }}
+      </button>
+      <button
+        type="button"
+        (click)="navigate.emit('/profile')"
+        class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-medium hover:bg-white/15 transition-colors cursor-pointer"
+      >
+        {{ 'map.quickMenu.profile' | translate }}
+      </button>
+    </nav>
+  </div>
+</div>

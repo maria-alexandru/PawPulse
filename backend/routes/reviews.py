@@ -6,6 +6,64 @@ from models import Review, User, db
 
 reviews_bp = Blueprint("reviews", __name__, url_prefix="/api/reviews")
 
+ALLOWED_KINDS = {"vet", "petFriendly"}
+
+
+@reviews_bp.get("/filter")
+def filter_reviews():
+    kind = (request.args.get("kind") or "").strip()
+    if kind not in ALLOWED_KINDS:
+        return jsonify({"error": "Invalid kind"}), 400
+
+    try:
+        min_rating = float(request.args.get("min_rating", "0"))
+        min_reviews = int(request.args.get("min_reviews", "0"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Invalid numeric filter"}), 400
+
+    min_rating = max(0.0, min(5.0, min_rating))
+    min_reviews = max(0, min_reviews)
+
+    avg_expr = func.avg(Review.rating)
+    count_expr = func.count(Review.id)
+
+    query = (
+        db.session.query(
+            Review.location_ref,
+            avg_expr.label("average_rating"),
+            count_expr.label("count"),
+        )
+        .filter(Review.location_ref.like(f"{kind}:%"))
+        .group_by(Review.location_ref)
+    )
+
+    having_clauses = []
+    if min_rating > 0:
+        having_clauses.append(avg_expr >= min_rating)
+    if min_reviews > 0:
+        having_clauses.append(count_expr >= min_reviews)
+
+    if having_clauses:
+        query = query.having(*having_clauses)
+
+    rows = query.all()
+
+    items = []
+    for location_ref, average_rating, count in rows:
+        parts = location_ref.split(":", 1)
+        if len(parts) != 2 or not parts[1].isdigit():
+            continue
+        items.append(
+            {
+                "location_ref": location_ref,
+                "oid": int(parts[1]),
+                "average_rating": round(float(average_rating), 2),
+                "count": int(count),
+            }
+        )
+
+    return jsonify({"items": items})
+
 
 def _resolve_author_id() -> uuid.UUID | None:
     """Temporary (no auth): read X-User-Id or body author_id; otherwise fall back to the first user in DB."""
