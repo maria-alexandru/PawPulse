@@ -7,37 +7,34 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MapService } from '../../../core/services/map.service';
-import {
-  DayOfWeek,
-  MapFilterService,
-  MapLayerCategory,
-  MapStatusFilter,
-} from '../../../core/services/map-filter.service';
+import { MapFilterService } from '../../../core/services/map-filter.service';
 import { MapEntriesService } from '../../../core/services/map-entries.service';
 import { RoutingService } from '../../../core/services/routing.service';
 import { CreatePinInput } from '../../../core/models/map-entry.model';
 import { EventForm } from '../../alerts-events/event-form/event-form';
 import { AlertForm } from '../../alerts-events/alert-form/alert-form';
 import { LOGO_URL } from '../../../constants';
-import { Router } from '@angular/router';
+import { BarMode, MapTopBar } from '../../../components/map-top-bar/map-top-bar';
+import { MapFiltersPopover } from '../../../components/map-filters-popover/map-filters-popover';
 
 export type AddOptionType = 'alert' | 'event';
-export type BarMode = 'search' | 'menu' | 'collapsed';
 
 const COLLAPSE_DURATION_MS = 400;
 
+class MapNavTarget {}
+
 @Component({
-  imports: [ButtonDirective, EventForm, TranslatePipe, AlertForm],
+  imports: [ButtonDirective, EventForm, TranslatePipe, AlertForm, MapTopBar, MapFiltersPopover],
   selector: 'app-map-view',
   templateUrl: './map-view.html',
 })
 export class MapView implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer');
-  private readonly searchContainer = viewChild<ElementRef<HTMLDivElement>>('searchContainer');
 
   protected readonly mapService = inject(MapService);
   protected readonly mapFilterService = inject(MapFilterService);
@@ -53,58 +50,44 @@ export class MapView implements AfterViewInit, OnDestroy {
   protected readonly locationError = signal<string | null>(null);
 
   protected readonly filterOpen = signal(false);
-
-  protected readonly categoryOptions: ReadonlyArray<{ key: MapLayerCategory; label: string }> = [
-    { key: 'vet', label: 'map.categories.vet' },
-    { key: 'petFriendly', label: 'map.categories.petFriendly' },
-    { key: 'alert', label: 'map.categories.alert' },
-    { key: 'event', label: 'map.categories.event' },
-  ];
-
-  protected readonly statusOptions: ReadonlyArray<MapStatusFilter> = ['all', 'active', 'resolved'];
-
-  // Adjust values to match the exact category values stored in your ArcGIS events layer
-  protected readonly eventCategoryPills: ReadonlyArray<{ value: string; label: string }> = [
-    { value: 'adoption', label: 'map.filters.eventCategories.adoption' },
-    { value: 'contest', label: 'map.filters.eventCategories.contest' },
-    { value: 'meetup', label: 'map.filters.eventCategories.meetup' },
-    { value: 'workshop', label: 'map.filters.eventCategories.workshop' },
-  ];
-
-  protected readonly dayOptions: ReadonlyArray<{ value: DayOfWeek; label: string }> = [
-    { value: 1, label: 'map.filters.days.mon' },
-    { value: 2, label: 'map.filters.days.tue' },
-    { value: 3, label: 'map.filters.days.wed' },
-    { value: 4, label: 'map.filters.days.thu' },
-    { value: 5, label: 'map.filters.days.fri' },
-    { value: 6, label: 'map.filters.days.sat' },
-    { value: 0, label: 'map.filters.days.sun' },
-  ];
-
-  protected readonly minRatingOptions: ReadonlyArray<number> = [0, 3, 4, 4.5];
-  protected readonly minReviewsOptions: ReadonlyArray<number> = [0, 1, 5, 10];
-
   protected readonly LOGO_URL = LOGO_URL;
-
   readonly barMode = signal<BarMode>('search');
 
   private transitionTimer: ReturnType<typeof setTimeout> | null = null;
+  private mapReady = false;
+  private pendingSearchHost: HTMLDivElement | null = null;
 
   async ngAfterViewInit(): Promise<void> {
     const mapEl = this.mapContainer()?.nativeElement;
-    if (mapEl) {
-      await this.mapService.initMap(mapEl);
-    }
+    if (!mapEl) return;
 
-    const searchEl = this.searchContainer()?.nativeElement;
-    if (searchEl) {
-      this.mapService.initSearch(searchEl);
+    try {
+      await this.mapService.initMap(mapEl);
+      this.mapReady = true;
+
+      if (this.pendingSearchHost) {
+        const host = this.pendingSearchHost;
+        this.pendingSearchHost = null;
+        this.mapService.initSearch(host);
+      }
+    } catch (err) {
+      console.error('Failed to initialize map:', err);
     }
   }
 
   ngOnDestroy(): void {
     this.clearTransitionTimer();
+    this.pendingSearchHost = null;
+    this.mapReady = false;
     this.mapService.destroyMap();
+  }
+
+  onSearchHostReady(searchEl: HTMLDivElement): void {
+    if (!this.mapReady) {
+      this.pendingSearchHost = searchEl;
+      return;
+    }
+    this.mapService.initSearch(searchEl);
   }
 
   toggleSearch(): void {
@@ -123,72 +106,8 @@ export class MapView implements AfterViewInit, OnDestroy {
     this.filterOpen.set(false);
   }
 
-  onEventDateChange(field: 'fromDate' | 'toDate', event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.mapFilterService.setEventFilter({ [field]: input.value });
-  }
-
-  onAlertFieldChange(field: 'species' | 'breed' | 'color', event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.mapFilterService.setAlertFilter({ [field]: input.value });
-  }
-
-  onVetOpeningHoursChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.mapFilterService.setVetFilter({ rawText: input.value });
-  }
-
-  onVetDayChange(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    const raw = select.value;
-    if (raw === '') {
-      this.mapFilterService.setVetFilter({ day: undefined });
-      return;
-    }
-    this.mapFilterService.setVetFilter({ day: Number(raw) as DayOfWeek });
-  }
-
-  onVetMinRatingSelect(rating: number): void {
-    this.mapFilterService.setVetFilter({ minRating: rating });
-  }
-
-  onVetMinReviewsSelect(count: number): void {
-    this.mapFilterService.setVetFilter({ minReviews: count });
-  }
-
-  onPetFriendlyOpeningHoursChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.mapFilterService.setPetFriendlyFilter({ rawText: input.value });
-  }
-
-  onPetFriendlyDayChange(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    const raw = select.value;
-    if (raw === '') {
-      this.mapFilterService.setPetFriendlyFilter({ day: undefined });
-      return;
-    }
-    this.mapFilterService.setPetFriendlyFilter({ day: Number(raw) as DayOfWeek });
-  }
-
-  onPetFriendlyMinRatingSelect(rating: number): void {
-    this.mapFilterService.setPetFriendlyFilter({ minRating: rating });
-  }
-
-  onPetFriendlyMinReviewsSelect(count: number): void {
-    this.mapFilterService.setPetFriendlyFilter({ minReviews: count });
-  }
-
-  openHome(): void {
-    void this.router.navigate(['/']);
-  }
-
-  openProfile(): void {
-    void this.router.navigate(['/profile']);
-  }
-
-  openVet(): void {
-    void this.router.navigate(['/vet']);
+  navigateTo(target: MapNavTarget): void {
+    void this.router.navigate([target]);
   }
 
   toggleDisplayAdd(): void {
