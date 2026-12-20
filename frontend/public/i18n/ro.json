@@ -98,9 +98,23 @@
         "petFriendly": "Prietenos cu animalele"
       },
       "details": {
+        "status": "Status",
+        "category": "Categorie",
+        "date": "Data",
         "species": "Specie",
         "breed": "Rasă",
+        "color": "Culoare",
         "phone": "Telefon"
+      },
+      "reviews": {
+        "title": "Recenzii",
+        "empty": "Fără recenzii",
+        "loading": "Se încarcă recenziile...",
+        "loadError": "Nu s-au putut încărca recenziile.",
+        "saveError": "Eroare la salvarea recenziei.",
+        "commentPlaceholder": "Scrie recenzia",
+        "submit": "Trimite",
+        "starAria": "{{count}} stele"
       }
     }
   }

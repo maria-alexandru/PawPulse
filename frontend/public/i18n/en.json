@@ -98,9 +98,23 @@
         "petFriendly": "Pet Friendly"
       },
       "details": {
+        "status": "Status",
+        "category": "Category",
+        "date": "Date",
         "species": "Species",
         "breed": "Breed",
+        "color": "Color",
         "phone": "Phone"
+      },
+      "reviews": {
+        "title": "Reviews",
+        "empty": "No reviews yet",
+        "loading": "Loading reviews...",
+        "loadError": "Could not load reviews.",
+        "saveError": "Failed to save review.",
+        "commentPlaceholder": "Write your review (optional)",
+        "submit": "Send",
+        "starAria": "{{count}} stars"
       }
     }
   }
