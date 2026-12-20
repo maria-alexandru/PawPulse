@@ -1,11 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
-@import 'tailwindcss';
-@import 'primeicons/primeicons.css';
+@import "@arcgis/core/assets/esri/themes/light/main.css";
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
 
 :root {
   --app-primary: #AB5280;
   --app-primary-hover: #8F4169;
   --app-accent: #1F6E7A;
+  --app-accent-light: #84bfcc;
   --app-background: #F7D5E9;
   --app-card: #FFFFFF;
   --app-header: #2B2C43;
@@ -17,5 +18,397 @@
 }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: "Nunito", sans-serif;
+}
+
+/* Popup & directions */
+
+.esri-view .esri-popup {
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 50 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 12px 26px rgba(43, 44, 67, 0.16));
+}
+
+.esri-view .esri-popup__main-container {
+  background: #ffffff !important;
+  border: 2px solid var(--app-primary) !important;
+  border-radius: 20px !important;
+  clip-path: inset(0 round 20px);
+  box-shadow: none !important;
+  overflow: hidden;
+  max-width: 340px;
+  width: min(340px, 88vw);
+  padding: 6px 4px 8px;
+}
+
+.esri-view .esri-popup__pointer,
+.esri-view .esri-popup__pointer-direction {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.esri-view .esri-popup__pointer-direction {
+  background-color: #ffffff !important;
+}
+
+.esri-view .esri-popup--is-docked-bottom-left .esri-popup__main-container {
+  max-height: 40vh;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+}
+
+.esri-view .esri-popup__header {
+  padding: 12px 14px 8px !important;
+  align-items: center;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+.esri-view .esri-popup__header-title {
+  font-family: "Nunito", sans-serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  letter-spacing: -0.01em;
+}
+
+.esri-view .esri-popup__header-buttons .esri-popup__button {
+  color: #64748b !important;
+  border-radius: 10px !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.esri-view .esri-popup__header-buttons .esri-popup__button:hover {
+  background-color: #fdf2f8 !important;
+  color: var(--app-primary, #AB5280) !important;
+}
+
+.esri-view .esri-popup__content {
+  margin: 0 14px 12px !important;
+  padding: 0 !important;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #1e293b !important;
+}
+
+.esri-view .esri-feature-content,
+.esri-view .esri-features__container,
+.esri-view .esri-features__heading {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.esri-view .esri-features__content-container {
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 0 0 !important;
+  box-shadow: none !important;
+}
+
+.esri-view .esri-features__navigation,
+.esri-view .esri-popup__inline-actions-container {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding: 2px 14px 6px !important;
+}
+
+.esri-view .esri-popup__inline-actions-container .esri-popup__button {
+  background-color: #fdf2f8 !important;
+  color: var(--app-primary, #AB5280) !important;
+  border-radius: 10px !important;
+  border: 1px solid #E8C2D6 !important;
+  padding: 4px 10px !important;
+}
+
+.esri-view .esri-popup__inline-actions-container .esri-popup__button:hover {
+  background-color: var(--app-primary, #AB5280) !important;
+  color: #ffffff !important;
+}
+
+.esri-view .esri-popup__footer {
+  display: none;
+}
+
+/* Directions action inside popup content */
+@layer components {
+  .esri-view .esri-features__content-container [data-action="get-directions"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: auto !important;
+    padding: 7px 14px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    font-family: "Nunito", sans-serif !important;
+    font-size: 0.8125rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: opacity 0.15s ease, transform 0.1s ease !important;
+  }
+
+  .esri-view .esri-features__content-container [data-action="get-directions"]:active {
+    transform: scale(0.97) !important;
+  }
+}
+
+/* Focus outline cleanup */
+
+.esri-view:focus,
+.esri-view:focus-visible,
+.esri-view-root:focus,
+.esri-view-surface,
+.esri-view .esri-view-surface--touch-none:focus::after,
+.esri-view .esri-view-surface:focus::after,
+.esri-view .esri-view-surface:focus-visible::after,
+.esri-view .esri-view-surface--inset-outline:focus::after {
+  outline: none !important;
+}
+
+/* Search host */
+
+.map-search-host {
+  position: relative;
+  z-index: 1000;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  --calcite-color-foreground-1: transparent;
+  --calcite-color-foreground-2: transparent;
+  --calcite-color-foreground-3: transparent;
+  --calcite-color-text-1: #ffffff;
+  --calcite-color-text-2: #ffffff;
+  --calcite-color-border-1: transparent;
+  --calcite-color-border-2: transparent;
+  --calcite-color-brand: transparent !important;
+  --calcite-color-brand-hover: transparent !important;
+  --calcite-color-focus: transparent !important;
+}
+
+.map-search-host .esri-search,
+.map-search-host .esri-search__container,
+.map-search-host .esri-search__form,
+.map-search-host .esri-search__form:focus-within {
+  position: relative;
+  z-index: 1001;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  padding-bottom: 4px;
+}
+
+.map-search-host .esri-search__form::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Subtle bottom divider inside the search input */
+.map-search-host .esri-search__form::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 8px;
+  right: 16px;
+  bottom: 4px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.map-search-host .esri-search__submit-button,
+.map-search-host calcite-autocomplete [slot*="header"],
+.map-search-host calcite-autocomplete [heading],
+.map-search-host .esri-search__suggestions-menu .esri-header,
+.map-search-host calcite-autocomplete-item-group {
+  display: none !important;
+}
+
+.map-search-host .esri-search__input-container,
+.map-search-host .esri-search__input-container *,
+.map-search-host calcite-input {
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.map-search-host calcite-autocomplete,
+.map-search-host calcite-autocomplete calcite-input,
+.map-search-host calcite-autocomplete:focus,
+.map-search-host calcite-autocomplete:focus-within,
+.map-search-host calcite-input:focus,
+.map-search-host calcite-input:focus-within {
+  --calcite-color-brand: transparent !important;
+  --calcite-color-brand-hover: transparent !important;
+  --calcite-color-focus: transparent !important;
+  --calcite-color-border-1: transparent !important;
+  --calcite-color-border-2: transparent !important;
+  --calcite-input-border-color: transparent !important;
+  --calcite-input-border-color-hover: transparent !important;
+  --calcite-input-border-color-focus: transparent !important;
+  --calcite-input-underline-color: transparent !important;
+  --calcite-input-underline-color-hover: transparent !important;
+  --calcite-input-underline-color-focus: transparent !important;
+  --calcite-input-shadow: none !important;
+  --calcite-autocomplete-border-color: transparent;
+  --calcite-autocomplete-input-background-color: transparent;
+  --calcite-autocomplete-input-border-color: transparent;
+  --calcite-autocomplete-input-corner-radius: 0px;
+  --calcite-autocomplete-input-shadow: none;
+  --calcite-autocomplete-input-text-color: #ffffff;
+  --calcite-autocomplete-input-placeholder-text-color: rgba(255, 255, 255, 0.82);
+  --calcite-autocomplete-input-icon-color: #ffffff;
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.map-search-host calcite-dropdown {
+  --calcite-color-foreground-1: var(--app-accent);
+  --calcite-color-text-1: #ffffff;
+  --calcite-color-border-1: transparent;
+}
+
+/* Dropdown trigger button */
+.map-search-host .esri-search__dropdown calcite-button[slot="trigger"] {
+  --calcite-button-background-color: rgba(255, 255, 255, 0.16);
+  --calcite-button-background-color-hover: rgba(255, 255, 255, 0.26);
+  --calcite-button-background-color-press: rgba(255, 255, 255, 0.32);
+  --calcite-button-border-color: rgba(255, 255, 255, 0.35);
+  --calcite-button-text-color: #ffffff;
+  --calcite-button-icon-color: #ffffff;
+  --calcite-button-corner-radius: 10px;
+  margin-right: 8px;
+}
+
+/* Dropdown menu */
+.map-search-host .esri-search__dropdown,
+.map-search-host calcite-dropdown-group,
+.map-search-host calcite-dropdown-item {
+  --calcite-color-background: #ffffff;
+  --calcite-color-foreground-1: #ffffff;
+  --calcite-color-foreground-2: #fdf2f8;
+  --calcite-color-text-1: #0f172a;
+  --calcite-color-text-2: #475569;
+  --calcite-color-brand: var(--app-primary);
+  --calcite-color-brand-hover: var(--app-primary-hover);
+}
+
+/* Suggestions list */
+.map-search-host calcite-autocomplete,
+.map-search-host .esri-search__suggestions-menu,
+.map-search-host .esri-menu {
+  --calcite-color-background: var(--app-accent);
+  --calcite-color-foreground-1: var(--app-accent);
+  --calcite-color-foreground-2: #28808e;
+  --calcite-color-foreground-3: #28808e;
+  --calcite-color-border-1: rgba(255, 255, 255, 0.16);
+  --calcite-color-border-2: rgba(255, 255, 255, 0.14);
+  --calcite-color-text-1: #ffffff;
+  --calcite-color-text-2: rgba(255, 255, 255, 0.82);
+  --calcite-color-text-3: rgba(255, 255, 255, 0.68);
+  --calcite-autocomplete-background-color: var(--app-accent);
+  --calcite-autocomplete-corner-radius: 18px;
+  background-color: var(--app-accent) !important;
+  color: #ffffff !important;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+  margin-top: 8px;
+}
+
+.map-search-host calcite-autocomplete-item {
+  --calcite-color-background: var(--app-accent);
+  --calcite-color-foreground-1: var(--app-accent);
+  --calcite-color-foreground-2: #28808e;
+  --calcite-color-text-1: #ffffff;
+  --calcite-color-text-2: rgba(255, 255, 255, 0.82);
+  background-color: var(--app-accent) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.map-search-host calcite-autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.map-search-host calcite-autocomplete-item:hover,
+.map-search-host calcite-autocomplete-item[selected] {
+  background-color: #28808e !important;
+  color: #ffffff !important;
+}
+
+.map-search-host calcite-autocomplete calcite-list,
+.map-search-host calcite-autocomplete [slot="menu"],
+.map-search-host calcite-autocomplete [part="menu"] {
+  margin-top: 12px !important;
+  transform: translateY(8px);
+}
+
+
+/* Popup layout footer always visible */
+.esri-view .esri-popup__main-container {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(430px, 58vh) !important;
+  background: #ffffff !important;
+  border: 2px solid var(--app-primary) !important;
+  border-radius: 20px !important;
+  clip-path: inset(0 round 20px);
+  box-shadow: none !important;
+  overflow: hidden !important;
+  max-width: 340px;
+  width: min(340px, 88vw);
+  padding: 4px 4px 0 !important;
+}
+
+.esri-view .esri-popup__header {
+  flex: 0 0 auto;
+  padding: 12px 14px 8px !important;
+  align-items: center;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+.esri-view .esri-popup__content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #1e293b !important;
+}
+
+.esri-view .esri-features__container,
+.esri-view .esri-features__content-container {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.esri-view .esri-features__content-container > div,
+.esri-view .esri-features__content-container .pp-popup-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: none !important;
 }

@@ -4,14 +4,26 @@
   class="pointer-events-none fixed inset-0 z-120"
 >
   <aside
-    class="pointer-events-auto fixed top-4 bottom-4 left-4 flex
+    class="pointer-events-auto fixed top-4 bottom-4 right-4 flex
     w-[calc(100vw-2rem)] sm:w-96 flex-col overflow-hidden rounded-2xl
-    border border-pink-200 bg-white p-4 sm:p-6 shadow-2xl"
+    border-2 border-(--app-primary) bg-white p-4 sm:p-6 shadow-2xl"
   >
-    <div class="flex flex-col gap-3.5 overflow-y-auto pr-1">
-      <div class="flex flex-col w-full gap-1">
-        <p class="mb-1 text-xl font-bold">{{ 'alert.new' | translate }}</p>
+    <div class="flex flex-row shrink-0 mb-4 justify-between items-center">
+      <p class="mb-1 text-xl font-bold">{{ 'alert.new' | translate }}</p>
+      <button
+        pButton
+        [rounded]="true"
+        type="button"
+        (click)="onClose()"
+        class="absolute! top-6! right-6! h-8 w-8"
+        aria-label="Close"
+      >
+        <i class="pi pi-times text-sm"></i>
+      </button>
+    </div>
 
+    <div class="flex flex-col gap-3.5 overflow-y-auto scrollbar-none pr-1">
+      <div class="flex flex-col w-full gap-1">
         <input
           #fileInput
           type="file"
@@ -189,15 +201,15 @@
           </p>
         }
       </div>
+    </div>
 
-      <div class="flex justify-end gap-2 pt-2">
-        <button pButton type="button" (click)="onClose()">
-          {{ 'buttons.cancel' | translate }}
-        </button>
-        <button pButton type="submit" [disabled]="form.invalid">
-          {{ 'buttons.save' | translate }}
-        </button>
-      </div>
+    <div class="flex justify-end gap-2 mt-4">
+      <button pButton type="button" (click)="onClose()">
+        {{ 'buttons.cancel' | translate }}
+      </button>
+      <button pButton type="submit" [disabled]="form.invalid">
+        {{ 'buttons.save' | translate }}
+      </button>
     </div>
   </aside>
 </form>

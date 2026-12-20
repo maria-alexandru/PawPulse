@@ -7,6 +7,7 @@ from models import db
 from routes.health import health_bp
 from routes.media import media_bp
 from routes.map_entries import map_entries_bp
+from routes.reviews import reviews_bp
 
 load_dotenv()
 
@@ -20,7 +21,15 @@ for prefix in ("postgres://", "postgresql://"):
         break
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "http://localhost:4200"}})
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": "http://localhost:4200",
+            "allow_headers": ["Content-Type", "Authorization", "X-User-Id"],
+        }
+    },
+)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -31,6 +40,7 @@ db.init_app(app)
 app.register_blueprint(health_bp)
 app.register_blueprint(media_bp)
 app.register_blueprint(map_entries_bp)
+app.register_blueprint(reviews_bp)
 
 @app.route("/api/health", methods=["GET"])
 def health_check():

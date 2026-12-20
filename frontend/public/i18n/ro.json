@@ -1,9 +1,17 @@
 {
+  "app": {
+    "name": "PawPulse"
+  },
+  "units": {
+    "km": "km",
+    "min": "min"
+  },
   "addAlert": "Adaugă o alertă nouă",
   "addEvent": "Adaugă un eveniment nou",
   "buttons": {
     "save": "Salvează",
-    "cancel": "Anulează"
+    "cancel": "Anulează",
+    "close": "Închide"
   },
   "form": {
     "title": "Titlu",
@@ -44,9 +52,70 @@
     "other": "Altul"
   },
   "event": {
-    "new": "New event"
+    "new": "Eveniment nou"
   },
   "alert": {
     "new": "Alertă nouă"
+  },
+  "map": {
+    "actions": {
+      "addPinAriaLabel": "Adaugă alertă sau eveniment"
+    },
+    "quickMenu": {
+      "ariaLabel": "Meniu rapid",
+      "search": "Caută",
+      "home": "Acasă",
+      "vet": "Vet",
+      "profile": "Profil"
+    },
+    "search": {
+      "toggleAriaLabel": "Comută bara de căutare",
+      "globalSearch": "Căutare globală",
+      "placeholder": "Caută restaurante, cafenele, hoteluri...",
+      "navigateFromMyLocation": "Navighează",
+      "categories": {
+        "coffee_shop": "Cafenea",
+        "restaurant": "Restaurant",
+        "pharmacy": "Farmacie",
+        "park": "Parc",
+        "veterinary": "Cabinet veterinar",
+        "pet_store": "Magazin pentru animale"
+      }
+    },
+    "routing": {
+      "mapNotInitialized": "Harta nu este inițializată.",
+      "routeCalculationFailed": "Nu s-a putut calcula traseul.",
+      "routeCalculationError": "Eroare la calcularea traseului.",
+      "geolocationNotSupported": "Browserul nu suportă geolocația.",
+      "currentLocationFailed": "Nu s-a putut obține locația curentă.",
+      "calculating": "Se calculează traseul spre locația selectată..."
+    },
+    "popup": {
+      "kinds": {
+        "alert": "Alertă",
+        "event": "Eveniment",
+        "vet": "Clinică veterinară",
+        "petFriendly": "Prietenos cu animalele"
+      },
+      "details": {
+        "status": "Status",
+        "category": "Categorie",
+        "date": "Data",
+        "species": "Specie",
+        "breed": "Rasă",
+        "color": "Culoare",
+        "phone": "Telefon"
+      },
+      "reviews": {
+        "title": "Recenzii",
+        "empty": "Fără recenzii",
+        "loading": "Se încarcă recenziile...",
+        "loadError": "Nu s-au putut încărca recenziile.",
+        "saveError": "Eroare la salvarea recenziei.",
+        "commentPlaceholder": "Scrie recenzia",
+        "submit": "Trimite",
+        "starAria": "{{count}} stele"
+      }
+    }
   }
 }
