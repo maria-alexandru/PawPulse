@@ -42,6 +42,9 @@ export class MapView implements AfterViewInit, OnDestroy {
   protected readonly saving = signal(false);
   protected readonly saveError = signal<string | null>(null);
 
+  protected readonly locating = signal(false);
+  protected readonly locationError = signal<string | null>(null);
+
   protected readonly LOGO_URL = LOGO_URL;
 
   readonly barMode = signal<BarMode>('search');
@@ -145,6 +148,33 @@ export class MapView implements AfterViewInit, OnDestroy {
     if (this.transitionTimer !== null) {
       clearTimeout(this.transitionTimer);
       this.transitionTimer = null;
+    }
+  }
+
+  async locateMe(): Promise<void> {
+    if (this.locating()) return;
+
+    this.locating.set(true);
+    this.locationError.set(null);
+
+    try {
+      await this.mapService.centerOnUserLocation(15);
+    } catch (err) {
+      if (err instanceof GeolocationPositionError) {
+        if (err.code === err.PERMISSION_DENIED) {
+          this.locationError.set('Location permission denied.');
+        } else if (err.code === err.TIMEOUT) {
+          this.locationError.set('Location request timed out.');
+        } else {
+          this.locationError.set('Unable to determine your current location.');
+        }
+      } else {
+        this.locationError.set(
+          err instanceof Error ? err.message : 'Unable to determine your current location.',
+        );
+      }
+    } finally {
+      this.locating.set(false);
     }
   }
 }

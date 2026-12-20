@@ -325,4 +325,46 @@ export class MapService {
 
     return null;
   }
+
+  async centerOnUserLocation(minZoom = 15): Promise<void> {
+    if (!this.view) return;
+
+    const serviceWithCoords = this.userLocationService as unknown as {
+      coords?: () => GeoCoords | null;
+      getCurrentCoords?: () => Promise<GeoCoords | null>;
+    };
+
+    let coords: GeoCoords | null = serviceWithCoords.coords?.() ?? null;
+
+    if (!coords && serviceWithCoords.getCurrentCoords) {
+      coords = await serviceWithCoords.getCurrentCoords();
+    }
+
+    if (!coords) {
+      if (!('geolocation' in navigator)) {
+        throw new Error(this.translate.instant('map.routing.geolocationNotSupported'));
+      }
+
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10_000,
+          maximumAge: 30_000,
+        });
+      });
+
+      coords = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      };
+    }
+
+    const point = new Point({
+      longitude: coords.longitude,
+      latitude: coords.latitude,
+      spatialReference: { wkid: 4326 },
+    });
+
+    await this.focusPoint(point, minZoom);
+  }
 }
