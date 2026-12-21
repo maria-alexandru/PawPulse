@@ -8,6 +8,10 @@
   },
   "addAlert": "Add new alert",
   "addEvent": "Add new event",
+  "addPetFriendly": "Add new pet-friendly",
+  "petFriendly": {
+    "new": "New pet-friendly place"
+  },
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
@@ -31,7 +35,12 @@
     "breedPlaceholder": "e.g. Labrador, Mixed",
     "color": "Color / Marks",
     "colorPlaceholder": "e.g. Black & white",
-    "contactPhone": "Phone"
+    "contactPhone": "Phone",
+    "name": "Name",
+    "address": "Address",
+    "openingHours": "Opening hours",
+    "phone": "Phone",
+    "website": "Website"
   },
   "categories": {
     "events": {

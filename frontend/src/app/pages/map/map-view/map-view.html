@@ -132,23 +132,33 @@
         class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40"
       >
         <button
-          class="text-white rounded-full"
+          class="text-white rounded-full flex items-center gap-2"
           pButton
           type="button"
-          icon="pi pi-plus"
           (click)="toggleDisplayAdd(); openAddForm('alert')"
         >
-          <p class="font-semibold">{{ 'addAlert' | translate }}</p>
+          <i class="pi pi-exclamation-triangle"></i>
+          <span class="font-semibold">{{ 'addAlert' | translate }}</span>
         </button>
 
         <button
-          class="text-white rounded-full"
+          class="text-white rounded-full flex items-center gap-2"
           pButton
           type="button"
-          icon="pi pi-plus"
           (click)="toggleDisplayAdd(); openAddForm('event')"
         >
-          <p class="font-semibold">{{ 'addEvent' | translate }}</p>
+          <i class="pi pi-calendar-plus"></i>
+          <span class="font-semibold">{{ 'addEvent' | translate }}</span>
+        </button>
+
+        <button
+          class="text-white rounded-full flex items-center gap-2"
+          pButton
+          type="button"
+          (click)="toggleDisplayAdd(); openAddForm('pet-friendly')"
+        >
+          <i class="pi pi-heart"></i>
+          <span class="font-semibold">{{ 'addPetFriendly' | translate }}</span>
         </button>
       </div>
     }
@@ -162,6 +172,12 @@
     />
   } @else if (activeForm() === 'alert') {
     <app-alert-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
+  } @else if (activeForm() === 'pet-friendly') {
+    <app-pet-friendly-form
       (save)="onSavePin($event)"
       (close)="closeForm()"
       [coords]="mapService.pickedCoords()"

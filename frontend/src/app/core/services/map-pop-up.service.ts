@@ -503,6 +503,25 @@ export class MapPopupService {
   }
 
   private buildKindDetailRows(kind: PopupPinKind, attrs: Record<string, unknown>): HTMLElement[] {
+    if (kind === 'petFriendly') {
+      const entries: Array<[string, unknown]> = [
+        [this.translate.instant('form.address'), this.getAttr(attrs, 'address')],
+        [this.translate.instant('form.openingHours'), this.getAttr(attrs, 'opening_hours')],
+        [this.translate.instant('form.phone'), this.getAttr(attrs, 'phone')],
+        [this.translate.instant('form.website'), this.getAttr(attrs, 'website')],
+      ];
+
+      return entries
+        .filter(([, value]) => value != null && String(value).trim() !== '')
+        .map(([label, value]) => {
+          const row = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.textContent = `${label}: `;
+          row.append(strong, String(value));
+          return row;
+        });
+    }
+
     if (kind !== 'alert' && kind !== 'event') return [];
 
     const entries: Array<[string, unknown]> =

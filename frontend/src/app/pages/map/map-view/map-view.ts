@@ -15,20 +15,29 @@ import { MapFilterService } from '../../../core/services/map-filter.service';
 import { MapEntriesService } from '../../../core/services/map-entries.service';
 import { RoutingService } from '../../../core/services/routing.service';
 import { CreatePinInput } from '../../../core/models/map-entry.model';
-import { EventForm } from '../../alerts-events/event-form/event-form';
-import { AlertForm } from '../../alerts-events/alert-form/alert-form';
+import { EventForm } from '../../../components/forms/event-form/event-form';
+import { AlertForm } from '../../../components/forms/alert-form/alert-form';
 import { LOGO_URL } from '../../../constants';
 import { BarMode, MapTopBar } from '../../../components/map-top-bar/map-top-bar';
 import { MapFiltersPopover } from '../../../components/map-filters-popover/map-filters-popover';
+import { PetFriendlyForm } from '../../../components/forms/pet-friendly-form/pet-friendly-form';
 
-export type AddOptionType = 'alert' | 'event';
+export type AddOptionType = 'alert' | 'event' | 'pet-friendly';
 
 const COLLAPSE_DURATION_MS = 400;
 
 class MapNavTarget {}
 
 @Component({
-  imports: [ButtonDirective, EventForm, TranslatePipe, AlertForm, MapTopBar, MapFiltersPopover],
+  imports: [
+    ButtonDirective,
+    EventForm,
+    TranslatePipe,
+    AlertForm,
+    MapTopBar,
+    MapFiltersPopover,
+    PetFriendlyForm,
+  ],
   selector: 'app-map-view',
   templateUrl: './map-view.html',
 })
