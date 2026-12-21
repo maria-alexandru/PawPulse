@@ -83,14 +83,14 @@ For more information on using the Angular CLI, including detailed command refere
 ````
 src/
 ├── app/
+│   ├── components/               # Components
 │   ├── core/                     # Core constants, models, and singleton services
 │   │   ├── constants/            # API endpoint constants (media, map entries, pets)
 │   │   ├── models/               # Data models and interfaces (map entries, payloads)
 │   │   └── services/             # ArcGIS map/layer management and backend media/API services
 │   ├── environments/             # Environment configuration (backend API base URL, portal, layer URLs)
 │   │   └── environment.ts
-│   ├── features/                 # Feature modules
-│   │   ├── alerts-events/        # Pet alert and event creation forms
+│   ├── pages/                    # Pages modules
 │   │   └── map/                  # Interactive ArcGIS map view
 │   ├── shared/                   # Reusable UI components (language switcher)
 │   ├── theme/                    # PrimeNG custom theme configuration

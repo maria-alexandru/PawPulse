@@ -8,6 +8,10 @@
   },
   "addAlert": "Adaugă o alertă nouă",
   "addEvent": "Adaugă un eveniment nou",
+  "addPetFriendly": "Adaugă pet-friendly nou",
+  "petFriendly": {
+    "new": "Loc pet-friendly nou"
+  },
   "buttons": {
     "save": "Salvează",
     "cancel": "Anulează",
@@ -31,7 +35,12 @@
     "breedPlaceholder": "ex. Labrador, Metis",
     "color": "Culoare / Semne",
     "colorPlaceholder": "ex. Alb cu negru",
-    "contactPhone": "Telefon"
+    "contactPhone": "Telefon",
+    "name": "Nume",
+    "address": "Adresă",
+    "openingHours": "Program de funcționare",
+    "phone": "Telefon",
+    "website": "Website"
   },
   "categories": {
     "events": {

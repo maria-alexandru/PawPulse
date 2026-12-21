@@ -64,6 +64,10 @@ export class MapService {
     return this.eventsLayer;
   }
 
+  getPetFriendlyLayer(): FeatureLayer | undefined {
+    return this.petFriendlyLayer;
+  }
+
   async initMap(container: HTMLDivElement): Promise<void> {
     this.syncArcGisLanguage();
     this.view?.destroy();

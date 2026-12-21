@@ -32,4 +32,17 @@ export interface CreateAlertPinInput {
   latitude: number;
 }
 
-export type CreatePinInput = CreateEventPinInput | CreateAlertPinInput;
+export interface CreatePetFriendlyPinInput {
+  type: 'pet-friendly';
+  name: string;
+  address: string;
+  openingHours?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  latitude: number;
+  longitude: number;
+}
+
+export type CreatePinInput = CreateEventPinInput | CreateAlertPinInput | CreatePetFriendlyPinInput;
