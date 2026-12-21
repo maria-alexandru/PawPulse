@@ -10,10 +10,6 @@ import {
 import { Router } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MapService } from '../../../core/services/map.service';
-import { MapFilterService } from '../../../core/services/map-filter.service';
-import { MapEntriesService } from '../../../core/services/map-entries.service';
-import { RoutingService } from '../../../core/services/routing.service';
 import { CreatePinInput } from '../../../core/models/map-entry.model';
 import { EventForm } from '../../../components/forms/event-form/event-form';
 import { AlertForm } from '../../../components/forms/alert-form/alert-form';
@@ -21,6 +17,11 @@ import { LOGO_URL } from '../../../constants';
 import { BarMode, MapTopBar } from '../../../components/map-top-bar/map-top-bar';
 import { MapFiltersPopover } from '../../../components/map-filters-popover/map-filters-popover';
 import { PetFriendlyForm } from '../../../components/forms/pet-friendly-form/pet-friendly-form';
+import { MapService } from '../../../core/services/map/map.service';
+import { MapFilterService } from '../../../core/services/map/map-filter.service';
+import { MapEntriesService } from '../../../core/services/map/map-entries.service';
+import { RoutingService } from '../../../core/services/map/routing.service';
+import { AuthPromptService } from '../../../core/services/auth/auth-prompt.service';
 
 export type AddOptionType = 'alert' | 'event' | 'pet-friendly';
 
@@ -42,9 +43,10 @@ class MapNavTarget {}
   templateUrl: './map-view.html',
 })
 export class MapView implements AfterViewInit, OnDestroy {
-  private readonly router = inject(Router);
   private readonly mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer');
 
+  private readonly router = inject(Router);
+  private readonly authPrompt = inject(AuthPromptService);
   protected readonly mapService = inject(MapService);
   protected readonly mapFilterService = inject(MapFilterService);
   protected readonly mapEntriesService = inject(MapEntriesService);
@@ -124,6 +126,12 @@ export class MapView implements AfterViewInit, OnDestroy {
   }
 
   openAddForm(type: AddOptionType): void {
+    const action = 'create_pin';
+
+    if (!this.authPrompt.requireAuth(action)) {
+      return;
+    }
+
     this.saveError.set(null);
     this.activeForm.set(type);
     this.displayAddOptions.set(false);

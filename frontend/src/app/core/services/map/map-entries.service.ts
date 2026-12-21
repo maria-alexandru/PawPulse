@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import { MapService } from './map.service';
-import { CreatePinInput } from '../models/map-entry.model';
+import { CreatePinInput } from '../../models/map-entry.model';
 
 @Injectable({ providedIn: 'root' })
 export class MapEntriesService {

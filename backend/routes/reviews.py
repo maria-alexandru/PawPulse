@@ -1,7 +1,6 @@
-# reviews_routes.py
-import uuid
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, g, jsonify, request
 from sqlalchemy import func
+from auth import require_auth
 from models import Review, User, db
 
 reviews_bp = Blueprint("reviews", __name__, url_prefix="/api/reviews")
@@ -65,18 +64,6 @@ def filter_reviews():
     return jsonify({"items": items})
 
 
-def _resolve_author_id() -> uuid.UUID | None:
-    """Temporary (no auth): read X-User-Id or body author_id; otherwise fall back to the first user in DB."""
-    raw = request.headers.get("X-User-Id") or (request.get_json(silent=True) or {}).get("author_id")
-    if raw:
-        try:
-            return uuid.UUID(str(raw))
-        except ValueError:
-            return None
-    first_user = db.session.query(User.id).first()
-    return first_user[0] if first_user else None
-
-
 @reviews_bp.get("")
 def list_reviews():
     # Validate required location reference query parameter
@@ -128,6 +115,7 @@ def list_reviews():
 
 
 @reviews_bp.post("")
+@require_auth()
 def create_review():
     # Parse and normalize incoming payload
     data = request.get_json(silent=True) or {}
@@ -145,14 +133,10 @@ def create_review():
     if rating < 1 or rating > 5:
         return jsonify({"error": "rating must be between 1 and 5"}), 400
 
-    # Resolve and verify author existence
-    author_id = _resolve_author_id()
-    if not author_id or not db.session.get(User, author_id):
-        return jsonify({"error": "valid author_id / user required"}), 400
+    user = g.current_user
 
-    # Persist the new review
     review = Review(
-        author_id=author_id,
+        author_id=user.id,
         location_ref=location_ref,
         rating=rating,
         comment=comment,
@@ -160,8 +144,6 @@ def create_review():
     db.session.add(review)
     db.session.commit()
 
-    # Return created review with author details
-    user = db.session.get(User, author_id)
     return jsonify({
         "id": str(review.id),
         "location_ref": review.location_ref,

@@ -13,7 +13,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePicker } from 'primeng/datepicker';
 import { ButtonDirective } from 'primeng/button';
 import { CreateEventPinInput, GeoCoords } from '../../../core/models/map-entry.model';
-import { MediaService } from '../../../core/services/media.service';
+import { MediaService } from '../../../core/services/places/media.service';
 import { firstValueFrom } from 'rxjs';
 
 function validCoordRange(min: number, max: number) {

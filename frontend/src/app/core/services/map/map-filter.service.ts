@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import FeatureLayerView from '@arcgis/core/views/layers/FeatureLayerView';
 import FeatureFilter from '@arcgis/core/layers/support/FeatureFilter';
-import { PlacesFilterService } from './places-filter.service';
+import { PlacesFilterService } from '../places/places-filter.service';
 
 export type MapLayerCategory = 'alert' | 'event' | 'vet' | 'petFriendly';
 export type MapStatusFilter = 'all' | 'active' | 'resolved';

@@ -6,7 +6,7 @@ import {
   MapFilterService,
   MapLayerCategory,
   MapStatusFilter,
-} from '../../core/services/map-filter.service';
+} from '../../core/services/map/map-filter.service';
 
 @Component({
   selector: 'app-map-filters-popover',

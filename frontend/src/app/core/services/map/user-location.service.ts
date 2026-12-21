@@ -7,7 +7,7 @@ import Point from '@arcgis/core/geometry/Point';
 import Circle from '@arcgis/core/geometry/Circle';
 import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 import SimpleFillSymbol from '@arcgis/core/symbols/SimpleFillSymbol';
-import { GeoCoords } from '../models/map-entry.model';
+import { GeoCoords } from '../../models/map-entry.model';
 
 const INITIAL_POSITION_OPTIONS: PositionOptions = {
   enableHighAccuracy: true,

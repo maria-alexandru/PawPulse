@@ -11,7 +11,7 @@ import {
 import { ButtonDirective } from 'primeng/button';
 import { firstValueFrom } from 'rxjs';
 import { CreatePetFriendlyPinInput, GeoCoords } from '../../../core/models/map-entry.model';
-import { MediaService } from '../../../core/services/media.service';
+import { MediaService } from '../../../core/services/places/media.service';
 
 function validCoordRange(min: number, max: number) {
   return (control: AbstractControl<number | null>): ValidationErrors | null => {

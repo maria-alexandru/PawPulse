@@ -7,7 +7,7 @@ import { webMercatorToGeographic } from '@arcgis/core/geometry/support/webMercat
 import { locationToAddress } from '@arcgis/core/rest/locator';
 import Search from '@arcgis/core/widgets/Search';
 import LocatorSearchSource from '@arcgis/core/widgets/Search/LocatorSearchSource';
-import { GeoCoords } from '../models/map-entry.model';
+import { GeoCoords } from '../../models/map-entry.model';
 import { RoutingService } from './routing.service';
 
 const GEOCODE_SERVICE_URL =

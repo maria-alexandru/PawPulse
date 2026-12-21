@@ -12,8 +12,8 @@ import SimpleLineSymbol from '@arcgis/core/symbols/SimpleLineSymbol';
 import * as route from '@arcgis/core/rest/route';
 import RouteParameters from '@arcgis/core/rest/support/RouteParameters';
 import FeatureSet from '@arcgis/core/rest/support/FeatureSet';
-import { GeoCoords } from '../models/map-entry.model';
-import { environment } from '../../environments/environment';
+import { GeoCoords } from '../../models/map-entry.model';
+import { environment } from '../../../environments/environment';
 import { UserLocationService } from './user-location.service';
 
 export interface RouteStep {

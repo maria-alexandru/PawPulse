@@ -13,8 +13,8 @@ import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import Popup from '@arcgis/core/widgets/Popup';
 import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
-import { GeoCoords } from '../models/map-entry.model';
-import { environment } from '../../environments/environment';
+import { GeoCoords } from '../../models/map-entry.model';
+import { environment } from '../../../environments/environment';
 import {
   EVENT_MARKER_URL,
   LOST_ANIMAL_MARKER_URL,
@@ -22,7 +22,7 @@ import {
   MAP_MARKER_WIDTH,
   PET_FRIENDLY_MARKER_URL,
   VET_MARKER_URL,
-} from '../../constants';
+} from '../../../constants';
 import { MapPopupService, PopupPinKind } from './map-pop-up.service';
 import { RoutingService } from './routing.service';
 import { UserLocationService } from './user-location.service';

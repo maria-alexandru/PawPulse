@@ -2,6 +2,60 @@
   "app": {
     "name": "PawPulse"
   },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "continueWithoutAccount": "Continue without an account",
+    "login": "Sign in",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "role": "Account type",
+    "submitting": "Please wait...",
+    "checkEmailConfirmation": "We sent a confirmation link to your email. Please confirm your account before signing in.",
+    "pendingApproval": "Your account is pending verification and approval.",
+    "genericError": "Authentication failed. Please try again.",
+    "roles": {
+      "owner": "Pet owner",
+      "vet": "Veterinarian"
+    },
+    "tagline": "Map, alerts, and veterinary consultations",
+    "subtitle": "Find clinics, pet-friendly spots, and get support from AI triage or online vets.",
+    "badges": {
+      "map": "Interactive map",
+      "vets": "Online vets",
+      "alerts": "Live alerts"
+    }
+  },
+  "authPrompt": {
+    "title": "Sign in required",
+    "guestHint": "You can browse the map and search locations without an account.",
+    "stayOnMap": "Stay on map",
+    "actions": {
+      "createPin": "You need an account to post a new entry on the map.",
+      "createReview": "You need an account to leave a review.",
+      "viewProfile": "You need an account to view your profile.",
+      "consultation": "You need an account to request a consultation.",
+      "generic": "You need an account to perform this action."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "email": "Email",
+    "role": "Role",
+    "status": "Account status",
+    "approved": "Approved",
+    "pending": "Pending approval",
+    "provider": "Provider",
+    "sessionExpires": "Session expires",
+    "userId": "User ID",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing...",
+    "logout": "Log out",
+    "loggingOut": "Logging out...",
+    "loadError": "Could not load profile details.",
+    "logoutError": "Logout failed. Please try again."
+  },
   "units": {
     "km": "km",
     "min": "min"

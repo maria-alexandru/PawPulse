@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 export type PlaceKind = 'vet' | 'petFriendly';
 
@@ -32,7 +32,7 @@ export class PlacesFilterService {
 
   async filterPlaces(payload: PlaceFilterRequestDto): Promise<number[]> {
     const res = await firstValueFrom(
-      this.http.post<PlaceFilterResponseDto>(`${this.baseUrl}/api/places/filter`, payload)
+      this.http.post<PlaceFilterResponseDto>(`${this.baseUrl}/api/places/filter`, payload),
     );
     const oids = Array.isArray(res?.oids) ? res.oids : [];
     return oids.map(Number).filter((oid) => Number.isInteger(oid) && oid > 0);
