@@ -18,7 +18,9 @@
   <!-- Logo -->
   <button
     type="button"
-    (click)="toggleSearch.emit()"
+    (click)="isMapPage()
+  ? (barMode() === 'search' ? toggleSearch.emit() : openSearchFromMenu.emit())
+  : navigate.emit('/map')"
     [attr.aria-expanded]="barMode() === 'search'"
     [attr.aria-label]="'map.search.toggleAriaLabel' | translate"
     class="h-full w-full aspect-square rounded-full overflow-hidden shrink-0 bg-white flex items-center justify-center self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"

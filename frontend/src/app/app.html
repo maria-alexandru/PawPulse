@@ -12,6 +12,7 @@
   (toggleFilter)="toggleFilterPopover()"
   (navigate)="navigateTo($event)"
   (searchHostReady)="onSearchHostReady($event)"
+  [isMapPage]="isMapPage()"
 />
 
 @if (isMapPage() && barMode() === 'search' && filterOpen()) {

@@ -10,7 +10,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 
 export type BarMode = 'search' | 'menu' | 'collapsed';
-export type MapNavTarget = '/' | '/vet' | '/profile';
+export type MapNavTarget = '/map' | '/' | '/vet' | '/profile';
 
 @Component({
   selector: 'app-map-top-bar',
@@ -33,6 +33,8 @@ export class MapTopBar implements AfterViewInit, OnDestroy {
   readonly openSearchFromMenu = output<void>();
   readonly toggleFilter = output<void>();
   readonly navigate = output<MapNavTarget>();
+
+  readonly isMapPage = input.required<boolean>();
 
   ngAfterViewInit(): void {
     const host = this.searchContainer()?.nativeElement;
