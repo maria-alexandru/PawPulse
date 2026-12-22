@@ -2,5 +2,22 @@
   <app-language-switcher />
 </div>
 
+<app-map-top-bar
+  [barMode]="barMode()"
+  [filterOpen]="filterOpen()"
+  [hasActiveFilters]="mapFilterService.hasActiveFilters()"
+  [logoUrl]="LOGO_URL"
+  (toggleSearch)="toggleSearch()"
+  (openSearchFromMenu)="openSearchFromMenu()"
+  (toggleFilter)="toggleFilterPopover()"
+  (navigate)="navigateTo($event)"
+  (searchHostReady)="onSearchHostReady($event)"
+/>
+
+@if (isMapPage() && barMode() === 'search' && filterOpen()) {
+  <app-map-filters-popover (closed)="closeFilterPopover()" />
+}
+
 <app-auth-required-dialog />
+
 <router-outlet />

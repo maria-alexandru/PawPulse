@@ -3,7 +3,7 @@
   [style.transitionDuration]="barMode() === 'menu' ? '450ms' : '550ms'"
   [style.grid-template-columns]="
     barMode() === 'search'
-      ? '3rem minmax(14rem, 25rem)'
+      ? '3rem minmax(12rem, 22rem)'
       : barMode() === 'menu'
         ? '3rem auto'
         : '3.5rem 0fr'
@@ -47,7 +47,10 @@
       [class.-translate-x-2]="barMode() !== 'search'"
       [class.pointer-events-none]="barMode() !== 'search'"
     >
-      <div #searchContainer class="map-search-host flex-1 min-w-0 flex items-center"></div>
+      <div
+        #searchContainer
+        class="map-search-host flex-1 min-w-0 h-10 flex items-center"
+      ></div>
 
       <button
         type="button"

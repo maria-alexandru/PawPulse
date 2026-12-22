@@ -1,14 +1,14 @@
 import { inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
-import MapView from '@arcgis/core/views/MapView';
 import Point from '@arcgis/core/geometry/Point';
-import { webMercatorToGeographic } from '@arcgis/core/geometry/support/webMercatorUtils';
-import { locationToAddress } from '@arcgis/core/rest/locator';
 import Search from '@arcgis/core/widgets/Search';
 import LocatorSearchSource from '@arcgis/core/widgets/Search/LocatorSearchSource';
-import { GeoCoords } from '../../models/map-entry.model';
 import { RoutingService } from './routing.service';
+import MapView from '@arcgis/core/views/MapView';
+import { webMercatorToGeographic } from '@arcgis/core/geometry/support/webMercatorUtils';
+import { GeoCoords } from '../../models/map-entry.model';
+import { locationToAddress } from '@arcgis/core/rest/locator';
 
 const GEOCODE_SERVICE_URL =
   'https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer';
@@ -39,6 +39,7 @@ export class MapSearchService {
   private readonly translate = inject(TranslateService);
   private readonly routingService = inject(RoutingService);
 
+  private widgetContainer?: HTMLDivElement;
   private searchWidget?: Search;
   private locatorSource?: LocatorSearchSource;
   private widgetLangSub?: Subscription;
@@ -48,6 +49,12 @@ export class MapSearchService {
 
   init(view: MapView, container: HTMLDivElement): void {
     this.destroy();
+
+    const widgetContainer = document.createElement('div');
+    widgetContainer.className = 'w-full';
+
+    container.replaceChildren(widgetContainer);
+    this.widgetContainer = widgetContainer;
 
     this.locatorSource = new LocatorSearchSource({
       url: GEOCODE_SERVICE_URL,
@@ -59,18 +66,19 @@ export class MapSearchService {
 
     this.searchWidget = new Search({
       view,
-      container,
       sources: [this.locatorSource],
       includeDefaultSources: false,
       popupEnabled: false,
     });
 
-    this.widgetLangSub = this.translate.onLangChange.subscribe(() => {
-      this.syncSearchWidgetTexts();
-    });
+    this.searchWidget.container = widgetContainer;
 
     this.searchWidget.on('select-result', (event) => {
       this.handleSelectResult(view, event.result as SearchSelectResult);
+    });
+
+    this.widgetLangSub = this.translate.onLangChange.subscribe(() => {
+      this.syncSearchWidgetTexts();
     });
   }
 
@@ -84,6 +92,9 @@ export class MapSearchService {
     this.searchWidget?.destroy();
     this.searchWidget = undefined;
     this.locatorSource = undefined;
+
+    this.widgetContainer?.remove();
+    this.widgetContainer = undefined;
   }
 
   private syncSearchWidgetTexts(): void {

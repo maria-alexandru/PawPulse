@@ -27,11 +27,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         const backendError = (err.error as { error?: string } | null)?.error ?? '';
 
         if (err.status === 401) {
-          // Open dialog
-          if (!req.url.includes('/api/me')) {
+          const isMeRequest = req.url.includes('/api/me');
+
+          if (!isMeRequest) {
             authPrompt.requireAuth('generic');
           }
-          if (authService.isAuthenticated()) {
+
+          if (!isMeRequest && authService.isAuthenticated() && token) {
             void authService.logout();
           }
         } else if (err.status === 403 && backendError.toLowerCase().includes('pending approval')) {

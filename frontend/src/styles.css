@@ -412,3 +412,21 @@ body {
   height: 100%;
   max-height: none !important;
 }
+
+.map-search-host {
+  min-width: 0;
+  width: 100%;
+}
+
+.map-search-host .esri-search {
+  width: 100%;
+}
+
+.map-search-host .esri-search__container {
+  width: 100%;
+}
+
+.map-search-host .esri-search__input {
+  min-width: 0;
+  width: 100%;
+}
