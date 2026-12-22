@@ -1,22 +1,6 @@
 <div class="relative w-full h-dvh">
   <div #mapContainer class="absolute inset-0"></div>
 
-  <app-map-top-bar
-    [barMode]="barMode()"
-    [filterOpen]="filterOpen()"
-    [hasActiveFilters]="mapFilterService.hasActiveFilters()"
-    [logoUrl]="LOGO_URL"
-    (searchHostReady)="onSearchHostReady($event)"
-    (toggleSearch)="toggleSearch()"
-    (openSearchFromMenu)="openSearchFromMenu()"
-    (toggleFilter)="toggleFilterPopover()"
-    (navigate)="navigateTo($event)"
-  />
-
-  @if (barMode() === 'search' && filterOpen()) {
-    <app-map-filters-popover (closed)="closeFilterPopover()" />
-  }
-
   @if (routingService.loading()) {
     <div
       class="fixed top-4 right-4 z-20 backdrop-blur rounded-2xl shadow-xl border px-4 py-2.5 text-xs font-medium"

@@ -2,6 +2,60 @@
   "app": {
     "name": "PawPulse"
   },
+  "auth": {
+    "loginTitle": "Autentificare",
+    "registerTitle": "Înregistrare cont",
+    "continueWithoutAccount": "Continuă fără cont",
+    "login": "Autentificare",
+    "register": "Înregistrare",
+    "email": "Email",
+    "password": "Parolă",
+    "role": "Tip cont",
+    "submitting": "Se procesează...",
+    "checkEmailConfirmation": "Ți-am trimis un link de confirmare pe email. Confirmă contul înainte de autentificare.",
+    "pendingApproval": "Contul tău este în curs de verificare și aprobare.",
+    "genericError": "Autentificarea a eșuat. Încearcă din nou.",
+    "roles": {
+      "owner": "Proprietar animal",
+      "vet": "Medic veterinar"
+    },
+    "tagline": "Hartă, alerte și consultații veterinare",
+    "subtitle": "Găsește rapid clinici, locuri pet-friendly și sprijin prin asistentul AI sau medici veterinari.",
+    "badges": {
+      "map": "Hartă interactivă",
+      "vets": "Medici online",
+      "alerts": "Alerte rapide"
+    }
+  },
+  "authPrompt": {
+    "title": "Autentificare necesară",
+    "guestHint": "Poți explora harta și căuta locații fără cont.",
+    "stayOnMap": "Rămâi pe hartă",
+    "actions": {
+      "createPin": "Ai nevoie de cont pentru a publica o noua locație pe hartă.",
+      "createReview": "Ai nevoie de cont pentru a lăsa o recenzie.",
+      "viewProfile": "Ai nevoie de cont pentru a-ți vedea profilul.",
+      "consultation": "Ai nevoie de cont pentru a solicita o consultație.",
+      "generic": "Ai nevoie de cont pentru a efectua această acțiune."
+    }
+  },
+  "profile": {
+    "title": "Profilul meu",
+    "email": "Email",
+    "role": "Rol",
+    "status": "Status cont",
+    "approved": "Aprobat",
+    "pending": "În așteptare",
+    "provider": "Furnizor",
+    "sessionExpires": "Expiră sesiunea",
+    "userId": "ID utilizator",
+    "refresh": "Actualizează",
+    "refreshing": "Se actualizează...",
+    "logout": "Deconectare",
+    "loggingOut": "Se deconectează...",
+    "loadError": "Nu am putut încărca datele profilului.",
+    "logoutError": "Deconectarea a eșuat. Încearcă din nou."
+  },
   "units": {
     "km": "km",
     "min": "min"

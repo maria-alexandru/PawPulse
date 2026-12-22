@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 export interface ReviewItem {
   id: string;
@@ -35,7 +35,6 @@ export interface ReviewFilterResponse {
   items: ReviewFilterItem[];
 }
 
-
 @Injectable({ providedIn: 'root' })
 export class ReviewsService {
   private readonly http = inject(HttpClient);
@@ -66,7 +65,7 @@ export class ReviewsService {
     });
 
     const response = await firstValueFrom(
-      this.http.get<ReviewFilterResponse>(`${this.baseUrl}/filter?${query.toString()}`)
+      this.http.get<ReviewFilterResponse>(`${this.baseUrl}/filter?${query.toString()}`),
     );
 
     return Array.isArray(response?.items) ? response.items : [];

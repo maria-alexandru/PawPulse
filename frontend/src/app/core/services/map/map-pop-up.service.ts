@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import PopupTemplate from '@arcgis/core/PopupTemplate';
 import ActionButton from '@arcgis/core/support/actions/ActionButton';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
-import { ReviewsResponse, ReviewsService } from './review.service';
+import { ReviewsResponse, ReviewsService } from '../places/review.service';
 
 export type PopupPinKind = 'alert' | 'event' | 'vet' | 'petFriendly';
 

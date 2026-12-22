@@ -10,7 +10,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 
 export type BarMode = 'search' | 'menu' | 'collapsed';
-export type MapNavTarget = '/' | '/vet' | '/profile';
+export type MapNavTarget = '/map' | '/' | '/vet' | '/profile';
 
 @Component({
   selector: 'app-map-top-bar',
@@ -20,6 +20,8 @@ export type MapNavTarget = '/' | '/vet' | '/profile';
 })
 export class MapTopBar implements AfterViewInit, OnDestroy {
   private readonly searchContainer = viewChild<ElementRef<HTMLDivElement>>('searchContainer');
+
+  private resizeObserver?: ResizeObserver;
 
   readonly barMode = input.required<BarMode>();
   readonly filterOpen = input.required<boolean>();
@@ -32,17 +34,50 @@ export class MapTopBar implements AfterViewInit, OnDestroy {
   readonly toggleFilter = output<void>();
   readonly navigate = output<MapNavTarget>();
 
-  private emitted = false;
+  readonly isMapPage = input.required<boolean>();
 
   ngAfterViewInit(): void {
-    const el = this.searchContainer()?.nativeElement;
-    if (el && !this.emitted) {
-      this.emitted = true;
-      this.searchHostReady.emit(el);
+    const host = this.searchContainer()?.nativeElement;
+
+    if (!host) {
+      return;
     }
+
+    const parent = host.parentElement;
+
+    if (!parent) return;
+
+    let lastEmittedWidth = 0;
+    let lastEmittedHeight = 0;
+
+    const emitWhenVisible = (): void => {
+      if (!host.isConnected) return;
+
+      const rect = host.getBoundingClientRect();
+
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      if (rect.width === lastEmittedWidth && rect.height === lastEmittedHeight) {
+        return;
+      }
+
+      lastEmittedWidth = rect.width;
+      lastEmittedHeight = rect.height;
+
+      this.searchHostReady.emit(host);
+    };
+
+    this.resizeObserver = new ResizeObserver(() => {
+      emitWhenVisible();
+    });
+
+    this.resizeObserver.observe(parent);
+    this.resizeObserver.observe(host);
+
+    requestAnimationFrame(emitWhenVisible);
   }
 
   ngOnDestroy(): void {
-    this.emitted = false;
+    this.resizeObserver?.disconnect();
   }
 }

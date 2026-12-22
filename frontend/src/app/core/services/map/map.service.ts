@@ -13,8 +13,8 @@ import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import Popup from '@arcgis/core/widgets/Popup';
 import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
-import { GeoCoords } from '../models/map-entry.model';
-import { environment } from '../../environments/environment';
+import { GeoCoords } from '../../models/map-entry.model';
+import { environment } from '../../../environments/environment';
 import {
   EVENT_MARKER_URL,
   LOST_ANIMAL_MARKER_URL,
@@ -22,7 +22,7 @@ import {
   MAP_MARKER_WIDTH,
   PET_FRIENDLY_MARKER_URL,
   VET_MARKER_URL,
-} from '../../constants';
+} from '../../../constants';
 import { MapPopupService, PopupPinKind } from './map-pop-up.service';
 import { RoutingService } from './routing.service';
 import { UserLocationService } from './user-location.service';
@@ -38,8 +38,16 @@ export class MapService {
   private readonly filterService = inject(MapFilterService);
   private readonly translate = inject(TranslateService);
 
+  readonly pickedCoords = signal<GeoCoords | null>(null);
+  readonly pickingEnabled = signal<boolean>(false);
+
   private map?: Map;
   private view?: MapView;
+  private searchContainer?: HTMLDivElement;
+
+  private searchInitializedView?: MapView;
+  private searchInitializedContainer?: HTMLDivElement;
+
   private alertsLayer?: FeatureLayer;
   private eventsLayer?: FeatureLayer;
   private vetClinicsLayer?: FeatureLayer;
@@ -53,8 +61,7 @@ export class MapService {
   private popupLangSub?: Subscription;
   private popupAbortController?: AbortController;
 
-  readonly pickedCoords = signal<GeoCoords | null>(null);
-  readonly pickingEnabled = signal<boolean>(false);
+  private mapViewReady = false;
 
   getAlertsLayer(): FeatureLayer | undefined {
     return this.alertsLayer;
@@ -69,24 +76,37 @@ export class MapService {
   }
 
   async initMap(container: HTMLDivElement): Promise<void> {
-    this.syncArcGisLanguage();
+    this.mapViewReady = false;
+
+    this.mapSearchService.destroy();
+    this.searchInitializedView = undefined;
+    this.searchInitializedContainer = undefined;
+
     this.view?.destroy();
+
+    this.view = undefined;
+    this.map = undefined;
+
+    this.syncArcGisLanguage();
 
     this.alertsLayer = this.createFeatureLayer(
       environment.arcgis.alertsLayerUrl,
       LOST_ANIMAL_MARKER_URL,
       'alert',
     );
+
     this.eventsLayer = this.createFeatureLayer(
       environment.arcgis.eventsLayerUrl,
       EVENT_MARKER_URL,
       'event',
     );
+
     this.vetClinicsLayer = this.createFeatureLayer(
       environment.arcgis.vetClinicsLayerUrl,
       VET_MARKER_URL,
       'vet',
     );
+
     this.petFriendlyLayer = this.createFeatureLayer(
       environment.arcgis.petFriendlyLayerUrl,
       PET_FRIENDLY_MARKER_URL,
@@ -121,6 +141,7 @@ export class MapService {
     this.view.attributionVisible = false;
 
     this.popupLangSub?.unsubscribe();
+
     this.popupLangSub = this.translate.onLangChange.subscribe(() => {
       this.popupService.updateLayerTemplates({
         alerts: this.alertsLayer,
@@ -130,10 +151,22 @@ export class MapService {
       });
     });
 
-    await this.view.when();
+    const view = this.view;
+
+    if (!view) return;
+
+    await view.when();
+
+    // Make sure this is still the active view after awaiting
+    if (this.view !== view) return;
+
+    this.mapViewReady = true;
+
+    this.initializeSearchIfReady();
 
     this.userLocationService.attachToMap(this.map);
     this.routingService.attachToMap(this.map, this.view);
+
     this.map.add(this.draftLayer);
 
     this.bindPopupActions();
@@ -148,6 +181,8 @@ export class MapService {
         this.vetClinicsLayer.when(),
       ]);
 
+      if (this.view !== view) return;
+
       this.filterService.attachLayers({
         alerts: this.alertsLayer,
         events: this.eventsLayer,
@@ -156,9 +191,11 @@ export class MapService {
       });
 
       const [vetView, petView] = await Promise.all([
-        this.view.whenLayerView(this.vetClinicsLayer),
-        this.view.whenLayerView(this.petFriendlyLayer),
+        view.whenLayerView(this.vetClinicsLayer),
+        view.whenLayerView(this.petFriendlyLayer),
       ]);
+
+      if (this.view !== view) return;
 
       this.filterService.attachLayerViews({
         vets: vetView,
@@ -170,12 +207,42 @@ export class MapService {
   }
 
   initSearch(container: HTMLDivElement): void {
-    if (!this.view) return;
-    this.mapSearchService.init(this.view, container);
+    this.searchContainer = container;
+    this.initializeSearchIfReady();
+  }
+
+  private initializeSearchIfReady(): void {
+    const view = this.view;
+    const container = this.searchContainer;
+
+    if (!this.mapViewReady || !view || !container || !container.isConnected) {
+      return;
+    }
+
+    const rect = container.getBoundingClientRect();
+
+    if (rect.width <= 0 || rect.height <= 0) {
+      return;
+    }
+
+    // Avoid creating the same Search widget repeatedly
+    // when ResizeObserver emits multiple notifications
+    if (this.searchInitializedView === view && this.searchInitializedContainer === container) {
+      return;
+    }
+
+    this.mapSearchService.destroy();
+    container.replaceChildren();
+
+    this.mapSearchService.init(view, container);
+
+    this.searchInitializedView = view;
+    this.searchInitializedContainer = container;
   }
 
   async focusPoint(point: Point, minZoom = 14): Promise<void> {
     if (!this.view) return;
+
     await this.view.goTo({
       target: point,
       zoom: Math.max(this.view.zoom ?? 12, minZoom),
@@ -190,30 +257,39 @@ export class MapService {
 
   setPickingEnabled(enabled: boolean, clearDraftOnDisable = true): void {
     this.pickingEnabled.set(enabled);
+
     if (!enabled && clearDraftOnDisable) {
       this.clearPickedCoords();
     }
   }
 
   destroyMap(): void {
+    this.mapViewReady = false;
+
+    this.mapSearchService.destroy();
+
+    this.searchInitializedView = undefined;
+    this.searchInitializedContainer = undefined;
+
     this.popupAbortController?.abort();
     this.popupAbortController = undefined;
 
     this.filterService.detachLayers();
 
     this.view?.destroy();
+
     this.view = undefined;
     this.map = undefined;
 
     this.draftLayer.removeAll();
     this.draftGraphic = null;
 
-    this.mapSearchService.destroy();
     this.userLocationService.destroy();
     this.routingService.destroy();
 
     this.arcgisLangSub?.unsubscribe();
     this.arcgisLangSub = undefined;
+
     this.popupLangSub?.unsubscribe();
     this.popupLangSub = undefined;
   }
@@ -240,7 +316,9 @@ export class MapService {
     };
 
     updateLocale(this.translate.currentLang() ?? 'en');
+
     this.arcgisLangSub?.unsubscribe();
+
     this.arcgisLangSub = this.translate.onLangChange.subscribe((event) => {
       updateLocale(event.lang);
     });
@@ -253,11 +331,16 @@ export class MapService {
       if (!this.pickingEnabled()) return;
 
       const mp = event.mapPoint;
+
       if (!mp || mp.latitude == null || mp.longitude == null) return;
 
       const lat = Number(mp.latitude.toFixed(6));
       const lng = Number(mp.longitude.toFixed(6));
-      this.pickedCoords.set({ latitude: lat, longitude: lng });
+
+      this.pickedCoords.set({
+        latitude: lat,
+        longitude: lng,
+      });
 
       const point = new Point({
         longitude: lng,
@@ -271,9 +354,13 @@ export class MapService {
           symbol: new SimpleMarkerSymbol({
             color: '#ec4899',
             size: 12,
-            outline: { color: '#ffffff', width: 2 },
+            outline: {
+              color: '#ffffff',
+              width: 2,
+            },
           }),
         });
+
         this.draftLayer.add(this.draftGraphic);
       } else {
         this.draftGraphic.geometry = point;
@@ -284,6 +371,7 @@ export class MapService {
   private bindPopupActions(): void {
     const container = this.view?.container;
     const popup = this.view?.popup;
+
     if (!container || !popup) return;
 
     this.popupAbortController?.abort();
@@ -294,6 +382,7 @@ export class MapService {
       async (event: Event) => {
         const target = event.target as HTMLElement | null;
         const btn = target?.closest('[data-action="get-directions"]');
+
         if (!btn) return;
 
         event.preventDefault();
@@ -309,6 +398,7 @@ export class MapService {
       'trigger-action',
       async (event) => {
         if (event.action.id !== 'get-directions') return;
+
         await this.handleDirectionsForGraphic(popup.selectedFeature);
       },
     );
@@ -316,16 +406,20 @@ export class MapService {
 
   private async handleDirectionsForGraphic(feature: Graphic | null | undefined): Promise<void> {
     const now = Date.now();
+
     if (now - this.lastTriggeredActionAt < 300) return;
+
     this.lastTriggeredActionAt = now;
 
     const coords = this.extractCoordsFromFeature(feature);
+
     if (!coords) {
       this.routingService.clearRoute();
       return;
     }
 
     this.view?.popup?.close();
+
     await this.routingService.routeFromCurrentLocation(coords);
   }
 
@@ -338,14 +432,22 @@ export class MapService {
         : (feature.geometry as Point);
 
       if (geom.latitude != null && geom.longitude != null) {
-        return { latitude: geom.latitude, longitude: geom.longitude };
+        return {
+          latitude: geom.latitude,
+          longitude: geom.longitude,
+        };
       }
     }
 
     const lat = Number(feature.attributes?.latitude ?? feature.attributes?.LATITUDE);
+
     const lng = Number(feature.attributes?.longitude ?? feature.attributes?.LONGITUDE);
+
     if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
-      return { latitude: lat, longitude: lng };
+      return {
+        latitude: lat,
+        longitude: lng,
+      };
     }
 
     return null;

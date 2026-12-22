@@ -7,43 +7,30 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Router } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MapService } from '../../../core/services/map.service';
-import { MapFilterService } from '../../../core/services/map-filter.service';
-import { MapEntriesService } from '../../../core/services/map-entries.service';
-import { RoutingService } from '../../../core/services/routing.service';
+
 import { CreatePinInput } from '../../../core/models/map-entry.model';
 import { EventForm } from '../../../components/forms/event-form/event-form';
 import { AlertForm } from '../../../components/forms/alert-form/alert-form';
-import { LOGO_URL } from '../../../constants';
-import { BarMode, MapTopBar } from '../../../components/map-top-bar/map-top-bar';
-import { MapFiltersPopover } from '../../../components/map-filters-popover/map-filters-popover';
 import { PetFriendlyForm } from '../../../components/forms/pet-friendly-form/pet-friendly-form';
+import { MapService } from '../../../core/services/map/map.service';
+import { MapFilterService } from '../../../core/services/map/map-filter.service';
+import { MapEntriesService } from '../../../core/services/map/map-entries.service';
+import { RoutingService } from '../../../core/services/map/routing.service';
+import { AuthPromptService } from '../../../core/services/auth/auth-prompt.service';
 
 export type AddOptionType = 'alert' | 'event' | 'pet-friendly';
 
-const COLLAPSE_DURATION_MS = 400;
-
-class MapNavTarget {}
-
 @Component({
-  imports: [
-    ButtonDirective,
-    EventForm,
-    TranslatePipe,
-    AlertForm,
-    MapTopBar,
-    MapFiltersPopover,
-    PetFriendlyForm,
-  ],
+  imports: [ButtonDirective, EventForm, TranslatePipe, AlertForm, PetFriendlyForm],
   selector: 'app-map-view',
   templateUrl: './map-view.html',
 })
 export class MapView implements AfterViewInit, OnDestroy {
-  private readonly router = inject(Router);
   private readonly mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer');
+
+  private readonly authPrompt = inject(AuthPromptService);
 
   protected readonly mapService = inject(MapService);
   protected readonly mapFilterService = inject(MapFilterService);
@@ -58,65 +45,19 @@ export class MapView implements AfterViewInit, OnDestroy {
   protected readonly locating = signal(false);
   protected readonly locationError = signal<string | null>(null);
 
-  protected readonly filterOpen = signal(false);
-  protected readonly LOGO_URL = LOGO_URL;
-  readonly barMode = signal<BarMode>('search');
-
-  private transitionTimer: ReturnType<typeof setTimeout> | null = null;
-  private mapReady = false;
-  private pendingSearchHost: HTMLDivElement | null = null;
-
   async ngAfterViewInit(): Promise<void> {
     const mapEl = this.mapContainer()?.nativeElement;
     if (!mapEl) return;
 
     try {
       await this.mapService.initMap(mapEl);
-      this.mapReady = true;
-
-      if (this.pendingSearchHost) {
-        const host = this.pendingSearchHost;
-        this.pendingSearchHost = null;
-        this.mapService.initSearch(host);
-      }
     } catch (err) {
       console.error('Failed to initialize map:', err);
     }
   }
 
   ngOnDestroy(): void {
-    this.clearTransitionTimer();
-    this.pendingSearchHost = null;
-    this.mapReady = false;
     this.mapService.destroyMap();
-  }
-
-  onSearchHostReady(searchEl: HTMLDivElement): void {
-    if (!this.mapReady) {
-      this.pendingSearchHost = searchEl;
-      return;
-    }
-    this.mapService.initSearch(searchEl);
-  }
-
-  toggleSearch(): void {
-    this.transitionTo(this.barMode() === 'search' ? 'menu' : 'search');
-  }
-
-  openSearchFromMenu(): void {
-    this.transitionTo('search');
-  }
-
-  toggleFilterPopover(): void {
-    this.filterOpen.update((current) => !current);
-  }
-
-  closeFilterPopover(): void {
-    this.filterOpen.set(false);
-  }
-
-  navigateTo(target: MapNavTarget): void {
-    void this.router.navigate([target]);
   }
 
   toggleDisplayAdd(): void {
@@ -124,6 +65,12 @@ export class MapView implements AfterViewInit, OnDestroy {
   }
 
   openAddForm(type: AddOptionType): void {
+    const action = 'create_pin';
+
+    if (!this.authPrompt.requireAuth(action)) {
+      return;
+    }
+
     this.saveError.set(null);
     this.activeForm.set(type);
     this.displayAddOptions.set(false);
@@ -151,35 +98,6 @@ export class MapView implements AfterViewInit, OnDestroy {
       console.error('Failed to save pin:', err);
     } finally {
       this.saving.set(false);
-    }
-  }
-
-  private transitionTo(target: BarMode): void {
-    const current = this.barMode();
-    if (current === target) return;
-
-    this.filterOpen.set(false);
-    this.clearTransitionTimer();
-
-    const needsCollapseStep =
-      (current === 'search' && target === 'menu') || (current === 'menu' && target === 'search');
-
-    if (!needsCollapseStep) {
-      this.barMode.set(target);
-      return;
-    }
-
-    this.barMode.set('collapsed');
-    this.transitionTimer = setTimeout(() => {
-      this.transitionTimer = null;
-      this.barMode.set(target);
-    }, COLLAPSE_DURATION_MS);
-  }
-
-  private clearTransitionTimer(): void {
-    if (this.transitionTimer !== null) {
-      clearTimeout(this.transitionTimer);
-      this.transitionTimer = null;
     }
   }
 

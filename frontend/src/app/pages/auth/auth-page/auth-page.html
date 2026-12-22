@@ -1,0 +1,146 @@
+<main
+  class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-pink-50 via-white to-sky-50/70 p-4 lg:grid lg:grid-cols-[minmax(380px,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-10 lg:px-10 lg:py-8 xl:gap-14 xl:px-16"
+>
+  <!-- Background -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-pink-200/45 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-sky-200/45 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-rose-100/60 blur-3xl"></div>
+
+    <!-- Paws -->
+    <svg
+      class="absolute top-8 left-10 h-10 w-10 -rotate-12 text-(--app-primary)/12"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+
+    <svg
+      class="absolute top-10 right-12 h-14 w-14 rotate-12 text-(--app-primary)/12"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+
+    <svg
+      class="absolute top-1/2 left-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rotate-25 text-pink-400/12"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+
+    <svg
+      class="absolute bottom-28 left-8 h-11 w-11 rotate-6 text-sky-500/12"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+
+    <svg
+      class="absolute bottom-12 right-24 h-12 w-12 -rotate-24 text-sky-500/12"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+
+    <svg
+      class="absolute right-8 bottom-36 h-9 w-9 rotate-45 text-(--app-primary)/10"
+      viewBox="0 0 64 64"
+      fill="currentColor"
+    >
+      <circle cx="18" cy="20" r="6" />
+      <circle cx="32" cy="14" r="6.5" />
+      <circle cx="46" cy="20" r="6" />
+      <circle cx="53" cy="32" r="5" />
+      <ellipse cx="34" cy="42" rx="14" ry="11" />
+    </svg>
+  </div>
+
+  <!-- Animals -->
+  <section
+    class="relative z-10 mb-6 flex flex-col items-center gap-5 text-center lg:mb-0 lg:items-start lg:pl-4 lg:text-left"
+  >
+    <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
+      <img
+        src="/assets/logo.svg"
+        alt="PawPulse logo"
+        class="h-24 w-24 shrink-0 drop-shadow-md transition-transform duration-300 hover:scale-105 sm:h-32 sm:w-32"
+      />
+      <div>
+        <h1
+          class="text-4xl font-extrabold tracking-tight text-(--app-primary) drop-shadow-sm sm:text-5xl xl:text-6xl"
+        >
+          PawPulse
+        </h1>
+        <p class="mt-1.5 text-sm font-medium text-gray-600 sm:text-base xl:text-lg">
+          {{ 'auth.tagline' | translate }}
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="relative mt-1 hidden h-36 w-full max-w-md items-end justify-center lg:flex"
+      aria-hidden="true"
+    >
+      <img
+        src="/assets/images/bunny.svg"
+        alt=""
+        class="z-10 -mr-5 h-24 w-24 translate-y-2 -rotate-8 object-contain drop-shadow-md transition-transform duration-300 hover:-translate-y-1 hover:rotate-0"
+      />
+      <img
+        src="/assets/images/dog.svg"
+        alt=""
+        class="z-20 -mr-4 h-32 w-32 -translate-y-1 rotate-2 object-contain drop-shadow-lg transition-transform duration-300 hover:-translate-y-3 hover:rotate-0"
+      />
+      <img
+        src="/assets/images/cat.svg"
+        alt=""
+        class="z-20 -mr-4 h-28 w-28 translate-y-1 -rotate-2 object-contain drop-shadow-md transition-transform duration-300 hover:-translate-y-2 hover:rotate-0"
+      />
+      <img
+        src="/assets/images/hamster.svg"
+        alt=""
+        class="z-10 h-24 w-24 translate-y-3 rotate-8 object-contain drop-shadow-md transition-transform duration-300 hover:translate-y-1 hover:rotate-0"
+      />
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="relative z-10 flex w-full min-w-0 items-center justify-center lg:justify-end">
+    <app-auth-form
+      class="w-full lg:max-w-xl xl:max-w-2xl"
+      [mode]="mode()"
+      [submitting]="submitting()"
+      [errorMessage]="errorMessage()"
+      [infoMessage]="infoMessage()"
+      (submitAuth)="handleSubmit($event)"
+      (modeChange)="handleModeChange($event)"
+      (close)="handleClose()"
+    />
+  </section>
+</main>
