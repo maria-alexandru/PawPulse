@@ -1,0 +1,52 @@
+@if (authPrompt.promptState().open) {
+  <div
+    class="fixed inset-0 z-200 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
+    (click)="authPrompt.close()"
+  >
+    <section
+      class="flex w-full max-w-md flex-col overflow-hidden rounded-2xl border-2 border-(--app-primary) bg-white p-6 shadow-2xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="mb-3 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="/assets/logo.svg" alt="PawPulse" class="h-11 w-11 shrink-0" />
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">
+              {{ 'authPrompt.title' | translate }}
+            </h2>
+            <p class="text-xs font-medium text-pink-700">
+              {{ 'authPrompt.guestHint' | translate }}
+            </p>
+          </div>
+        </div>
+
+        <button
+          pButton
+          [rounded]="true"
+          type="button"
+          class="h-8 w-8 shrink-0"
+          aria-label="Close"
+          (click)="authPrompt.close()"
+        >
+          <i class="pi pi-times text-sm"></i>
+        </button>
+      </div>
+
+      <p class="mt-1 rounded-xl border border-pink-200 bg-pink-50/70 p-3.5 text-sm text-gray-700">
+        {{ descriptionKey() | translate }}
+      </p>
+
+      <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <button pButton type="button" (click)="authPrompt.close()">
+          {{ 'authPrompt.stayOnMap' | translate }}
+        </button>
+        <button pButton type="button" (click)="authPrompt.goToRegister()">
+          {{ 'auth.register' | translate }}
+        </button>
+        <button pButton type="button" (click)="authPrompt.goToLogin()">
+          {{ 'auth.login' | translate }}
+        </button>
+      </div>
+    </section>
+  </div>
+}

@@ -1,0 +1,170 @@
+<div class="relative w-full h-dvh">
+  <div #mapContainer class="absolute inset-0"></div>
+
+  @if (routingService.loading()) {
+    <div
+      class="fixed top-4 right-4 z-20 backdrop-blur rounded-2xl shadow-xl border px-4 py-2.5 text-xs font-medium"
+      [style.backgroundColor]="'var(--app-card)'"
+      [style.borderColor]="'var(--app-border)'"
+      [style.color]="'var(--app-header)'"
+    >
+      {{ 'map.routing.calculating' | translate }}
+    </div>
+  }
+
+  @if (routingService.error(); as err) {
+    <div
+      class="fixed top-4 right-4 z-20 max-w-xs bg-red-50 border border-red-200 text-red-700 rounded-2xl shadow-xl p-3 text-xs flex items-center justify-between gap-3"
+    >
+      <span>{{ err }}</span>
+      <button
+        type="button"
+        class="font-semibold underline shrink-0 cursor-pointer"
+        (click)="routingService.clearRoute()"
+      >
+        {{ 'buttons.close' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (routingService.steps().length > 0) {
+    <div
+      class="fixed top-4 right-4 bottom-24 z-20 w-80 max-h-[65vh] overflow-y-auto backdrop-blur rounded-2xl shadow-xl border p-3.5"
+      [style.backgroundColor]="'var(--app-card)'"
+      [style.borderColor]="'var(--app-border)'"
+    >
+      <div
+        class="flex items-center justify-between mb-2.5 pb-2 border-b"
+        [style.borderColor]="'var(--app-border)'"
+      >
+        <div class="text-sm font-semibold" [style.color]="'var(--app-primary)'">
+          {{ routingService.summary()?.distanceKm }} {{ 'units.km' | translate }}
+          · {{ routingService.summary()?.durationMinutes }} {{ 'units.min' | translate }}
+        </div>
+        <button
+          type="button"
+          class="text-xs font-medium hover:underline cursor-pointer"
+          [style.color]="'var(--app-header)'"
+          (click)="routingService.clearRoute()"
+        >
+          {{ 'buttons.close' | translate }}
+        </button>
+      </div>
+
+      <ol
+        class="flex flex-col gap-2 text-xs list-decimal list-inside marker:text-(--app-primary) marker:font-semibold"
+        [style.color]="'var(--app-header)'"
+      >
+        @for (step of routingService.steps(); track $index) {
+          <li>
+            {{ step.text }}
+            @if (step.lengthKm > 0) {
+              <span class="text-slate-400">({{ step.lengthKm }} {{ 'units.km' | translate }})</span>
+            }
+          </li>
+        }
+      </ol>
+    </div>
+  }
+
+  <div class="fixed bottom-6 right-6 z-20 flex flex-col-reverse items-end gap-3">
+    <button
+      class="w-12 h-12 text-white rounded-full flex items-center justify-center"
+      pButton
+      type="button"
+      [rounded]="true"
+      size="large"
+      [disabled]="locating()"
+      [attr.aria-busy]="locating()"
+      [attr.aria-label]="'map.actions.locateMeAriaLabel' | translate"
+      (click)="locateMe()"
+    >
+      @if (locating()) {
+        <i class="pi pi-spinner pi-spin"></i>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </svg>
+      }
+    </button>
+
+    <button
+      class="w-12 h-12 text-white rounded-full"
+      pButton
+      type="button"
+      [rounded]="true"
+      size="large"
+      [attr.aria-label]="'map.actions.addPinAriaLabel' | translate"
+      (click)="toggleDisplayAdd()"
+    >
+      <i class="pi pi-plus"></i>
+    </button>
+
+    @if (displayAddOptions()) {
+      <div
+        class="bg-white/95 backdrop-blur border border-gray-200 shadow-xl rounded-2xl p-2 flex flex-col gap-2 min-w-40"
+      >
+        <button
+          class="text-white rounded-full flex items-center gap-2"
+          pButton
+          type="button"
+          (click)="toggleDisplayAdd(); openAddForm('alert')"
+        >
+          <i class="pi pi-exclamation-triangle"></i>
+          <span class="font-semibold">{{ 'addAlert' | translate }}</span>
+        </button>
+
+        <button
+          class="text-white rounded-full flex items-center gap-2"
+          pButton
+          type="button"
+          (click)="toggleDisplayAdd(); openAddForm('event')"
+        >
+          <i class="pi pi-calendar-plus"></i>
+          <span class="font-semibold">{{ 'addEvent' | translate }}</span>
+        </button>
+
+        <button
+          class="text-white rounded-full flex items-center gap-2"
+          pButton
+          type="button"
+          (click)="toggleDisplayAdd(); openAddForm('pet-friendly')"
+        >
+          <i class="pi pi-heart"></i>
+          <span class="font-semibold">{{ 'addPetFriendly' | translate }}</span>
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (activeForm() === 'event') {
+    <app-event-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
+  } @else if (activeForm() === 'alert') {
+    <app-alert-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
+  } @else if (activeForm() === 'pet-friendly') {
+    <app-pet-friendly-form
+      (save)="onSavePin($event)"
+      (close)="closeForm()"
+      [coords]="mapService.pickedCoords()"
+    />
+  }
+</div>

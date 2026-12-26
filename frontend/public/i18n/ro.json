@@ -1,0 +1,299 @@
+{
+  "app": {
+    "name": "PawPulse"
+  },
+  "auth": {
+    "loginTitle": "Autentificare",
+    "registerTitle": "Înregistrare cont",
+    "continueWithoutAccount": "Continuă fără cont",
+    "login": "Autentificare",
+    "register": "Înregistrare",
+    "email": "Email",
+    "password": "Parolă",
+    "role": "Tip cont",
+    "submitting": "Se procesează...",
+    "checkEmailConfirmation": "Ți-am trimis un link de confirmare pe email. Confirmă contul înainte de autentificare.",
+    "pendingApproval": "Contul tău este în curs de verificare și aprobare.",
+    "genericError": "Autentificarea a eșuat. Încearcă din nou.",
+    "roles": {
+      "owner": "Proprietar animal",
+      "vet": "Medic veterinar"
+    },
+    "tagline": "Hartă, alerte și consultații veterinare",
+    "subtitle": "Găsește rapid clinici, locuri pet-friendly și sprijin prin asistentul AI sau medici veterinari.",
+    "badges": {
+      "map": "Hartă interactivă",
+      "vets": "Medici online",
+      "alerts": "Alerte rapide"
+    }
+  },
+  "authPrompt": {
+    "title": "Autentificare necesară",
+    "guestHint": "Poți explora harta și căuta locații fără cont.",
+    "stayOnMap": "Rămâi pe hartă",
+    "actions": {
+      "createPin": "Ai nevoie de cont pentru a publica o noua locație pe hartă.",
+      "createReview": "Ai nevoie de cont pentru a lăsa o recenzie.",
+      "viewProfile": "Ai nevoie de cont pentru a-ți vedea profilul.",
+      "consultation": "Ai nevoie de cont pentru a solicita o consultație.",
+      "generic": "Ai nevoie de cont pentru a efectua această acțiune."
+    }
+  },
+  "profile": {
+    "title": "Profilul meu",
+    "email": "Email",
+    "role": "Rol",
+    "status": "Status cont",
+    "approved": "Aprobat",
+    "pending": "În așteptare",
+    "provider": "Furnizor",
+    "sessionExpires": "Expiră sesiunea",
+    "userId": "ID utilizator",
+    "refresh": "Actualizează",
+    "refreshing": "Se actualizează...",
+    "logout": "Deconectare",
+    "loggingOut": "Se deconectează...",
+    "loadError": "Nu am putut încărca datele profilului.",
+    "logoutError": "Deconectarea a eșuat. Încearcă din nou."
+  },
+  "units": {
+    "km": "km",
+    "min": "min"
+  },
+  "addAlert": "Adaugă o alertă nouă",
+  "addEvent": "Adaugă un eveniment nou",
+  "addPetFriendly": "Adaugă pet-friendly nou",
+  "petFriendly": {
+    "new": "Loc pet-friendly nou"
+  },
+  "buttons": {
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "reset": "Resetează"
+  },
+  "form": {
+    "title": "Titlu",
+    "category": "Categorie",
+    "date": "Dată",
+    "description": "Descriere",
+    "image": "Imagine",
+    "status": "Status",
+    "uploadPhoto": "Încarcă o imagine",
+    "pinLocation": "Locația pin-ului",
+    "pinSelected": "Locație selectată",
+    "clickMapToPlace": "Click pe hartă",
+    "pinHint": "Dă click oriunde pe hartă pentru a plasa pin-ul evenimentului.",
+    "species": "Specie",
+    "breed": "Rasă",
+    "breedPlaceholder": "ex. Labrador, Metis",
+    "color": "Culoare / Semne",
+    "colorPlaceholder": "ex. Alb cu negru",
+    "contactPhone": "Telefon",
+    "name": "Nume",
+    "address": "Adresă",
+    "openingHours": "Program de funcționare",
+    "phone": "Telefon",
+    "website": "Website"
+  },
+  "categories": {
+    "events": {
+      "meetup": "Întâlnire",
+      "adoption": "Adopție",
+      "workshop": "Atelier",
+      "fundraiser": "Strângere de fonduri"
+    },
+    "alerts": {
+      "lost": "Pierdut",
+      "found": "Găsit",
+      "danger": "Pericol"
+    }
+  },
+  "species": {
+    "dog": "Câine",
+    "cat": "Pisică",
+    "bird": "Pasăre",
+    "other": "Altul"
+  },
+  "event": {
+    "new": "Eveniment nou"
+  },
+  "alert": {
+    "new": "Alertă nouă"
+  },
+  "map": {
+    "actions": {
+      "addPinAriaLabel": "Adaugă alertă sau eveniment"
+    },
+    "quickMenu": {
+      "ariaLabel": "Meniu rapid",
+      "search": "Caută",
+      "home": "Acasă",
+      "vet": "Vet",
+      "profile": "Profil"
+    },
+    "search": {
+      "toggleAriaLabel": "Comută bara de căutare",
+      "globalSearch": "Căutare globală",
+      "placeholder": "Caută restaurante, cafenele, hoteluri...",
+      "navigateFromMyLocation": "Navighează",
+      "categories": {
+        "coffee_shop": "Cafenea",
+        "restaurant": "Restaurant",
+        "pharmacy": "Farmacie",
+        "park": "Parc",
+        "veterinary": "Cabinet veterinar",
+        "pet_store": "Magazin pentru animale"
+      }
+    },
+    "routing": {
+      "mapNotInitialized": "Harta nu este inițializată.",
+      "routeCalculationFailed": "Nu s-a putut calcula traseul.",
+      "routeCalculationError": "Eroare la calcularea traseului.",
+      "geolocationNotSupported": "Browserul nu suportă geolocația.",
+      "currentLocationFailed": "Nu s-a putut obține locația curentă.",
+      "calculating": "Se calculează traseul spre locația selectată..."
+    },
+    "popup": {
+      "kinds": {
+        "alert": "Alertă",
+        "event": "Eveniment",
+        "vet": "Clinică veterinară",
+        "petFriendly": "Prietenos cu animalele"
+      },
+      "details": {
+        "status": "Status",
+        "category": "Categorie",
+        "date": "Data",
+        "species": "Specie",
+        "breed": "Rasă",
+        "color": "Culoare",
+        "phone": "Telefon"
+      },
+      "reviews": {
+        "title": "Recenzii",
+        "empty": "Fără recenzii",
+        "loading": "Se încarcă recenziile...",
+        "loadError": "Nu s-au putut încărca recenziile.",
+        "saveError": "Eroare la salvarea recenziei.",
+        "commentPlaceholder": "Scrie recenzia",
+        "submit": "Trimite",
+        "starAria": "{{count}} stele"
+      }
+    },
+    "categories": {
+      "vet": "Clinici vet",
+      "petFriendly": "Pet-friendly",
+      "alert": "Alerte",
+      "event": "Evenimente"
+    },
+    "filters": {
+      "toggleAriaLabel": "Filtrează obiectivele de pe hartă",
+      "title": "Filtre hartă",
+      "status": "Status",
+      "statusOptions": {
+        "all": "Toate",
+        "active": "Active",
+        "resolved": "Rezolvate"
+      },
+      "fromDate": "Începând cu data",
+      "alertsSection": "Detalii alerte",
+      "openNow": "Deschis acum",
+      "species": "Specie",
+      "breed": "Rasă",
+      "color": "Culoare",
+      "openingHours": "Program",
+      "openingHoursPlaceholder": "ex. 24/7, L-V",
+      "eventsSection": "Evenimente",
+      "toDate": "Până la data",
+      "invalidDateRange": "Data de început trebuie să fie anterioară sau egală cu data de sfârșit.",
+      "eventCategoryPlaceholder": "Categorie eveniment (ex. adopții, concurs)",
+      "minRating": "Scor minim",
+      "anyRating": "Oricât",
+      "minReviews": "Nr. minim recenzii",
+      "anyReviews": "Oricâte",
+      "vetSection": "Clinici veterinare",
+      "petFriendlySection": "Locații pet-friendly",
+      "eventCategories": {
+        "adoption": "Adopții",
+        "contest": "Concursuri",
+        "meetup": "Întâlniri",
+        "workshop": "Workshop"
+      },
+      "day": "Ziua",
+      "anyDay": "Oricare",
+      "days": {
+        "mon": "Lu",
+        "tue": "Ma",
+        "wed": "Mi",
+        "thu": "Jo",
+        "fri": "Vi",
+        "sat": "Sâ",
+        "sun": "Du"
+      }
+    }
+  },
+  "VET_DASHBOARD": {
+    "TITLE": "Dashboard Medic Veterinar",
+    "SUBTITLE": "Gestioneaza prezenta, profilul profesional si accesul la tichete.",
+    "ONLINE": "ONLINE",
+    "OFFLINE": "OFFLINE",
+    "GO_ONLINE": "Treci Online",
+    "GO_OFFLINE": "Treci Offline",
+    "PROFILE_SECTION": "Profil profesional",
+    "CLINIC_NAME": "Nume clinica / cabinet",
+    "CLINIC_PLACEHOLDER": "Ex: PawCare Clinic",
+    "SPECIALIZATION": "Specializare",
+    "SPECIALIZATION_PLACEHOLDER": "Ex: Medicina interna, Urgente, Chirurgie",
+    "LICENSE_NUMBER": "Numar licenta / parafa",
+    "LICENSE_PLACEHOLDER": "Ex: CMV-12345",
+    "BIO": "Descriere (Bio)",
+    "BIO_PLACEHOLDER": "Scurta prezentare pentru proprietari...",
+    "MANUAL_TOKEN_SUMMARY": "Token JWT manual (optional, doar pentru testare locala)",
+    "MANUAL_TOKEN_PLACEHOLDER": "Lipeste Bearer JWT daca nu ai interceptor activ",
+    "SAVE_PROFILE": "Salveaza profilul",
+    "SAVING": "Se salveaza...",
+    "RELOAD": "Reincarca",
+    "SESSION_STATUS": "Status sesiune",
+    "LAST_SEEN": "Ultima activitate",
+    "NOT_SPECIFIED": "Nespecificat",
+    "ACTIVE_VETS": "Medici activi acum",
+    "GO_TO_TICKETS": "Mergi la lista de tichete",
+    "ONLINE_COLLEAGUES": "Colegi veterinari online",
+    "DEFAULT_CLINIC": "Cabinet veterinar",
+    "GENERAL_MEDICINE": "Medicina generala",
+    "NO_ONLINE_VETS": "Nu exista alti medici marcati online in acest moment.",
+    "ERR_LOAD_PROFILE": "Nu s-a putut incarca profilul medicului veterinar.",
+    "MSG_PROFILE_SAVED": "Profilul profesional a fost salvat.",
+    "ERR_SAVE_PROFILE": "Eroare la salvarea profilului.",
+    "MSG_NOW_ONLINE": "Esti acum ONLINE si poti primi escaladari urgente.",
+    "MSG_NOW_OFFLINE": "Esti acum OFFLINE. Escaladarile noi nu vor fi alocate tie.",
+    "ERR_STATUS": "Nu s-a putut actualiza statusul."
+  },
+  "VET_TICKETS": {
+    "TITLE": "Tichete Veterinare",
+    "SUBTITLE": "Ordonate dupa gravitate pentru a prioritiza cazurile urgente.",
+    "BACK_DASHBOARD": "Dashboard",
+    "REFRESH": "Reincarca",
+    "LOADING": "Se incarca...",
+    "FILTER_SEVERITY": "Gravitate",
+    "FILTER_STATUS": "Status",
+    "ALL": "Toate",
+    "SEV_CRITICAL": "Critic",
+    "SEV_HIGH": "Ridicat",
+    "SEV_MEDIUM": "Mediu",
+    "SEV_LOW": "Scazut",
+    "ST_OPEN": "Deschis",
+    "ST_IN_PROGRESS": "In lucru",
+    "ST_RESOLVED": "Rezolvat",
+    "ST_CLOSED": "Inchis",
+    "TOTAL": "Total",
+    "OWNER": "Stapan",
+    "PET": "Animal",
+    "OPEN_CHAT": "Deschide chat",
+    "EMPTY": "Nu exista tichete pentru filtrele selectate.",
+    "ERR_LOAD": "Nu s-au putut incarca tichetele.",
+    "MSG_UPDATED": "Statusul tichetului a fost actualizat.",
+    "ERR_UPDATE": "Nu s-a putut actualiza statusul tichetului."
+  }
+}

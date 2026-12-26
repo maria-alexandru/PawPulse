@@ -1,0 +1,371 @@
+@let f = mapFilterService.filters();
+<div
+  class="fixed top-20 left-4 z-30 w-80 max-h-[75vh] overflow-y-auto backdrop-blur rounded-2xl shadow-xl border p-3.5 flex flex-col gap-3 text-xs"
+  [style.backgroundColor]="'var(--app-card)'"
+  [style.borderColor]="'var(--app-border)'"
+  [style.color]="'var(--app-header)'"
+>
+  <div class="flex items-center justify-between">
+    <span class="font-semibold text-sm">{{ 'map.filters.title' | translate }}</span>
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        class="font-medium hover:underline cursor-pointer"
+        [style.color]="'var(--app-primary)'"
+        (click)="mapFilterService.reset()"
+      >
+        {{ 'buttons.reset' | translate }}
+      </button>
+      <button
+        pButton
+        type="button"
+        [rounded]="true"
+        size="small"
+        class="w-7 h-7 p-0! text-white! bg-(--app-primary)! border-0! hover:opacity-90! shrink-0"
+        [attr.aria-label]="'buttons.close' | translate"
+        (click)="closed.emit()"
+      >
+        <i class="pi pi-times text-xs" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Layer toggles -->
+  <div class="flex flex-wrap gap-1.5">
+    @for (cat of categoryOptions; track cat.key) {
+      @let active = f.categories[cat.key];
+      <button
+        type="button"
+        (click)="mapFilterService.toggleCategory(cat.key)"
+        class="px-2.5 py-1 rounded-full border font-medium transition-colors cursor-pointer"
+        [class.text-white]="active"
+        [class.border-transparent]="active"
+        [style.backgroundColor]="active ? 'var(--app-primary)' : 'transparent'"
+        [style.borderColor]="active ? 'transparent' : 'var(--app-border)'"
+      >
+        {{ cat.label | translate }}
+      </button>
+    }
+  </div>
+
+  <!-- Shared status for alerts & events -->
+  @if (mapFilterService.showAlertsAndEventsFilters()) {
+    <div class="flex flex-col gap-1">
+      <span class="font-medium opacity-80">{{ 'map.filters.status' | translate }}</span>
+      <div class="grid grid-cols-3 gap-1">
+        @for (s of statusOptions; track s) {
+          <button
+            type="button"
+            (click)="mapFilterService.setStatus(s)"
+            class="py-1 rounded-full border font-medium transition-colors cursor-pointer"
+            [class.text-white]="f.status === s"
+            [style.backgroundColor]="f.status === s ? 'var(--app-primary)' : 'transparent'"
+            [style.borderColor]="f.status === s ? 'transparent' : 'var(--app-border)'"
+          >
+            {{ ('map.filters.statusOptions.' + s) | translate }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Events filters -->
+  @if (mapFilterService.showEventSpecificFilters()) {
+    <div class="pt-2 border-t flex flex-col gap-2" [style.borderColor]="'var(--app-border)'">
+      <span class="font-semibold opacity-90">{{ 'map.filters.eventsSection' | translate }}</span>
+
+      <div class="grid grid-cols-2 gap-1.5">
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.fromDate' | translate }}</span>
+          <input
+            type="date"
+            [value]="f.eventFilters.fromDate"
+            (change)="onEventDateChange('fromDate', $event)"
+            class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0"
+            [style.borderColor]="'var(--app-border)'"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.toDate' | translate }}</span>
+          <input
+            type="date"
+            [value]="f.eventFilters.toDate"
+            (change)="onEventDateChange('toDate', $event)"
+            class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0"
+            [style.borderColor]="'var(--app-border)'"
+          />
+        </label>
+      </div>
+
+      @if (mapFilterService.hasInvalidEventDateRange()) {
+        <p class="text-[11px] text-red-600 m-0">
+          {{ 'map.filters.invalidDateRange' | translate }}
+        </p>
+      }
+
+      <div class="flex flex-wrap gap-1.5">
+        @for (pill of eventCategoryPills; track pill.value) {
+          @let selected = f.eventFilters.categories.includes(pill.value);
+          <button
+            type="button"
+            (click)="mapFilterService.toggleEventCategory(pill.value)"
+            class="px-2.5 py-1 rounded-full border font-medium transition-colors cursor-pointer"
+            [class.text-white]="selected"
+            [style.backgroundColor]="selected ? 'var(--app-primary)' : 'transparent'"
+            [style.borderColor]="selected ? 'transparent' : 'var(--app-border)'"
+          >
+            {{ pill.label | translate }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Alerts filters -->
+  @if (mapFilterService.showAlertSpecificFilters()) {
+    <div class="pt-2 border-t flex flex-col gap-2" [style.borderColor]="'var(--app-border)'">
+      <span class="font-semibold opacity-90">{{ 'map.filters.alertsSection' | translate }}</span>
+      <div class="grid grid-cols-3 gap-1.5">
+        <input
+          type="text"
+          [value]="f.alertFilters.species"
+          (input)="onAlertFieldChange('species', $event)"
+          [placeholder]="'map.filters.species' | translate"
+          class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0"
+          [style.borderColor]="'var(--app-border)'"
+        />
+        <input
+          type="text"
+          [value]="f.alertFilters.breed"
+          (input)="onAlertFieldChange('breed', $event)"
+          [placeholder]="'map.filters.breed' | translate"
+          class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0"
+          [style.borderColor]="'var(--app-border)'"
+        />
+        <input
+          type="text"
+          [value]="f.alertFilters.color"
+          (input)="onAlertFieldChange('color', $event)"
+          [placeholder]="'map.filters.color' | translate"
+          class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0"
+          [style.borderColor]="'var(--app-border)'"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- Vet filters -->
+  @if (mapFilterService.showVetSpecificFilters()) {
+    <div class="pt-2 border-t flex flex-col gap-2" [style.borderColor]="'var(--app-border)'">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold opacity-90">{{ 'map.filters.vetSection' | translate }}</span>
+        <button
+          type="button"
+          (click)="mapFilterService.toggleVetOpenNow()"
+          class="px-2.5 py-1 rounded-full border font-medium transition-colors cursor-pointer"
+          [class.text-white]="f.vetFilters.openNow"
+          [style.backgroundColor]="f.vetFilters.openNow ? 'var(--app-primary)' : 'transparent'"
+          [style.borderColor]="f.vetFilters.openNow ? 'transparent' : 'var(--app-border)'"
+        >
+          {{ 'map.filters.openNow' | translate }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-[1fr_6rem] gap-1.5 items-end">
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.openingHours' | translate }}</span>
+          <input
+            type="text"
+            [value]="f.vetFilters.rawText"
+            (input)="onVetOpeningHoursChange($event)"
+            [placeholder]="'map.filters.openingHoursPlaceholder' | translate"
+            class="rounded-xl border px-2.5 py-1.5 bg-transparent min-w-0"
+            [style.borderColor]="'var(--app-border)'"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.day' | translate }}</span>
+          <select
+            [value]="f.vetFilters.day ?? ''"
+            (change)="onVetDayChange($event)"
+            class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0 cursor-pointer"
+            [style.borderColor]="'var(--app-border)'"
+          >
+            <option value="" [style.backgroundColor]="'var(--app-card)'">
+              {{ 'map.filters.anyDay' | translate }}
+            </option>
+            @for (d of dayOptions; track d.value) {
+              <option [value]="d.value" [style.backgroundColor]="'var(--app-card)'">
+                {{ d.label | translate }}
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-0.5">
+        <span class="font-medium opacity-80">{{ 'map.filters.minRating' | translate }}</span>
+        <div class="grid grid-cols-4 gap-1">
+          @for (r of minRatingOptions; track r) {
+            <button
+              type="button"
+              (click)="onVetMinRatingSelect(r)"
+              class="py-1 rounded-full border font-medium transition-colors cursor-pointer"
+              [class.text-white]="f.vetFilters.minRating === r"
+              [style.backgroundColor]="
+                f.vetFilters.minRating === r ? 'var(--app-primary)' : 'transparent'
+              "
+              [style.borderColor]="
+                f.vetFilters.minRating === r ? 'transparent' : 'var(--app-border)'
+              "
+            >
+              @if (r === 0) {
+                {{ 'map.filters.anyRating' | translate }}
+              } @else {
+                {{ r }}+ <i class="pi pi-star-fill text-[10px] text-amber-400" aria-hidden="true"></i>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-0.5">
+        <span class="font-medium opacity-80">{{ 'map.filters.minReviews' | translate }}</span>
+        <div class="grid grid-cols-4 gap-1">
+          @for (count of minReviewsOptions; track count) {
+            <button
+              type="button"
+              (click)="onVetMinReviewsSelect(count)"
+              class="py-1 rounded-full border font-medium transition-colors cursor-pointer"
+              [class.text-white]="f.vetFilters.minReviews === count"
+              [style.backgroundColor]="
+                f.vetFilters.minReviews === count ? 'var(--app-primary)' : 'transparent'
+              "
+              [style.borderColor]="
+                f.vetFilters.minReviews === count ? 'transparent' : 'var(--app-border)'
+              "
+            >
+              @if (count === 0) {
+                {{ 'map.filters.anyReviews' | translate }}
+              } @else {
+                {{ count }}+
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Pet-friendly filters -->
+  @if (mapFilterService.showPetFriendlySpecificFilters()) {
+    <div class="pt-2 border-t flex flex-col gap-2" [style.borderColor]="'var(--app-border)'">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold opacity-90">
+          {{ 'map.filters.petFriendlySection' | translate }}
+        </span>
+        <button
+          type="button"
+          (click)="mapFilterService.togglePetFriendlyOpenNow()"
+          class="px-2.5 py-1 rounded-full border font-medium transition-colors cursor-pointer"
+          [class.text-white]="f.petFriendlyFilters.openNow"
+          [style.backgroundColor]="
+            f.petFriendlyFilters.openNow ? 'var(--app-primary)' : 'transparent'
+          "
+          [style.borderColor]="
+            f.petFriendlyFilters.openNow ? 'transparent' : 'var(--app-border)'
+          "
+        >
+          {{ 'map.filters.openNow' | translate }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-[1fr_6rem] gap-1.5 items-end">
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.openingHours' | translate }}</span>
+          <input
+            type="text"
+            [value]="f.petFriendlyFilters.rawText"
+            (input)="onPetFriendlyOpeningHoursChange($event)"
+            [placeholder]="'map.filters.openingHoursPlaceholder' | translate"
+            class="rounded-xl border px-2.5 py-1.5 bg-transparent min-w-0"
+            [style.borderColor]="'var(--app-border)'"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1 min-w-0">
+          <span class="font-medium opacity-80">{{ 'map.filters.day' | translate }}</span>
+          <select
+            [value]="f.petFriendlyFilters.day ?? ''"
+            (change)="onPetFriendlyDayChange($event)"
+            class="rounded-xl border px-2 py-1.5 bg-transparent min-w-0 cursor-pointer"
+            [style.borderColor]="'var(--app-border)'"
+          >
+            <option value="" [style.backgroundColor]="'var(--app-card)'">
+              {{ 'map.filters.anyDay' | translate }}
+            </option>
+            @for (d of dayOptions; track d.value) {
+              <option [value]="d.value" [style.backgroundColor]="'var(--app-card)'">
+                {{ d.label | translate }}
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-0.5">
+        <span class="font-medium opacity-80">{{ 'map.filters.minRating' | translate }}</span>
+        <div class="grid grid-cols-4 gap-1">
+          @for (r of minRatingOptions; track r) {
+            <button
+              type="button"
+              (click)="onPetFriendlyMinRatingSelect(r)"
+              class="py-1 rounded-full border font-medium transition-colors cursor-pointer"
+              [class.text-white]="f.petFriendlyFilters.minRating === r"
+              [style.backgroundColor]="
+                f.petFriendlyFilters.minRating === r ? 'var(--app-primary)' : 'transparent'
+              "
+              [style.borderColor]="
+                f.petFriendlyFilters.minRating === r ? 'transparent' : 'var(--app-border)'
+              "
+            >
+              @if (r === 0) {
+                {{ 'map.filters.anyRating' | translate }}
+              } @else {
+                {{ r }}+ <i class="pi pi-star-fill text-[10px] text-amber-400" aria-hidden="true"></i>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-0.5">
+        <span class="font-medium opacity-80">{{ 'map.filters.minReviews' | translate }}</span>
+        <div class="grid grid-cols-4 gap-1">
+          @for (count of minReviewsOptions; track count) {
+            <button
+              type="button"
+              (click)="onPetFriendlyMinReviewsSelect(count)"
+              class="py-1 rounded-full border font-medium transition-colors cursor-pointer"
+              [class.text-white]="f.petFriendlyFilters.minReviews === count"
+              [style.backgroundColor]="
+                f.petFriendlyFilters.minReviews === count ? 'var(--app-primary)' : 'transparent'
+              "
+              [style.borderColor]="
+                f.petFriendlyFilters.minReviews === count ? 'transparent' : 'var(--app-border)'
+              "
+            >
+              @if (count === 0) {
+                {{ 'map.filters.anyReviews' | translate }}
+              } @else {
+                {{ count }}+
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

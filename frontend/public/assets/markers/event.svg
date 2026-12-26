@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <defs>
+
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0b3c5d" flood-opacity="0.28" />
+    </filter>
+
+
+    <filter id="neonBlueInnerShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="8" />
+      <feOffset dx="0" dy="6" result="offsetblur" />
+      <feFlood flood-color="#0a5f82" flood-opacity="0.35" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+
+    <clipPath id="calendarClip">
+      <rect x="86" y="138" width="228" height="190" rx="34" ry="34" />
+    </clipPath>
+
+
+    <clipPath id="leftRingClip">
+      <rect x="128" y="112" width="34" height="52" rx="17" ry="17" />
+    </clipPath>
+    <clipPath id="rightRingClip">
+      <rect x="238" y="112" width="34" height="52" rx="17" ry="17" />
+    </clipPath>
+  </defs>
+
+
+  <g fill="#0581ab">
+    <circle cx="200" cy="218" r="182" />
+    <path d="M 148 378 L 191 434 Q 200 445 209 434 L 252 378 Z" />
+  </g>
+
+
+  <circle cx="200" cy="218" r="160" fill="#38e8ff" filter="url(#neonBlueInnerShadow)" />
+
+
+  <g transform="translate(200, 218) scale(0.86) translate(-200, -220)" filter="url(#dropShadow)">
+
+    <g clip-path="url(#calendarClip)">
+
+      <rect x="86" y="138" width="228" height="190" fill="#ffffff" />
+
+
+      <rect x="86" y="138" width="228" height="54" fill="#163b7a" />
+
+
+      <path d="M 142 135 C 134 210, 154 278, 208 332 L 75 332 L 75 135 Z" fill="#0b1f42" fill-opacity="0.09" />
+    </g>
+
+
+    <g clip-path="url(#leftRingClip)">
+      <rect x="128" y="112" width="34" height="52" fill="#e6ecf2" />
+      <path d="M 145 108 C 141 128, 147 148, 165 162 L 168 108 Z" fill="#ffffff" />
+    </g>
+
+
+    <g clip-path="url(#rightRingClip)">
+      <rect x="238" y="112" width="34" height="52" fill="#e6ecf2" />
+      <path d="M 255 108 C 251 128, 257 148, 275 162 L 278 108 Z" fill="#ffffff" />
+    </g>
+  </g>
+</svg>

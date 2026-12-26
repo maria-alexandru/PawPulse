@@ -1,0 +1,93 @@
+<section class="tickets-shell">
+  <header class="tickets-header">
+    <div class="brand-wrap">
+      <div class="logo-dot" aria-hidden="true">PP</div>
+      <div>
+        <h1>{{ 'VET_TICKETS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'VET_TICKETS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn-ghost" routerLink="/vet">{{ 'VET_TICKETS.BACK_DASHBOARD' | translate }}</a>
+      <button type="button" class="btn-teal" (click)="loadTickets()" [disabled]="isLoading">
+        {{ (isLoading ? 'VET_TICKETS.LOADING' : 'VET_TICKETS.REFRESH') | translate }}
+      </button>
+    </div>
+  </header>
+
+  <div class="filters-bar">
+    <label class="filter-item">
+      <span>{{ 'VET_TICKETS.FILTER_SEVERITY' | translate }}</span>
+      <select [(ngModel)]="severityFilter" (change)="loadTickets()">
+        <option value="all">{{ 'VET_TICKETS.ALL' | translate }}</option>
+        <option value="critical">{{ 'VET_TICKETS.SEV_CRITICAL' | translate }}</option>
+        <option value="high">{{ 'VET_TICKETS.SEV_HIGH' | translate }}</option>
+        <option value="medium">{{ 'VET_TICKETS.SEV_MEDIUM' | translate }}</option>
+        <option value="low">{{ 'VET_TICKETS.SEV_LOW' | translate }}</option>
+      </select>
+    </label>
+
+    <label class="filter-item">
+      <span>{{ 'VET_TICKETS.FILTER_STATUS' | translate }}</span>
+      <select [(ngModel)]="statusFilter" (change)="loadTickets()">
+        <option value="all">{{ 'VET_TICKETS.ALL' | translate }}</option>
+        <option value="open">{{ 'VET_TICKETS.ST_OPEN' | translate }}</option>
+        <option value="in_progress">{{ 'VET_TICKETS.ST_IN_PROGRESS' | translate }}</option>
+        <option value="resolved">{{ 'VET_TICKETS.ST_RESOLVED' | translate }}</option>
+        <option value="closed">{{ 'VET_TICKETS.ST_CLOSED' | translate }}</option>
+      </select>
+    </label>
+
+    <span class="count-pill">
+      {{ 'VET_TICKETS.TOTAL' | translate }}: <strong>{{ tickets.length }}</strong>
+    </span>
+  </div>
+
+  <div *ngIf="statusMessage" class="alert alert-success">{{ statusMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <div class="tickets-list" *ngIf="tickets.length > 0; else emptyState">
+    <article class="ticket-card" *ngFor="let ticket of tickets">
+      <div class="ticket-top">
+        <span class="sev-badge" [ngClass]="severityClass(ticket.severity)">
+          {{ ticket.severity | uppercase }}
+        </span>
+        <span class="status-pill">{{ ticket.status }}</span>
+      </div>
+
+      <h2 class="ticket-title">{{ ticket.title }}</h2>
+
+      <div class="ticket-meta">
+        <span><strong>{{ 'VET_TICKETS.OWNER' | translate }}:</strong> {{ ticket.owner_name }}</span>
+        <span *ngIf="ticket.pet_name">
+          <strong>{{ 'VET_TICKETS.PET' | translate }}:</strong> {{ ticket.pet_name }}
+          <small *ngIf="ticket.pet_species">({{ ticket.pet_species }})</small>
+        </span>
+      </div>
+
+      <div class="ticket-footer">
+        <select
+          class="status-select"
+          [ngModel]="ticket.status"
+          [disabled]="updatingId === ticket.id"
+          (ngModelChange)="changeStatus(ticket, $event)">
+          <option value="open">{{ 'VET_TICKETS.ST_OPEN' | translate }}</option>
+          <option value="in_progress">{{ 'VET_TICKETS.ST_IN_PROGRESS' | translate }}</option>
+          <option value="resolved">{{ 'VET_TICKETS.ST_RESOLVED' | translate }}</option>
+          <option value="closed">{{ 'VET_TICKETS.ST_CLOSED' | translate }}</option>
+        </select>
+
+        <button type="button" class="btn-chat" (click)="openConversation(ticket)">
+          {{ 'VET_TICKETS.OPEN_CHAT' | translate }}
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-card">
+      <p>{{ 'VET_TICKETS.EMPTY' | translate }}</p>
+    </div>
+  </ng-template>
+</section>

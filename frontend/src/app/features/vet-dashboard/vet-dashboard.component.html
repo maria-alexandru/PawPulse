@@ -1,0 +1,123 @@
+<section class="vet-shell">
+  <header class="vet-header">
+    <div class="vet-brand">
+      <div class="vet-logo-dot" aria-hidden="true">PP</div>
+      <div>
+        <h1>{{ 'VET_DASHBOARD.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'VET_DASHBOARD.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+        <div class="presence-box">
+      <span class="presence-badge" [class.online]="profile.is_online">
+        <span class="dot"></span>
+        {{ (profile.is_online ? 'VET_DASHBOARD.ONLINE' : 'VET_DASHBOARD.OFFLINE') | translate }}
+      </span>
+
+      <button
+        type="button"
+        class="btn-toggle"
+        [disabled]="isTogglingStatus"
+        (click)="toggleOnlineStatus()">
+        {{ (profile.is_online ? 'VET_DASHBOARD.GO_OFFLINE' : 'VET_DASHBOARD.GO_ONLINE') | translate }}
+      </button>
+    </div>
+  </header>
+
+  <div *ngIf="statusMessage" class="alert alert-success">{{ statusMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <div class="vet-grid">
+    <form class="card" (ngSubmit)="saveProfile()">
+      <h2>{{ 'VET_DASHBOARD.PROFILE_SECTION' | translate }}</h2>
+
+      <label class="field">
+        <span>{{ 'VET_DASHBOARD.CLINIC_NAME' | translate }}</span>
+        <input
+          type="text"
+          name="clinic_name"
+          [(ngModel)]="profile.clinic_name"
+          [placeholder]="'VET_DASHBOARD.CLINIC_PLACEHOLDER' | translate"
+          required />
+      </label>
+
+      <label class="field">
+        <span>{{ 'VET_DASHBOARD.SPECIALIZATION' | translate }}</span>
+        <input
+          type="text"
+          name="specialization"
+          [(ngModel)]="profile.specialization"
+          [placeholder]="'VET_DASHBOARD.SPECIALIZATION_PLACEHOLDER' | translate" />
+      </label>
+
+      <label class="field">
+        <span>{{ 'VET_DASHBOARD.LICENSE_NUMBER' | translate }}</span>
+        <input
+          type="text"
+          name="license_number"
+          [(ngModel)]="profile.license_number"
+          [placeholder]="'VET_DASHBOARD.LICENSE_PLACEHOLDER' | translate" />
+      </label>
+
+      <label class="field">
+        <span>{{ 'VET_DASHBOARD.BIO' | translate }}</span>
+        <textarea
+          name="bio"
+          rows="3"
+          [(ngModel)]="profile.bio"
+          [placeholder]="'VET_DASHBOARD.BIO_PLACEHOLDER' | translate"></textarea>
+      </label>
+
+      <details class="dev-token">
+        <summary>{{ 'VET_DASHBOARD.MANUAL_TOKEN_SUMMARY' | translate }}</summary>
+        <input
+          type="password"
+          name="manualToken"
+          [(ngModel)]="manualToken"
+          [placeholder]="'VET_DASHBOARD.MANUAL_TOKEN_PLACEHOLDER' | translate" />
+      </details>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="isSaving || isLoading">
+          {{ (isSaving ? 'VET_DASHBOARD.SAVING' : 'VET_DASHBOARD.SAVE_PROFILE') | translate }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="loadDashboardData()">
+          {{ 'VET_DASHBOARD.RELOAD' | translate }}
+        </button>
+      </div>
+    </form>
+
+    <aside class="sidebar-stack">
+      <div class="card">
+        <h2>{{ 'VET_DASHBOARD.SESSION_STATUS' | translate }}</h2>
+        <p class="meta-row">
+          <strong>{{ 'VET_DASHBOARD.LAST_SEEN' | translate }}:</strong>
+          <span>{{ profile.last_seen_at ? (profile.last_seen_at | date:'short') : ('VET_DASHBOARD.NOT_SPECIFIED' | translate) }}</span>
+        </p>
+        <p class="meta-row">
+          <strong>{{ 'VET_DASHBOARD.ACTIVE_VETS' | translate }}:</strong>
+          <span>{{ onlineVets.length }}</span>
+        </p>
+        <a class="tickets-link" routerLink="/vet/tickets">
+          {{ 'VET_DASHBOARD.GO_TO_TICKETS' | translate }}
+        </a>
+      </div>
+
+      <div class="card">
+        <h2>{{ 'VET_DASHBOARD.ONLINE_COLLEAGUES' | translate }}</h2>
+        <ul class="online-list" *ngIf="onlineVets.length > 0; else emptyOnline">
+          <li *ngFor="let vet of onlineVets">
+            <span class="mini-dot"></span>
+            <div>
+              <strong>{{ vet.clinic_name || ('VET_DASHBOARD.DEFAULT_CLINIC' | translate) }}</strong>
+              <small>{{ vet.specialization || ('VET_DASHBOARD.GENERAL_MEDICINE' | translate) }}</small>
+            </div>
+          </li>
+        </ul>
+        <ng-template #emptyOnline>
+          <p class="muted">{{ 'VET_DASHBOARD.NO_ONLINE_VETS' | translate }}</p>
+        </ng-template>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,299 @@
+{
+  "app": {
+    "name": "PawPulse"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "continueWithoutAccount": "Continue without an account",
+    "login": "Sign in",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "role": "Account type",
+    "submitting": "Please wait...",
+    "checkEmailConfirmation": "We sent a confirmation link to your email. Please confirm your account before signing in.",
+    "pendingApproval": "Your account is pending verification and approval.",
+    "genericError": "Authentication failed. Please try again.",
+    "roles": {
+      "owner": "Pet owner",
+      "vet": "Veterinarian"
+    },
+    "tagline": "Map, alerts, and veterinary consultations",
+    "subtitle": "Find clinics, pet-friendly spots, and get support from AI triage or online vets.",
+    "badges": {
+      "map": "Interactive map",
+      "vets": "Online vets",
+      "alerts": "Live alerts"
+    }
+  },
+  "authPrompt": {
+    "title": "Sign in required",
+    "guestHint": "You can browse the map and search locations without an account.",
+    "stayOnMap": "Stay on map",
+    "actions": {
+      "createPin": "You need an account to post a new entry on the map.",
+      "createReview": "You need an account to leave a review.",
+      "viewProfile": "You need an account to view your profile.",
+      "consultation": "You need an account to request a consultation.",
+      "generic": "You need an account to perform this action."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "email": "Email",
+    "role": "Role",
+    "status": "Account status",
+    "approved": "Approved",
+    "pending": "Pending approval",
+    "provider": "Provider",
+    "sessionExpires": "Session expires",
+    "userId": "User ID",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing...",
+    "logout": "Log out",
+    "loggingOut": "Logging out...",
+    "loadError": "Could not load profile details.",
+    "logoutError": "Logout failed. Please try again."
+  },
+  "units": {
+    "km": "km",
+    "min": "min"
+  },
+  "addAlert": "Add new alert",
+  "addEvent": "Add new event",
+  "addPetFriendly": "Add new pet-friendly",
+  "petFriendly": {
+    "new": "New pet-friendly place"
+  },
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "reset": "Reset"
+  },
+  "form": {
+    "title": "Title",
+    "category": "Category",
+    "date": "Date",
+    "description": "Description",
+    "image": "Image",
+    "status": "Status",
+    "uploadPhoto": "Upload photo",
+    "pinLocation": "Pin location",
+    "pinSelected": "Location selected",
+    "clickMapToPlace": "Click on map",
+    "pinHint": "Click anywhere on the map to place the event pin.",
+    "species": "Species",
+    "breed": "Breed",
+    "breedPlaceholder": "e.g. Labrador, Mixed",
+    "color": "Color / Marks",
+    "colorPlaceholder": "e.g. Black & white",
+    "contactPhone": "Phone",
+    "name": "Name",
+    "address": "Address",
+    "openingHours": "Opening hours",
+    "phone": "Phone",
+    "website": "Website"
+  },
+  "categories": {
+    "events": {
+      "meetup": "Meetup",
+      "adoption": "Adoption",
+      "workshop": "Workshop",
+      "fundraiser": "Fundraiser"
+    },
+    "alerts": {
+      "lost": "Lost",
+      "found": "Found",
+      "danger": "Danger"
+    }
+  },
+  "species": {
+    "dog": "Dog",
+    "cat": "Cat",
+    "bird": "Bird",
+    "other": "Other"
+  },
+  "event": {
+    "new": "New event"
+  },
+  "alert": {
+    "new": "New alert"
+  },
+  "map": {
+    "actions": {
+      "addPinAriaLabel": "Add alert or event"
+    },
+    "quickMenu": {
+      "ariaLabel": "Quick menu",
+      "search": "Search",
+      "home": "Home",
+      "vet": "Vet",
+      "profile": "Profile"
+    },
+    "search": {
+      "toggleAriaLabel": "Toggle search bar",
+      "globalSearch": "Global Search",
+      "placeholder": "Search for restaurants, cafes, hotels...",
+      "navigateFromMyLocation": "Navigate",
+      "categories": {
+        "coffee_shop": "Coffee Shop",
+        "restaurant": "Restaurant",
+        "pharmacy": "Pharmacy",
+        "park": "Park",
+        "veterinary": "Veterinary Clinic",
+        "pet_store": "Pet Store"
+      }
+    },
+    "routing": {
+      "mapNotInitialized": "The map is not initialized.",
+      "routeCalculationFailed": "The route could not be calculated.",
+      "routeCalculationError": "Error calculating the route.",
+      "geolocationNotSupported": "Geolocation is not supported by this browser.",
+      "currentLocationFailed": "Could not retrieve the current location.",
+      "calculating": "Calculating route to selected location..."
+    },
+    "popup": {
+      "kinds": {
+        "alert": "Alert",
+        "event": "Event",
+        "vet": "Vet Clinic",
+        "petFriendly": "Pet Friendly"
+      },
+      "details": {
+        "status": "Status",
+        "category": "Category",
+        "date": "Date",
+        "species": "Species",
+        "breed": "Breed",
+        "color": "Color",
+        "phone": "Phone"
+      },
+      "reviews": {
+        "title": "Reviews",
+        "empty": "No reviews yet",
+        "loading": "Loading reviews...",
+        "loadError": "Could not load reviews.",
+        "saveError": "Failed to save review.",
+        "commentPlaceholder": "Write your review (optional)",
+        "submit": "Send",
+        "starAria": "{{count}} stars"
+      }
+    },
+    "categories": {
+      "vet": "Vet clinics",
+      "petFriendly": "Pet-friendly",
+      "alert": "Alerts",
+      "event": "Events"
+    },
+    "filters": {
+      "toggleAriaLabel": "Filter map items",
+      "title": "Map filters",
+      "status": "Status",
+      "statusOptions": {
+        "all": "All",
+        "active": "Active",
+        "resolved": "Resolved"
+      },
+      "fromDate": "From date",
+      "alertsSection": "Alert details",
+      "openNow": "Open now",
+      "species": "Species",
+      "breed": "Breed",
+      "color": "Color",
+      "openingHours": "Opening hours",
+      "openingHoursPlaceholder": "e.g. 24/7, Mon-Fri",
+      "eventsSection": "Events",
+      "toDate": "To date",
+      "invalidDateRange": "Start date must be earlier than or equal to end date.",
+      "eventCategoryPlaceholder": "Event category (e.g. adoption, contest)",
+      "minRating": "Min rating",
+      "anyRating": "Any",
+      "minReviews": "Min reviews",
+      "anyReviews": "Any",
+      "vetSection": "Vet clinics",
+      "petFriendlySection": "Pet-friendly places",
+      "eventCategories": {
+        "adoption": "Adoption",
+        "contest": "Contest",
+        "meetup": "Meetup",
+        "workshop": "Workshop"
+      },
+      "day": "Day",
+      "anyDay": "Any",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
+    }
+  },
+  "VET_DASHBOARD": {
+    "TITLE": "Veterinarian Dashboard",
+    "SUBTITLE": "Manage presence, professional profile, and ticket access.",
+    "ONLINE": "ONLINE",
+    "OFFLINE": "OFFLINE",
+    "GO_ONLINE": "Go Online",
+    "GO_OFFLINE": "Go Offline",
+    "PROFILE_SECTION": "Professional Profile",
+    "CLINIC_NAME": "Clinic / Practice Name",
+    "CLINIC_PLACEHOLDER": "e.g. PawCare Clinic",
+    "SPECIALIZATION": "Specialization",
+    "SPECIALIZATION_PLACEHOLDER": "e.g. Internal Medicine, Emergency, Surgery",
+    "LICENSE_NUMBER": "License Number",
+    "LICENSE_PLACEHOLDER": "e.g. CMV-12345",
+    "BIO": "Bio",
+    "BIO_PLACEHOLDER": "Short introduction for pet owners...",
+    "MANUAL_TOKEN_SUMMARY": "Manual JWT token (optional, local testing only)",
+    "MANUAL_TOKEN_PLACEHOLDER": "Paste Bearer JWT if no interceptor is active",
+    "SAVE_PROFILE": "Save Profile",
+    "SAVING": "Saving...",
+    "RELOAD": "Reload",
+    "SESSION_STATUS": "Session Status",
+    "LAST_SEEN": "Last activity",
+    "NOT_SPECIFIED": "Not specified",
+    "ACTIVE_VETS": "Active vets now",
+    "GO_TO_TICKETS": "Go to tickets list",
+    "ONLINE_COLLEAGUES": "Online Veterinarians",
+    "DEFAULT_CLINIC": "Veterinary clinic",
+    "GENERAL_MEDICINE": "General medicine",
+    "NO_ONLINE_VETS": "No other veterinarians marked online right now.",
+    "ERR_LOAD_PROFILE": "Could not load veterinarian profile.",
+    "MSG_PROFILE_SAVED": "Professional profile saved.",
+    "ERR_SAVE_PROFILE": "Error saving profile.",
+    "MSG_NOW_ONLINE": "You are now ONLINE and can receive urgent escalations.",
+    "MSG_NOW_OFFLINE": "You are now OFFLINE. New escalations will not be assigned to you.",
+    "ERR_STATUS": "Could not update status."
+  },
+  "VET_TICKETS": {
+    "TITLE": "Veterinary Tickets",
+    "SUBTITLE": "Sorted by severity so urgent cases come first.",
+    "BACK_DASHBOARD": "Dashboard",
+    "REFRESH": "Refresh",
+    "LOADING": "Loading...",
+    "FILTER_SEVERITY": "Severity",
+    "FILTER_STATUS": "Status",
+    "ALL": "All",
+    "SEV_CRITICAL": "Critical",
+    "SEV_HIGH": "High",
+    "SEV_MEDIUM": "Medium",
+    "SEV_LOW": "Low",
+    "ST_OPEN": "Open",
+    "ST_IN_PROGRESS": "In Progress",
+    "ST_RESOLVED": "Resolved",
+    "ST_CLOSED": "Closed",
+    "TOTAL": "Total",
+    "OWNER": "Owner",
+    "PET": "Pet",
+    "OPEN_CHAT": "Open Chat",
+    "EMPTY": "No tickets match the selected filters.",
+    "ERR_LOAD": "Could not load tickets.",
+    "MSG_UPDATED": "Ticket status updated.",
+    "ERR_UPDATE": "Could not update ticket status."
+  }
+}
