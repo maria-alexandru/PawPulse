@@ -13,7 +13,11 @@ export const routes: Routes = [
   },
   {
     path: 'vet',
-    loadComponent: () => import('./app').then((m) => m.App),
+    canActivate: [authGuard, roleGuard(['vet'])],
+    loadComponent: () =>
+      import('./features/vet-dashboard/vet-dashboard.component').then(
+        (m) => m.VetDashboardComponent
+      ),
   },
   {
     path: 'profile',

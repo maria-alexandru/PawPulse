@@ -1,6 +1,5 @@
 import base64
 import json
-import os
 from datetime import datetime, timezone
 from functools import wraps
 from flask import Blueprint, jsonify, request
@@ -13,6 +12,11 @@ except Exception:
     db = None
     Veterinarian = None
 
+try:
+    from models import User
+except Exception:
+    User = None
+
 
 def _decode_jwt_payload_unverified(token: str) -> dict:
     parts = token.split(".")
@@ -22,6 +26,24 @@ def _decode_jwt_payload_unverified(token: str) -> dict:
     padding = "=" * (-len(payload_b64) % 4)
     raw = base64.urlsafe_b64decode(payload_b64 + padding)
     return json.loads(raw.decode("utf-8"))
+
+
+def _resolve_user_role(user_id: str, payload: dict) -> str:
+    # Citeste role din tabela users daca exista, altfel din metadata JWT
+    if db is not None and User is not None:
+        try:
+            db_user = User.query.filter_by(id=user_id).first()
+            if db_user and getattr(db_user, "role", None):
+                return str(db_user.role).strip().lower()
+        except Exception:
+            db.session.rollback()
+
+    app_meta = payload.get("app_metadata") or {}
+    user_meta = payload.get("user_metadata") or {}
+    role = payload.get("role") or app_meta.get("role") or user_meta.get("role")
+    if role == "authenticated":
+        role = app_meta.get("app_role") or user_meta.get("role") or "owner"
+    return str(role or "owner").strip().lower()
 
 
 def require_auth(fn):
@@ -37,29 +59,27 @@ def require_auth(fn):
             return jsonify({"error": "Malformed JWT token"}), 401
 
         user_id = payload.get("sub") or payload.get("user_id")
-        app_meta = payload.get("app_metadata") or {}
-        user_meta = payload.get("user_metadata") or {}
-        role = payload.get("role") or app_meta.get("role") or user_meta.get("role")
-
-        if role == "authenticated":
-            role = app_meta.get("app_role") or user_meta.get("role") or "owner"
-
         if not user_id:
             return jsonify({"error": "Token missing subject"}), 401
 
-        request.current_user = {"id": str(user_id), "role": role}
+        user_id_str = str(user_id)
+        role = _resolve_user_role(user_id_str, payload)
+        request.current_user = {"id": user_id_str, "role": role}
         return fn(*args, **kwargs)
     return wrapper
 
 
-def require_role(required_role: str):
+def require_role(*allowed_roles: str):
+    normalized_allowed = {r.strip().lower() for r in allowed_roles}
+
     def decorator(fn):
         @wraps(fn)
         @require_auth
         def wrapper(*args, **kwargs):
             user = getattr(request, "current_user", {})
-            if user.get("role") != required_role:
-                return jsonify({"error": "Forbidden: veterinarian role required"}), 403
+            role = (user.get("role") or "").strip().lower()
+            if role not in normalized_allowed:
+                return jsonify({"error": "Forbidden: veterinarian role required", "role": role}), 403
             return fn(*args, **kwargs)
         return wrapper
     return decorator
@@ -91,7 +111,7 @@ def list_online_veterinarians():
 
 
 @veterinarians_bp.route("/me", methods=["GET"])
-@require_role("veterinarian")
+@require_role("vet", "veterinarian", "admin")
 def get_my_veterinarian_profile():
     user_id = request.current_user["id"]
     if db is None or Veterinarian is None:
@@ -105,7 +125,7 @@ def get_my_veterinarian_profile():
 
 
 @veterinarians_bp.route("/me", methods=["PUT"])
-@require_role("veterinarian")
+@require_role("vet", "veterinarian", "admin")
 def update_my_veterinarian_profile():
     user_id = request.current_user["id"]
     data = request.get_json(silent=True) or {}
@@ -115,7 +135,8 @@ def update_my_veterinarian_profile():
 
     vet = Veterinarian.query.filter_by(user_id=user_id).first()
     if not vet:
-        vet = Veterinarian(user_id=user_id, is_online=False)
+        clinic_name = (data.get("clinic_name") or "").strip() or "Veterinary Clinic"
+        vet = Veterinarian(user_id=user_id, clinic_name=clinic_name, is_online=False)
         db.session.add(vet)
 
     allowed_fields = ("clinic_name", "specialization", "bio", "license_number")
@@ -136,7 +157,7 @@ def update_my_veterinarian_profile():
 
 
 @veterinarians_bp.route("/me/status", methods=["PATCH"])
-@require_role("veterinarian")
+@require_role("vet", "veterinarian", "admin")
 def update_my_online_status():
     user_id = request.current_user["id"]
     data = request.get_json(silent=True) or {}
@@ -149,10 +170,17 @@ def update_my_online_status():
 
     vet = Veterinarian.query.filter_by(user_id=user_id).first()
     if not vet:
-        return jsonify({"error": "Veterinarian profile not found"}), 404
+        clinic_name = (data.get("clinic_name") or "").strip() or "Veterinary Clinic"
+        vet = Veterinarian(
+            user_id=user_id,
+            clinic_name=clinic_name,
+            is_online=data["is_online"],
+        )
+        db.session.add(vet)
+    else:
+        vet.is_online = data["is_online"]
 
     now_utc = datetime.now(timezone.utc)
-    vet.is_online = data["is_online"]
     if hasattr(vet, "last_seen_at"):
         vet.last_seen_at = now_utc
 

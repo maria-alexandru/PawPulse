@@ -232,5 +232,42 @@
         "sun": "Sun"
       }
     }
+  },
+  "VET_DASHBOARD": {
+    "TITLE": "Veterinarian Dashboard",
+    "SUBTITLE": "Manage presence, professional profile, and ticket access.",
+    "ONLINE": "ONLINE",
+    "OFFLINE": "OFFLINE",
+    "GO_ONLINE": "Go Online",
+    "GO_OFFLINE": "Go Offline",
+    "PROFILE_SECTION": "Professional Profile",
+    "CLINIC_NAME": "Clinic / Practice Name",
+    "CLINIC_PLACEHOLDER": "e.g. PawCare Clinic",
+    "SPECIALIZATION": "Specialization",
+    "SPECIALIZATION_PLACEHOLDER": "e.g. Internal Medicine, Emergency, Surgery",
+    "LICENSE_NUMBER": "License Number",
+    "LICENSE_PLACEHOLDER": "e.g. CMV-12345",
+    "BIO": "Bio",
+    "BIO_PLACEHOLDER": "Short introduction for pet owners...",
+    "MANUAL_TOKEN_SUMMARY": "Manual JWT token (optional, local testing only)",
+    "MANUAL_TOKEN_PLACEHOLDER": "Paste Bearer JWT if no interceptor is active",
+    "SAVE_PROFILE": "Save Profile",
+    "SAVING": "Saving...",
+    "RELOAD": "Reload",
+    "SESSION_STATUS": "Session Status",
+    "LAST_SEEN": "Last activity",
+    "NOT_SPECIFIED": "Not specified",
+    "ACTIVE_VETS": "Active vets now",
+    "GO_TO_TICKETS": "Go to tickets list (T23)",
+    "ONLINE_COLLEAGUES": "Online Veterinarians",
+    "DEFAULT_CLINIC": "Veterinary clinic",
+    "GENERAL_MEDICINE": "General medicine",
+    "NO_ONLINE_VETS": "No other veterinarians marked online right now.",
+    "ERR_LOAD_PROFILE": "Could not load veterinarian profile.",
+    "MSG_PROFILE_SAVED": "Professional profile saved.",
+    "ERR_SAVE_PROFILE": "Error saving profile.",
+    "MSG_NOW_ONLINE": "You are now ONLINE and can receive urgent escalations.",
+    "MSG_NOW_OFFLINE": "You are now OFFLINE. New escalations will not be assigned to you.",
+    "ERR_STATUS": "Could not update status."
   }
 }
