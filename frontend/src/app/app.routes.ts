@@ -23,8 +23,6 @@ export const routes: Routes = [
     data: { initialMode: 'register' as const },
     loadComponent: () => import('./pages/auth/auth-page/auth-page').then((m) => m.AuthPage),
   },
-<<<<<<< Updated upstream
-=======
   {
     path: 'messages',
     canActivate: [authGuard],
@@ -57,5 +55,4 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/vet-dashboard/vet-entry.component').then((m) => m.VetEntryComponent),
   },
->>>>>>> Stashed changes
 ];
