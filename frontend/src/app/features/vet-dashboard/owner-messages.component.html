@@ -81,8 +81,16 @@
           </div>
 
           <div class="side-avatar" *ngIf="m.sender === 'vet'">
-            <img *ngIf="m.vetAvatar" [src]="m.vetAvatar" alt="Vet" class="avatar-plain" />
-            <span class="avatar-fallback vet" *ngIf="!m.vetAvatar">VET</span>
+            <img
+              *ngIf="m.vetAvatar || activeTicket?.vet_avatar || activeTicket?.clinic_photo_url"
+              [src]="m.vetAvatar || activeTicket?.vet_avatar || activeTicket?.clinic_photo_url"
+              alt="Vet"
+              class="avatar-plain" />
+            <span
+              class="avatar-fallback vet"
+              *ngIf="!(m.vetAvatar || activeTicket?.vet_avatar || activeTicket?.clinic_photo_url)">
+              VET
+            </span>
           </div>
 
           <article class="msg" [ngClass]="'from-' + m.sender">
@@ -92,7 +100,7 @@
             </div>
 
             <div class="msg-badge" *ngIf="m.sender === 'vet'">
-              <span>Vet Response · {{ m.vetName }}</span>
+              <span>Vet Response · {{ m.vetName || activeTicket?.vet_name || 'Dr. Vet' }}</span>
             </div>
 
             <div class="msg-badge" *ngIf="m.sender === 'invite'">
@@ -102,8 +110,15 @@
             <p class="msg-body">{{ m.text }}</p>
 
             <div class="clinic-box" *ngIf="m.sender === 'invite'">
-              <div><strong>{{ m.clinicName || 'PawPulse Clinic' }}</strong></div>
-              <div *ngIf="m.clinicAddress">{{ m.clinicAddress }}</div>
+              <img
+                *ngIf="activeTicket?.clinic_photo_url || m.vetAvatar || activeTicket?.vet_avatar"
+                [src]="activeTicket?.clinic_photo_url || m.vetAvatar || activeTicket?.vet_avatar"
+                alt="Clinic"
+                class="clinic-photo-thumb" />
+              <div><strong>{{ m.clinicName || activeTicket?.clinic_name || 'PawPulse Clinic' }}</strong></div>
+              <div *ngIf="m.clinicAddress || activeTicket?.clinic_address">
+                {{ m.clinicAddress || activeTicket?.clinic_address }}
+              </div>
               <button type="button" class="btn-teal" (click)="openClinicOnMap(m)">
                 {{ isRo ? 'Vezi pe harta' : 'View on map' }}
               </button>

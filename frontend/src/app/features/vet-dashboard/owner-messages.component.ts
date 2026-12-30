@@ -21,6 +21,7 @@ interface TicketItem {
   vet_avatar?: string;
   clinic_name?: string;
   clinic_address?: string;
+  clinic_photo_url?: string;
 }
 
 interface ThreadMessage {

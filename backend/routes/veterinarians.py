@@ -22,6 +22,7 @@ except Exception:
 
 ALLOWED_IMAGE_TYPES = {
     "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
     "image/png": ".png",
     "image/webp": ".webp",
 }
@@ -38,7 +39,6 @@ def _decode_jwt_payload_unverified(token: str) -> dict:
 
 
 def _resolve_user_role(user_id: str, payload: dict) -> str:
-    # Citeste role din tabela users daca exista, altfel din metadata JWT
     if db is not None and User is not None:
         try:
             db_user = User.query.filter_by(id=user_id).first()
@@ -75,6 +75,7 @@ def require_auth(fn):
         role = _resolve_user_role(user_id_str, payload)
         request.current_user = {"id": user_id_str, "role": role}
         return fn(*args, **kwargs)
+
     return wrapper
 
 
@@ -90,7 +91,9 @@ def require_role(*allowed_roles: str):
             if role not in normalized_allowed:
                 return jsonify({"error": "Forbidden: veterinarian role required", "role": role}), 403
             return fn(*args, **kwargs)
+
         return wrapper
+
     return decorator
 
 
@@ -98,21 +101,19 @@ def _serialize_vet(vet) -> dict:
     if isinstance(vet, dict):
         return vet
     last_seen = getattr(vet, "last_seen_at", None)
-    data = {
+    return {
         "id": str(getattr(vet, "id", "")),
         "user_id": str(getattr(vet, "user_id", "")),
         "clinic_name": getattr(vet, "clinic_name", "") or "",
+        "clinic_address": getattr(vet, "clinic_address", "") or "",
         "specialization": getattr(vet, "specialization", "") or "",
         "bio": getattr(vet, "bio", "") or "",
         "license_number": getattr(vet, "license_number", "") or "",
+        "avatar_url": getattr(vet, "avatar_url", "") or "",
+        "clinic_photo_url": getattr(vet, "clinic_photo_url", "") or "",
         "is_online": bool(getattr(vet, "is_online", False)),
         "last_seen_at": last_seen.isoformat() if hasattr(last_seen, "isoformat") else last_seen,
     }
-    if hasattr(vet, "avatar_url"):
-        data["avatar_url"] = getattr(vet, "avatar_url") or ""
-    if hasattr(vet, "clinic_photo_url"):
-        data["clinic_photo_url"] = getattr(vet, "clinic_photo_url") or ""
-    return data
 
 
 def _upload_to_supabase_storage(file_storage, folder: str) -> str | None:
@@ -174,7 +175,7 @@ def get_my_veterinarian_profile():
     return jsonify({"veterinarian": _serialize_vet(vet)}), 200
 
 
-@veterinarians_bp.route("/me", methods=["PUT"])
+@veterinarians_bp.route("/me", methods=["PUT", "PATCH"])
 @require_role("vet", "veterinarian", "admin")
 def update_my_veterinarian_profile():
     user_id = request.current_user["id"]
@@ -189,12 +190,22 @@ def update_my_veterinarian_profile():
         vet = Veterinarian(user_id=user_id, clinic_name=clinic_name, is_online=False)
         db.session.add(vet)
 
-    allowed_fields = ("clinic_name", "specialization", "bio", "license_number")
+    allowed_fields = (
+        "clinic_name",
+        "clinic_address",
+        "specialization",
+        "bio",
+        "license_number",
+        "avatar_url",
+        "clinic_photo_url",
+    )
     updated_any = False
     for field in allowed_fields:
-        if field in data and isinstance(data[field], str):
-            setattr(vet, field, data[field].strip())
-            updated_any = True
+        if field in data and (isinstance(data[field], str) or data[field] is None):
+            if hasattr(vet, field):
+                val = data[field].strip() if isinstance(data[field], str) else None
+                setattr(vet, field, val)
+                updated_any = True
 
     if not updated_any:
         return jsonify({"error": "No valid profile fields provided"}), 400
@@ -253,6 +264,23 @@ def upload_my_veterinarian_media():
     avatar_url = None
     clinic_photo_url = None
 
+    generic_file = request.files.get("file")
+    folder_hint = (request.form.get("folder") or "").strip().lower()
+
+    if generic_file is not None:
+        if "clinic" in folder_hint:
+            clinic_photo_url = _upload_to_supabase_storage(generic_file, f"vets/{user_id}/clinic")
+            if not clinic_photo_url:
+                return jsonify({"error": "Invalid or failed clinic photo upload (max 5MB, jpg/png/webp)"}), 400
+            if hasattr(vet, "clinic_photo_url"):
+                vet.clinic_photo_url = clinic_photo_url
+        else:
+            avatar_url = _upload_to_supabase_storage(generic_file, f"vets/{user_id}/avatar")
+            if not avatar_url:
+                return jsonify({"error": "Invalid or failed avatar upload (max 5MB, jpg/png/webp)"}), 400
+            if hasattr(vet, "avatar_url"):
+                vet.avatar_url = avatar_url
+
     if "avatar" in request.files:
         avatar_url = _upload_to_supabase_storage(request.files["avatar"], f"vets/{user_id}/avatar")
         if not avatar_url:
@@ -270,7 +298,7 @@ def upload_my_veterinarian_media():
             vet.clinic_photo_url = clinic_photo_url
 
     if not avatar_url and not clinic_photo_url:
-        return jsonify({"error": "No image file provided (avatar or clinic_photo)"}), 400
+        return jsonify({"error": "No image file provided (file, avatar, or clinic_photo)"}), 400
 
     db.session.commit()
     serialized = _serialize_vet(vet)
@@ -279,4 +307,4 @@ def upload_my_veterinarian_media():
     if clinic_photo_url:
         serialized["clinic_photo_url"] = clinic_photo_url
 
-    return jsonify({"veterinarian": serialized}), 200
+    return jsonify({"veterinarian": serialized, "url": avatar_url or clinic_photo_url}), 200

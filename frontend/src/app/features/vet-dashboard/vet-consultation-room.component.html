@@ -2,7 +2,14 @@
   <section class="vet-room">
     <header class="vet-header">
       <div class="header-left">
-        <div class="badge-circle">VET</div>
+        <img
+          *ngIf="ticket?.vet_avatar || ticket?.clinic_photo_url; else vetBadgeFallback"
+          [src]="ticket?.vet_avatar || ticket?.clinic_photo_url"
+          alt="Vet"
+          class="vet-avatar-img" />
+        <ng-template #vetBadgeFallback>
+          <div class="badge-circle">VET</div>
+        </ng-template>
         <div>
           <h1>{{ isRo ? 'Consultatie #' : 'Consultation #' }}{{ ticketId.slice(0, 8) }}</h1>
           <p *ngIf="ticket">
@@ -42,13 +49,20 @@
     <div class="vet-feed">
       <div class="msg" *ngFor="let m of messages" [ngClass]="'from-' + m.sender">
         <div class="msg-label">
-          {{
-            m.sender === 'vet'
-              ? (isRo ? 'Tu (Veterinar)' : 'You (Veterinarian)')
-              : (m.sender === 'invite'
-                ? (isRo ? 'Invitatie clinica' : 'Clinic invite')
-                : (isRo ? 'Proprietar' : 'Owner'))
-          }}
+          <img
+            *ngIf="(m.sender === 'vet' || m.sender === 'invite') && ($any(m).meta?.vet_avatar || ticket?.vet_avatar || ticket?.clinic_photo_url)"
+            [src]="$any(m).meta?.vet_avatar || ticket?.vet_avatar || ticket?.clinic_photo_url"
+            alt="Vet"
+            class="msg-avatar-mini" />
+          <span>
+            {{
+              m.sender === 'vet'
+                ? ($any(m).meta?.vet_name || ticket?.vet_name || (isRo ? 'Tu (Veterinar)' : 'You (Veterinarian)'))
+                : (m.sender === 'invite'
+                  ? (isRo ? 'Invitatie clinica' : 'Clinic invite')
+                  : (isRo ? 'Proprietar' : 'Owner'))
+            }}
+          </span>
         </div>
         <p>{{ m.text }}</p>
         <span class="time">{{ m.time }}</span>

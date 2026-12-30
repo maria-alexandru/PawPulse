@@ -1,14 +1,21 @@
 <section class="vet-shell">
   <header class="vet-header">
     <div class="vet-brand">
-      <div class="vet-logo-dot" aria-hidden="true">PP</div>
+      <img
+        *ngIf="getVetPhoto(profile); else defaultBrandDot"
+        [src]="getVetPhoto(profile)"
+        [alt]="profile.clinic_name || 'Vet'"
+        class="vet-avatar-lg" />
+      <ng-template #defaultBrandDot>
+        <div class="vet-logo-dot" aria-hidden="true">PP</div>
+      </ng-template>
       <div>
         <h1>{{ 'VET_DASHBOARD.TITLE' | translate }}</h1>
         <p class="subtitle">{{ 'VET_DASHBOARD.SUBTITLE' | translate }}</p>
       </div>
     </div>
 
-        <div class="presence-box">
+    <div class="presence-box">
       <span class="presence-badge" [class.online]="profile.is_online">
         <span class="dot"></span>
         {{ (profile.is_online ? 'VET_DASHBOARD.ONLINE' : 'VET_DASHBOARD.OFFLINE') | translate }}
@@ -40,6 +47,75 @@
           [placeholder]="'VET_DASHBOARD.CLINIC_PLACEHOLDER' | translate"
           required />
       </label>
+
+      <label class="field">
+        <span>Clinic Address</span>
+        <input
+          type="text"
+          name="clinic_address"
+          [(ngModel)]="profile.clinic_address"
+          placeholder="e.g. Strada Fetitelor 7, 030686 Bucuresti" />
+      </label>
+
+      <div class="photo-upload-grid">
+        <div class="photo-picker">
+          <span class="photo-label">Profile Photo (Vet)</span>
+          <div class="photo-row">
+            <img
+              *ngIf="profile.avatar_url"
+              [src]="profile.avatar_url"
+              alt="Vet profile photo"
+              class="photo-preview" />
+            <div class="photo-placeholder" *ngIf="!profile.avatar_url">No photo</div>
+            <div class="photo-actions">
+              <label class="btn-pick">
+                <span>{{ uploadingTarget === 'avatar' ? 'Uploading...' : 'Choose photo' }}</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/webp,image/png"
+                  [disabled]="uploadingTarget !== null"
+                  (change)="onPhotoSelected($event, 'avatar')" />
+              </label>
+              <button
+                *ngIf="profile.avatar_url"
+                type="button"
+                class="btn-clear-photo"
+                (click)="clearPhoto('avatar')">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-picker">
+          <span class="photo-label">Clinic Photo</span>
+          <div class="photo-row">
+            <img
+              *ngIf="profile.clinic_photo_url"
+              [src]="profile.clinic_photo_url"
+              alt="Clinic photo"
+              class="photo-preview" />
+            <div class="photo-placeholder" *ngIf="!profile.clinic_photo_url">No photo</div>
+            <div class="photo-actions">
+              <label class="btn-pick">
+                <span>{{ uploadingTarget === 'clinic' ? 'Uploading...' : 'Choose photo' }}</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/webp,image/png"
+                  [disabled]="uploadingTarget !== null"
+                  (change)="onPhotoSelected($event, 'clinic')" />
+              </label>
+              <button
+                *ngIf="profile.clinic_photo_url"
+                type="button"
+                class="btn-clear-photo"
+                (click)="clearPhoto('clinic')">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <label class="field">
         <span>{{ 'VET_DASHBOARD.SPECIALIZATION' | translate }}</span>
@@ -107,7 +183,12 @@
         <h2>{{ 'VET_DASHBOARD.ONLINE_COLLEAGUES' | translate }}</h2>
         <ul class="online-list" *ngIf="onlineVets.length > 0; else emptyOnline">
           <li *ngFor="let vet of onlineVets">
-            <span class="mini-dot"></span>
+            <img
+              *ngIf="getVetPhoto(vet)"
+              [src]="getVetPhoto(vet)"
+              [alt]="vet.clinic_name || 'Vet'"
+              class="vet-avatar-sm" />
+            <span class="mini-dot" *ngIf="!getVetPhoto(vet)"></span>
             <div>
               <strong>{{ vet.clinic_name || ('VET_DASHBOARD.DEFAULT_CLINIC' | translate) }}</strong>
               <small>{{ vet.specialization || ('VET_DASHBOARD.GENERAL_MEDICINE' | translate) }}</small>

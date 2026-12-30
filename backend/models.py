@@ -34,14 +34,16 @@ class Veterinarian(db.Model):
     id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = db.Column(UUID(as_uuid=True), db.ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False)
     clinic_name = db.Column(db.String(255), nullable=False)
+    clinic_address = db.Column(db.Text)
     is_online = db.Column(db.Boolean, nullable=False, default=False)
     specialization = db.Column(db.String(255))
     bio = db.Column(db.Text)
+    avatar_url = db.Column(db.Text)
+    clinic_photo_url = db.Column(db.Text)
 
     # Relationships
     user = db.relationship("User", back_populates="veterinarian_profile")
     consultations = db.relationship("Consultation", back_populates="veterinarian")
-
 
 class Pet(db.Model):
     __tablename__ = "pets"
