@@ -11,7 +11,12 @@ from routes.reviews import reviews_bp
 from routes.places_filter import places_bp
 from routes.me import me_bp
 from routes.veterinarians import veterinarians_bp
+<<<<<<< Updated upstream
 
+=======
+from routes.tickets import tickets_bp
+from routes.ai_triage import ai_triage_bp
+>>>>>>> Stashed changes
 
 load_dotenv()
 
@@ -48,6 +53,11 @@ app.register_blueprint(reviews_bp)
 app.register_blueprint(places_bp)
 app.register_blueprint(me_bp)
 app.register_blueprint(veterinarians_bp)
+<<<<<<< Updated upstream
+=======
+app.register_blueprint(tickets_bp)
+app.register_blueprint(ai_triage_bp)
+>>>>>>> Stashed changes
 
 @app.route("/api/health", methods=["GET"])
 def health_check():

@@ -1,0 +1,69 @@
+<div class="pp-page">
+  <section class="vet-room">
+    <header class="vet-header">
+      <div class="header-left">
+        <div class="badge-circle">VET</div>
+        <div>
+          <h1>{{ isRo ? 'Consultatie #' : 'Consultation #' }}{{ ticketId.slice(0, 8) }}</h1>
+          <p *ngIf="ticket">
+            <strong>{{ ticket.severity | uppercase }}</strong> · {{ isRo ? 'Status' : 'Status' }}: {{ ticket.status }}
+            · {{ ticket.pet_name || (isRo ? 'Animal' : 'Pet') }}
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-light" (click)="generateSummary()" [disabled]="isSummarizing">
+          {{ isSummarizing ? (isRo ? 'Se rezuma...' : 'Summarizing...') : (isRo ? 'Rezumat AI' : 'AI Summary') }}
+        </button>
+        <button type="button" class="btn-light" (click)="invitePriority()" [disabled]="isSending">
+          {{ isRo ? 'Invita la clinica (prioritate)' : 'Invite to clinic (priority)' }}
+        </button>
+        <button type="button" class="btn-danger" (click)="deleteTicket()">
+          {{ isRo ? 'Sterge tichet' : 'Delete ticket' }}
+        </button>
+        <button type="button" class="btn-outline" (click)="backToTickets()">
+          {{ isRo ? 'Inapoi' : 'Back' }}
+        </button>
+      </div>
+    </header>
+
+    <section class="ai-summary-card" *ngIf="aiSummary">
+      <h3>{{ isRo ? 'Rezumat AI al situatiei' : 'AI Situation Summary' }}</h3>
+      <p><strong>{{ aiSummary.headline }}</strong></p>
+      <p *ngIf="aiSummary.suggested_triage_action">
+        {{ isRo ? 'Recomandare' : 'Recommendation' }}: {{ aiSummary.suggested_triage_action }}
+      </p>
+      <ul *ngIf="aiSummary.key_symptoms?.length">
+        <li *ngFor="let s of aiSummary.key_symptoms">{{ s }}</li>
+      </ul>
+    </section>
+
+    <div class="vet-feed">
+      <div class="msg" *ngFor="let m of messages" [ngClass]="'from-' + m.sender">
+        <div class="msg-label">
+          {{
+            m.sender === 'vet'
+              ? (isRo ? 'Tu (Veterinar)' : 'You (Veterinarian)')
+              : (m.sender === 'invite'
+                ? (isRo ? 'Invitatie clinica' : 'Clinic invite')
+                : (isRo ? 'Proprietar' : 'Owner'))
+          }}
+        </div>
+        <p>{{ m.text }}</p>
+        <span class="time">{{ m.time }}</span>
+      </div>
+    </div>
+
+    <footer class="vet-composer">
+      <input
+        type="text"
+        [(ngModel)]="draft"
+        (keyup.enter)="sendReply()"
+        [placeholder]="isRo ? 'Scrie raspunsul catre proprietar...' : 'Write your reply to the owner...'" />
+      <button type="button" class="btn-primary" [disabled]="isSending || !draft.trim()" (click)="sendReply()">
+        {{ isRo ? 'Trimite raspuns' : 'Send reply' }}
+      </button>
+    </footer>
+  </section>
+</div>

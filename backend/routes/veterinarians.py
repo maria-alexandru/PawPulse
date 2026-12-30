@@ -1,8 +1,11 @@
 import base64
 import json
+import os
+import uuid
 from datetime import datetime, timezone
 from functools import wraps
 from flask import Blueprint, jsonify, request
+import requests
 
 veterinarians_bp = Blueprint("veterinarians", __name__, url_prefix="/api/veterinarians")
 
@@ -16,6 +19,12 @@ try:
     from models import User
 except Exception:
     User = None
+
+ALLOWED_IMAGE_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
 
 
 def _decode_jwt_payload_unverified(token: str) -> dict:
@@ -89,7 +98,7 @@ def _serialize_vet(vet) -> dict:
     if isinstance(vet, dict):
         return vet
     last_seen = getattr(vet, "last_seen_at", None)
-    return {
+    data = {
         "id": str(getattr(vet, "id", "")),
         "user_id": str(getattr(vet, "user_id", "")),
         "clinic_name": getattr(vet, "clinic_name", "") or "",
@@ -99,6 +108,47 @@ def _serialize_vet(vet) -> dict:
         "is_online": bool(getattr(vet, "is_online", False)),
         "last_seen_at": last_seen.isoformat() if hasattr(last_seen, "isoformat") else last_seen,
     }
+    if hasattr(vet, "avatar_url"):
+        data["avatar_url"] = getattr(vet, "avatar_url") or ""
+    if hasattr(vet, "clinic_photo_url"):
+        data["clinic_photo_url"] = getattr(vet, "clinic_photo_url") or ""
+    return data
+
+
+def _upload_to_supabase_storage(file_storage, folder: str) -> str | None:
+    supabase_url = (os.getenv("SUPABASE_URL") or "").rstrip("/")
+    service_key = (os.getenv("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    bucket = (os.getenv("SUPABASE_BUCKET") or "pawpulse-media").strip()
+
+    if not supabase_url or not service_key:
+        return None
+
+    content_type = (file_storage.mimetype or "").lower()
+    ext = ALLOWED_IMAGE_TYPES.get(content_type)
+    if not ext:
+        return None
+
+    object_path = f"{folder}/{uuid.uuid4()}{ext}"
+    upload_url = f"{supabase_url}/storage/v1/object/{bucket}/{object_path}"
+    raw_bytes = file_storage.read()
+    if not raw_bytes or len(raw_bytes) > 5 * 1024 * 1024:
+        return None
+
+    resp = requests.post(
+        upload_url,
+        headers={
+            "Authorization": f"Bearer {service_key}",
+            "apikey": service_key,
+            "Content-Type": content_type,
+            "x-upsert": "true",
+        },
+        data=raw_bytes,
+        timeout=20,
+    )
+    if resp.status_code not in (200, 201):
+        return None
+
+    return f"{supabase_url}/storage/v1/object/public/{bucket}/{object_path}"
 
 
 @veterinarians_bp.route("/online", methods=["GET"])
@@ -186,3 +236,47 @@ def update_my_online_status():
 
     db.session.commit()
     return jsonify({"veterinarian": _serialize_vet(vet)}), 200
+
+
+@veterinarians_bp.route("/me/media", methods=["POST"])
+@require_role("vet", "veterinarian", "admin")
+def upload_my_veterinarian_media():
+    user_id = request.current_user["id"]
+    if db is None or Veterinarian is None:
+        return jsonify({"error": "Database model not configured"}), 500
+
+    vet = Veterinarian.query.filter_by(user_id=user_id).first()
+    if not vet:
+        vet = Veterinarian(user_id=user_id, clinic_name="Veterinary Clinic", is_online=False)
+        db.session.add(vet)
+
+    avatar_url = None
+    clinic_photo_url = None
+
+    if "avatar" in request.files:
+        avatar_url = _upload_to_supabase_storage(request.files["avatar"], f"vets/{user_id}/avatar")
+        if not avatar_url:
+            return jsonify({"error": "Invalid or failed avatar upload (max 5MB, jpg/png/webp)"}), 400
+        if hasattr(vet, "avatar_url"):
+            vet.avatar_url = avatar_url
+
+    if "clinic_photo" in request.files:
+        clinic_photo_url = _upload_to_supabase_storage(
+            request.files["clinic_photo"], f"vets/{user_id}/clinic"
+        )
+        if not clinic_photo_url:
+            return jsonify({"error": "Invalid or failed clinic photo upload (max 5MB, jpg/png/webp)"}), 400
+        if hasattr(vet, "clinic_photo_url"):
+            vet.clinic_photo_url = clinic_photo_url
+
+    if not avatar_url and not clinic_photo_url:
+        return jsonify({"error": "No image file provided (avatar or clinic_photo)"}), 400
+
+    db.session.commit()
+    serialized = _serialize_vet(vet)
+    if avatar_url:
+        serialized["avatar_url"] = avatar_url
+    if clinic_photo_url:
+        serialized["clinic_photo_url"] = clinic_photo_url
+
+    return jsonify({"veterinarian": serialized}), 200
