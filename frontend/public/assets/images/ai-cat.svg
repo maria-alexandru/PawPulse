@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Agent AI Pisica Computer">
+  <defs>
+    
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0EC" />
+      <stop offset="100%" stop-color="#FF9EBB" />
+    </linearGradient>
+
+    
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3F42" />
+      <stop offset="100%" stop-color="#0F2629" />
+    </linearGradient>
+
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    .blink {
+      animation: blink 4s infinite ease-in-out;
+      transform-origin: center;
+    }
+    .pulse {
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  
+  <circle cx="120" cy="126" r="95" fill="#E0F7F4" opacity="0.7" />
+
+  
+  <line x1="120" y1="68" x2="120" y2="42" stroke="#26C6BA" stroke-width="5" stroke-linecap="round" />
+  <circle cx="120" cy="36" r="8" fill="#FF6B9E" class="pulse" />
+  <circle cx="118" cy="34" r="2.5" fill="#FFFFFF" opacity="0.8" />
+
+  
+  <path d="M58 84 L46 38 C44 32 51 28 56 32 L92 66 Z" fill="url(#bodyGrad)" stroke="#FF6B9E" stroke-width="3" stroke-linejoin="round" />
+  <path d="M62 76 L55 48 L80 68 Z" fill="#40E0D0" opacity="0.85" />
+
+  
+  <path d="M182 84 L194 38 C196 32 189 28 184 32 L148 66 Z" fill="url(#bodyGrad)" stroke="#FF6B9E" stroke-width="3" stroke-linejoin="round" />
+  <path d="M178 76 L185 48 L160 68 Z" fill="#40E0D0" opacity="0.85" />
+
+  
+  <path d="M188 158 C218 158 222 128 205 112" fill="none" stroke="#26C6BA" stroke-width="6" stroke-linecap="round" />
+  <circle cx="205" cy="112" r="5" fill="#FF6B9E" />
+
+  
+  <rect x="42" y="68" width="156" height="122" rx="34" fill="url(#bodyGrad)" stroke="#FF6B9E" stroke-width="4" />
+
+  
+  <path d="M72 78 H168" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+
+  
+  <rect x="58" y="84" width="124" height="84" rx="20" fill="url(#screenGrad)" stroke="#26C6BA" stroke-width="3" />
+
+  
+  <g filter="url(#glow)">
+    
+    <ellipse cx="94" cy="122" rx="10" ry="12" fill="#40E0D0" class="blink" />
+    <circle cx="91" cy="117" r="3" fill="#FFFFFF" />
+
+    
+    <ellipse cx="146" cy="122" rx="10" ry="12" fill="#40E0D0" class="blink" />
+    <circle cx="143" cy="117" r="3" fill="#FFFFFF" />
+  </g>
+
+  
+  <ellipse cx="76" cy="136" rx="8" ry="4.5" fill="#FF6B9E" opacity="0.75" />
+  <ellipse cx="164" cy="136" rx="8" ry="4.5" fill="#FF6B9E" opacity="0.75" />
+
+  
+  <path d="M116 128 L124 128 L120 133 Z" fill="#FF85B3" />
+  <path d="M110 136 Q115 143 120 136 Q125 143 130 136" fill="none" stroke="#40E0D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g stroke="#26C6BA" stroke-width="3.5" stroke-linecap="round">
+    
+    <line x1="30" y1="118" x2="48" y2="122" />
+    <line x1="28" y1="132" x2="48" y2="132" />
+    <line x1="32" y1="146" x2="48" y2="142" />
+    
+    <line x1="210" y1="118" x2="192" y2="122" />
+    <line x1="212" y1="132" x2="192" y2="132" />
+    <line x1="208" y1="146" x2="192" y2="142" />
+  </g>
+
+  
+  <rect x="74" y="186" width="26" height="14" rx="7" fill="#FF9EBB" stroke="#FF6B9E" stroke-width="3" />
+  <rect x="140" y="186" width="26" height="14" rx="7" fill="#FF9EBB" stroke="#FF6B9E" stroke-width="3" />
+
+  
+  <circle cx="120" cy="179" r="3" fill="#40E0D0" class="pulse" />
+</svg>

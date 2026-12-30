@@ -232,5 +232,42 @@
         "sun": "Du"
       }
     }
+  },
+  "VET_DASHBOARD": {
+    "TITLE": "Dashboard Medic Veterinar",
+    "SUBTITLE": "Gestioneaza prezenta, profilul profesional si accesul la tichete.",
+    "ONLINE": "ONLINE",
+    "OFFLINE": "OFFLINE",
+    "GO_ONLINE": "Treci Online",
+    "GO_OFFLINE": "Treci Offline",
+    "PROFILE_SECTION": "Profil profesional",
+    "CLINIC_NAME": "Nume clinica / cabinet",
+    "CLINIC_PLACEHOLDER": "Ex: PawCare Clinic",
+    "SPECIALIZATION": "Specializare",
+    "SPECIALIZATION_PLACEHOLDER": "Ex: Medicina interna, Urgente, Chirurgie",
+    "LICENSE_NUMBER": "Numar licenta / parafa",
+    "LICENSE_PLACEHOLDER": "Ex: CMV-12345",
+    "BIO": "Descriere (Bio)",
+    "BIO_PLACEHOLDER": "Scurta prezentare pentru proprietari...",
+    "MANUAL_TOKEN_SUMMARY": "Token JWT manual (optional, doar pentru testare locala)",
+    "MANUAL_TOKEN_PLACEHOLDER": "Lipeste Bearer JWT daca nu ai interceptor activ",
+    "SAVE_PROFILE": "Salveaza profilul",
+    "SAVING": "Se salveaza...",
+    "RELOAD": "Reincarca",
+    "SESSION_STATUS": "Status sesiune",
+    "LAST_SEEN": "Ultima activitate",
+    "NOT_SPECIFIED": "Nespecificat",
+    "ACTIVE_VETS": "Medici activi acum",
+    "GO_TO_TICKETS": "Mergi la lista de tichete (T23)",
+    "ONLINE_COLLEAGUES": "Colegi veterinari online",
+    "DEFAULT_CLINIC": "Cabinet veterinar",
+    "GENERAL_MEDICINE": "Medicina generala",
+    "NO_ONLINE_VETS": "Nu exista alti medici marcati online in acest moment.",
+    "ERR_LOAD_PROFILE": "Nu s-a putut incarca profilul medicului veterinar.",
+    "MSG_PROFILE_SAVED": "Profilul profesional a fost salvat.",
+    "ERR_SAVE_PROFILE": "Eroare la salvarea profilului.",
+    "MSG_NOW_ONLINE": "Esti acum ONLINE si poti primi escaladari urgente.",
+    "MSG_NOW_OFFLINE": "Esti acum OFFLINE. Escaladarile noi nu vor fi alocate tie.",
+    "ERR_STATUS": "Nu s-a putut actualiza statusul."
   }
 }

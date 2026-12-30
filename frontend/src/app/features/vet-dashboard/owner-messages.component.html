@@ -1,0 +1,156 @@
+<section class="pp-shell">
+  <div class="messenger-grid">
+    <aside class="history-card">
+      <div class="sidebar-head">
+        <h2>{{ isRo ? 'Conversatiile mele' : 'My conversations' }}</h2>
+        <button type="button" class="btn-teal" (click)="startNewTicketDraft()">
+          {{ isRo ? '+ Tichet nou' : '+ New ticket' }}
+        </button>
+      </div>
+
+      <p class="empty-copy" *ngIf="deletedNotice">{{ deletedNotice }}</p>
+      <p class="empty-copy" *ngIf="!isLoadingHistory && tickets.length === 0">
+        {{ isRo ? 'Nu ai inca tichete salvate.' : 'No saved tickets yet.' }}
+      </p>
+
+      <div class="history-list">
+        <div
+          class="history-item"
+          *ngFor="let t of tickets"
+          [class.active]="t.id === selectedTicketId"
+          (click)="selectTicket(t.id)">
+          <div class="item-top">
+            <span class="sev-chip" [ngClass]="'sev-' + t.severity">
+              {{ t.pet_name || (isRo ? 'Animal' : 'Pet') }} · {{ t.severity | uppercase }}
+            </span>
+            <button
+              type="button"
+              class="btn-delete-mini"
+              [attr.aria-label]="isRo ? 'Sterge' : 'Delete'"
+              (click)="$event.stopPropagation(); deleteTicket(t.id)">
+              x
+            </button>
+          </div>
+          <p class="item-preview">{{ t.last_message || t.title }}</p>
+          <span class="item-meta">{{ t.status }} · {{ t.last_message_time }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="thread-card">
+      <header class="thread-banner">
+        <div class="brand-row">
+          <div class="logo-pill">PP</div>
+          <div>
+            <h1>
+              {{
+                activeTicket
+                  ? (isRo ? 'Tichet: ' : 'Ticket: ') + (activeTicket.pet_name || activeTicket.id.slice(0, 8))
+                  : (isRo ? 'Asistent AI & Tichete' : 'AI Assistant & Tickets')
+              }}
+            </h1>
+            <p class="sub" *ngIf="activeTicket">
+              {{ isRo ? 'Gravitate' : 'Severity' }}: <strong>{{ activeTicket.severity | uppercase }}</strong>
+              · {{ isRo ? 'Status' : 'Status' }}: <strong>{{ activeTicket.status }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="pet-inputs" *ngIf="!selectedTicketId">
+          <input
+            type="text"
+            [(ngModel)]="petName"
+            [placeholder]="isRo ? 'Nume animal' : 'Pet name'" />
+          <input
+            type="text"
+            [(ngModel)]="petSpecies"
+            [placeholder]="isRo ? 'Specie' : 'Species'" />
+        </div>
+      </header>
+
+      <div class="messages-feed">
+        <div class="msg-row" *ngFor="let m of messages" [ngClass]="'row-' + m.sender">
+          <div class="side-avatar" *ngIf="m.sender === 'ai'">
+            <img
+              *ngIf="!aiAvatarFailed"
+              [src]="aiAvatarUrl"
+              alt="AI"
+              class="avatar-plain"
+              (error)="onAiAvatarError()" />
+            <span class="avatar-fallback" *ngIf="aiAvatarFailed">AI</span>
+          </div>
+
+          <div class="side-avatar" *ngIf="m.sender === 'vet'">
+            <img *ngIf="m.vetAvatar" [src]="m.vetAvatar" alt="Vet" class="avatar-plain" />
+            <span class="avatar-fallback vet" *ngIf="!m.vetAvatar">VET</span>
+          </div>
+
+          <article class="msg" [ngClass]="'from-' + m.sender">
+            <div class="msg-badge" *ngIf="m.sender === 'ai'">
+              <span>AI Response</span>
+              <span *ngIf="m.severity">· {{ m.severity | uppercase }}</span>
+            </div>
+
+            <div class="msg-badge" *ngIf="m.sender === 'vet'">
+              <span>Vet Response · {{ m.vetName }}</span>
+            </div>
+
+            <div class="msg-badge" *ngIf="m.sender === 'invite'">
+              <span>{{ isRo ? 'Invitatie prioritara la clinica' : 'Priority clinic invite' }}</span>
+            </div>
+
+            <p class="msg-body">{{ m.text }}</p>
+
+            <div class="clinic-box" *ngIf="m.sender === 'invite'">
+              <div><strong>{{ m.clinicName || 'PawPulse Clinic' }}</strong></div>
+              <div *ngIf="m.clinicAddress">{{ m.clinicAddress }}</div>
+              <button type="button" class="btn-teal" (click)="openClinicOnMap(m)">
+                {{ isRo ? 'Vezi pe harta' : 'View on map' }}
+              </button>
+            </div>
+
+            <span class="msg-time">{{ m.time }}</span>
+          </article>
+        </div>
+      </div>
+
+      <footer class="thread-composer" *ngIf="!isTicketClosed; else closedBanner">
+        <input
+          type="text"
+          [(ngModel)]="draft"
+          (keyup.enter)="selectedTicketId ? sendReplyToVet() : sendOwnerTicket()"
+          [placeholder]="
+            selectedTicketId
+              ? (isRo ? 'Scrie un mesaj medicului...' : 'Write a message to the vet...')
+              : (isRo ? 'Descrie simptomele animalului...' : 'Describe your pet symptoms...')
+          " />
+        <button
+          *ngIf="!selectedTicketId"
+          type="button"
+          class="btn-teal"
+          [disabled]="isSending || !draft.trim()"
+          (click)="sendOwnerTicket()">
+          {{ isRo ? 'Trimite spre evaluare' : 'Send for triage' }}
+        </button>
+        <button
+          *ngIf="selectedTicketId"
+          type="button"
+          class="btn-teal"
+          [disabled]="isSending || !draft.trim()"
+          (click)="sendReplyToVet()">
+          {{ isRo ? 'Trimite raspuns' : 'Send reply' }}
+        </button>
+      </footer>
+
+      <ng-template #closedBanner>
+        <div class="closed-notice">
+          {{
+            isRo
+              ? 'Acest tichet este marcat ca ' + (activeTicket?.status || 'closed') + '. Nu mai poti trimite mesaje noi.'
+              : 'This ticket is ' + (activeTicket?.status || 'closed') + '. New messages are disabled.'
+          }}
+        </div>
+      </ng-template>
+    </main>
+  </div>
+</section>
